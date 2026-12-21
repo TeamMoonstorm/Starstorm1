@@ -1,20 +1,21 @@
 -- VoidChestSmall
 
 local sprVoidChestSmall = Sprite.load("VoidChestSmall", "Interactables/Resources/VoidChestSmall", 9, 15, 15)
+local sVoidChestSmall = Sound.load("VoidChestSmall", "Interactables/Resources/VoidChestSmall")
 
-obj.VoidChestSmall = Object.base("MapObject", "VoidChestSmall")
+obj.VoidChestSmall = Object.base("Chest", "VoidChestSmall")
 obj.VoidChestSmall.sprite = sprVoidChestSmall
 obj.VoidChestSmall.depth = -9
 
 obj.VoidChestSmall:addCallback("create", function(self)
 	local selfData = self:getData()
-	self.spriteSpeed = 0
 	self:set("active", 0)
-	if misc.director and misc.director:isValid() then
-		self:set("cost", math.ceil((misc.director:get("enemy_buff") - 0.5) * 280))
-	end
+	self:set("cost", math.ceil((misc.director:get("enemy_buff") - 0.5) * 280))
+	self:set("text", "to purchase chest")
 	self:set("myplayer", -4)
 	self:set("activator", 3)
+	self:set("sound", nil)
+	self:getData().timer = 20
 	for i = 0, 500 do
 		if self:collidesMap(self.x, self.y + i) then
 			self.y = self.y + i - 1 
@@ -63,32 +64,32 @@ obj.VoidChestSmall:addCallback("step", function(self)
 			end	
 		end
 		_newInteractables[obj.VoidChestSmall].activation(self, player)
-		
+
 	elseif selfAc.active == 2 then
-		if self.subimage >= 9 then
-			self.spriteSpeed = 0
-			self.subimage = 9
-		end
 		if selfData.timer then
+			if selfData.timer == 20 then
+				self:set("sound", sVoidChestSmall:play(0.9 + math.random() * 0.2))
+			end
 			if selfData.timer > 0 then
 				selfData.timer = selfData.timer - 1
 			else
 				if net.host then
 					for i = 1, 2 do
 						local itemPool = itp.uncommon
-						if ar.Command.active then
-							createdItem = itemPool:getCrate():create(self.x - 45 + 30 * i, self.y - 14)
+							if ar.Command.active then
+								createdItem = itemPool:getCrate():create(self.x - 45 + 30 * i, self.y - 14)
 						else
 							createdItem = itemPool:roll():create(self.x - 45 + 30 * i, self.y - 14)
 						end
+						selfData.timer = nil
 					end
 				end
-				selfData.timer = nil
 			end
 		end
 	end
 end)
 
+--[[
 obj.VoidChestSmall:addCallback("draw", function(self)
 	local selfAc = self:getAccessor()
 	local selfData = self:getData()
@@ -119,12 +120,12 @@ obj.VoidChestSmall:addCallback("draw", function(self)
 			graphics.printColor(text, self.x - 78, self.y - 47)
 		end
 	end
-	
+
 	if selfAc.cost > 0 and selfAc.active == 0 then
 		graphics.alpha(0.85 - (math.random(0, 15) * 0.01))
 		graphics.color(Color.fromHex(0xEFD27B))
 		graphics.print("&y&$"..selfAc.cost, self.x - 3, self.y + 6, graphics.FONT_DAMAGE, graphics.ALIGN_MIDDLE, graphics.ALIGN_TOP)
 	end
 end)
-
+]]--
 return obj.VoidChestSmall

@@ -25,6 +25,8 @@ local sprArrow = Sprite.load("OracleArrow", path.."oracleArrow", 4, 0, 6)
 local onPlayerDrawAboveCall = function(player)
 	if player:get("oraclesordeal") and player:get("oraclesordeal") > 0 then
 		local alpha = math.sin(global.timer * 0.1) * 0.1
+		local roundedx = math.round(player.x)
+		local roundedy = math.round(player.y)
 		for _, teleporter in ipairs(obj.Teleporter:findMatchingOp("active", "<", 3)) do
 			local angle = posToAngle(player.x, player.y, teleporter.x, teleporter.y)
 			local angle2 = math.rad(posToAngle(player.x, teleporter.y, teleporter.x, player.y))
@@ -32,8 +34,8 @@ local onPlayerDrawAboveCall = function(player)
 				if not teleporter:getData().lock then
 					graphics.drawImage{
 						image = sprArrow,
-						x = player.x + math.cos(angle2) * 13,
-						y = player.y + math.sin(angle2) * 13,
+						x = roundedx + math.cos(angle2) * 13,
+						y = roundedy + math.sin(angle2) * 13,
 						angle = angle,
 						subimage = 2,
 						scale = 0.8,
@@ -44,8 +46,8 @@ local onPlayerDrawAboveCall = function(player)
 			elseif teleporter:get("locked") == 0 then
 				graphics.drawImage{
 					image = sprArrow,
-					x = player.x + math.cos(angle2) * 13,
-					y = player.y + math.sin(angle2) * 13,
+					x = roundedx + math.cos(angle2) * 13,
+					y = roundedy + math.sin(angle2) * 13,
 					angle = angle,
 					subimage = 1,
 					scale = 0.8,
@@ -59,8 +61,8 @@ local onPlayerDrawAboveCall = function(player)
 			local angle2 = math.rad(posToAngle(player.x, artifact.y, artifact.x, player.y))
 			graphics.drawImage{
 				image = sprArrow,
-				x = player.x + math.cos(angle2) * 13,
-				y = player.y + math.sin(angle2) * 13,
+				x = roundedx + math.cos(angle2) * 13,
+				y = roundedy + math.sin(angle2) * 13,
 				angle = angle,
 				subimage = 3,
 				scale = 0.8,
@@ -80,8 +82,8 @@ local onPlayerDrawAboveCall = function(player)
 				local angle2 = math.rad(posToAngle(player.x, nearestItem.y, nearestItem.x, player.y))
 				graphics.drawImage{
 					image = sprArrow,
-					x = player.x + math.cos(angle2) * 15,
-					y = player.y + math.sin(angle2) * 15,
+					x = roundedx + math.cos(angle2) * 15,
+					y = roundedy + math.sin(angle2) * 15,
 					angle = angle,
 					subimage = 4,
 					scale = 0.8,

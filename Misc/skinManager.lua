@@ -1449,7 +1449,7 @@ local huntressAnims = {
 	[spr.Huntress1Shoot5] = "shoot5"
 }
 
-callback.register("postStep", function()
+callback.register("onStep", function()
 	if not selectionMenu.active and not firstStep then
 		for p, player in ipairs(misc.players) do
 			--print(player:getData().skins_Selection)

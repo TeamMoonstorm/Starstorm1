@@ -27,10 +27,11 @@ SurvivorVariant.setInfoStats(Beekeeper, {{"Strength", 6}, {"Vitality", 5}, {"Tou
 SurvivorVariant.setDescription(Beekeeper, "The &y&Beekeeper&!& carries beehives to fulfill his honey transport mission. He won't be afraid to risk the honey to defend himself if the situation calls for it.")
 
 local sprSkills = Sprite.load("BeekeeperSkills", path.."Skills", 4, 0, 0)
+local sprOriginalSkills = spr.Pyro_Skills
 
 SurvivorVariant.setLoadoutSkill(Beekeeper, "Honey Extraction", "Consume honey to shoot it forward for &y&80% damage.&!& Applies honey, &y&slowing enemies down.", sprSkills, 1)
-SurvivorVariant.setLoadoutSkill(Beekeeper, "Beehive Effect", "Launch bees at a short range, dealing &y&20x10% damage over time&!&. Charges honey per enemy affected.", sprSkills, 2)
-SurvivorVariant.setLoadoutSkill(Beekeeper, "The Big One", "Liberate a hunter bee that attacks enemies affected by honey for up to &y&200x15% damage.&!& After 10 seconds it returns, &g&healing for up to 4x15% hp", sprSkills, 3)
+SurvivorVariant.setLoadoutSkill(Beekeeper, "Beehive Effect", "Launch bees at a short range, dealing &y&10x20% damage over time&!&. Charges honey per enemy affected.", sprSkills, 2)
+SurvivorVariant.setLoadoutSkill(Beekeeper, "The Big One", "Liberate a hunter bee that attacks enemies affected by honey for up to &y&15x200% damage.&!& After 10 seconds it returns, &g&healing for up to 15x4% hp", sprSkills, 3)
 
 local sShoot1 = Sound.load("BeekeeperShoot1", path.."HoneyLoop")
 local sShoot2 = Sound.load("BeekeeperShoot2", path.."BeesLoop")
@@ -88,25 +89,26 @@ local onDrawCall = function()
 		if player:getSurvivor() == sur.Pyro and player:get("dead") == 0 then
 			local playerData = player:getData()
 			if playerData.heat < playerData.maxHeat then
+				local roundedx = math.round(player.x)
 				local sub = 1
 				--[[if playerData.heat >= playerData.maxHeat * 0.7 then
 					sub = 2
 				end]]
 				
-				local yy = player.y + 11
+				local yy = math.round(player.y) + 11
 				
 				graphics.drawImage{
 					image = player:getAnimation("heatBar"),
 					subimage = sub,
-					x = player.x,
+					x = roundedx,
 					y = yy,
 				}
 				
 				graphics.alpha(1)
 				graphics.color(Color.BLACK)
-				local xx = player.x - 12 + (25 * (playerData.heat / playerData.maxHeat)) 
+				local xx = roundedx - 12 + (25 * (playerData.heat / playerData.maxHeat)) 
 				
-				local xxx = player.x + 12
+				local xxx = roundedx + 12
 				graphics.rectangle(xx, yy, xxx, yy + 2, false)
 			end
 		end
@@ -132,9 +134,13 @@ callback.register("onSkinInit", function(player, skin)
 		"Beehive Effect",
 		"Launch bees at a short range, dealing 20x10% damage over time. Charges honey per enemy affected.",
 		sprSkills, 2, 17)
+		player:setSkill(3,
+		"Plan B",
+		"Launch yourself forward. Honey increases verticality.",
+		sprOriginalSkills, 3, 60 * 7)
 		player:setSkill(4,
 		"The Big One",
-		"Liberate a guardian bee. The bee attacks enemies that have the Honey effect for up to 200x15%. After 10 seconds it returns, healing you for up to 4x15% hp.",
+		"Liberate a guardian bee. The bee attacks enemies that have the Honey effect for up to 200x15%. After 10 seconds it returns, healing you for up to 15x4% hp.",
 		sprSkills, 3, 10 * 60)
 		
 		playerData.particleBig = par.Honey
@@ -154,7 +160,7 @@ survivor:addCallback("scepter", function(player)
 	if SurvivorVariant.getActive(player) == Beekeeper then
 		player:setSkill(4,
 		"The Big Ones",
-		"Liberate two guardian bees. The bees attack enemies that have the Honey effect for up to 200x15%. After 10 seconds they returns, healing you for up to 4x15% hp each.",
+		"Liberate two guardian bees. The bees attack enemies that have the Honey effect for up to 15x200%. After 10 seconds they returns, healing you for up to 4x15% hp each.",
 		sprSkills, 4, 10 * 60)
 	end
 end)
@@ -469,11 +475,18 @@ survivor:addCallback("step", function(player, skill, relevantFrame)
 		end]]
 		local usingSkill1 = playerAc.z_skill == 1 and playerAc.activity == 0 and not player:getData().noSkills and (not ar.Distortion.active or playerAc.artifact_lock_choice ~= 0)
 		local usingSkill2 = (playerAc.artifact_lock_choice ~= 0) or playerAc.x_skill == 1 and playerAc.activity == 0 and not player:getData().noSkills and (not ar.Distortion.active or playerAc.artifact_lock_choice ~= 1)
+		local skateboard = player:countItem(it.SwiftSkateboard)
 		
 		if usingSkill1 or usingSkill2 then
 			if not playerData._scz2 then
 				playerData._scz2 = player.xscale
-				playerAc.pHmax = playerAc.pHmax - 0.3
+				if player:countItem(it.SwiftSkateboard) == 0 then
+					playerAc.pHmax = playerAc.pHmax - 0.3
+					playerData._strafing = true
+				else
+					playerData._skateboardSpeed = playerAc.pHmax * math.min((0.7 * skateboard - 1) + 0.3, 3.8)
+					playerAc.pHmax = playerAc.pHmax + playerData._skateboardSpeed
+				end
 				player:setAnimation("walk", player:getAnimation("walkShoot"))
 				player:setAnimation("idle", player:getAnimation("shoot1"))
 				player:setAnimation("jump", player:getAnimation("shoot1"))
@@ -502,7 +515,13 @@ survivor:addCallback("step", function(player, skill, relevantFrame)
 		else
 			if playerData._scz2 then
 				playerData._scz2 = nil
-				playerAc.pHmax = playerAc.pHmax + 0.3
+				if playerData._strafing then
+					playerAc.pHmax = playerAc.pHmax + 0.3
+					playerData._strafing = false
+				else
+					playerAc.pHmax = playerAc.pHmax - playerData._skateboardSpeed
+				end
+				
 				if sShoot1:isPlaying() and playerData.lastBeeSkill == 1 then
 					sShoot1:stop()
 				end

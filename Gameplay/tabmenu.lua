@@ -18,16 +18,16 @@ local items = {}
 		[it.Headstompers] = {maxStack = nil, info = "Hurt enemies by falling for up to 507% damage. Hold down to increase speed.", stackInfo = "+30% damage."},
 		[it.HermitsScarf] = {maxStack = 6, info = "10% chance to dodge an attack.", stackInfo = "+5% chance."},
 		[it.LensMakersGlasses] = {maxStack = 14, info = "+7% Critical Strike chance.", stackInfo = "+7% chance."},
-		[it.LifeSavings] = {maxStack = nil, info = "Earn +$1 every 3 seconds.", stackInfo = "Increased rate."},
-		[it.MeatNugget] = {maxStack = nil, info = "Enemies have an 8% chance to drop meat nuggets, which heal 6 HP.", stackInfo = "+6 HP."},
+		[it.LifeSavings] = {maxStack = nil, info = "Earn +$1 every 3 seconds.", stackInfo = "+$1."},
+		[it.MeatNugget] = {maxStack = nil, info = "Enemies have an 8% chance to drop two meat nuggets, which heal 6 HP.", stackInfo = "+6 HP."},
 		[it.MonsterTooth] = {maxStack = nil, info = "Slaying an enemy heals you for 10 HP.", stackInfo = "+5 HP."},
 		[it.MortarTube] = {maxStack = nil, info = "9% chance to fire a mortar for 170% damage.", stackInfo = "+170% damage."},
 		[it.MysteriousVial] = {maxStack = nil, info = "Increases health regeneration by 1.2.", stackInfo = "+1.2 health regeneration."},
-		[it.PaulsGoatHoof] = {maxStack = 25, info = "Increases movement speed by 20%.", stackInfo = "+20% movement speed."},
+		[it.PaulsGoatHoof] = {maxStack = 25, info = "Increases movement speed by 15%.", stackInfo = "+15% movement speed."},
 		[it.RustyBlade] = {maxStack = 7, info = "+15% chance on hit to bleed an enemy for 4x35% damage.", stackInfo = "+15% chance."},
 		[it.SnakeEyes] = {maxStack = nil, info = "Failing a shrine increases Critical Strike chance by 5% and damage by 1. Stacks up to 6 times. Lost when you succeed.", stackInfo = "+3% chance, +1 damage."},
 		[it.SoldiersSyringe] = {maxStack = 13, info = "+15% attack speed.", stackInfo = "+15% attack speed."},
-		[it.Spikestrip] = {maxStack = nil, info = "When hit, drop spikestrips that slow enemies by 20% and bleed them for 25% damage.", stackInfo = "increases duration."},
+		[it.Spikestrip] = {maxStack = nil, info = "When hit, drop spikestrips that last for 2 seconds. Spikestrips slow enemies by 20% and bleed them for 25% damage.", stackInfo = "+1 second."},
 		[it.SproutingEgg] = {maxStack = nil, info = "+2.4 health regeneration after not being hit for 7 seconds.", stackInfo = "+2.4 health regeneration."},
 		[it.StickyBomb] = {maxStack = nil, info = "8% chance on hit to stick a bomb to enemies for 140% damage.", stackInfo = "+40% damage."},
 		[it.Taser] = {maxStack = nil, info = "7% chance on hit to snare enemies for 1.5 seconds.", stackInfo = "+0.5 seconds."},
@@ -52,12 +52,12 @@ local items = {}
 		[it.PanicMines] = {maxStack = nil, info = "Drop a mine at low health, dealing 500% damage.", stackInfo = "+1 mine."},
 		[it.PredatoryInstincts] = {maxStack = nil, info = "+5% Critical Strike chance. +11% attack speed on Critical Strike, up to 33%.", stackInfo = "+5% Critical Strike chance, +1% attack speed."},
 		[it.PrisonShackles] = {maxStack = nil, info = "Slow enemies by 20% on hit.", stackInfo = "+0.5 seconds duration."},
-		[it.RedWhip] = {maxStack = 14, info = "+80% movement speed upon leaving combat for 1.5 seconds.", stackInfo = "+50% movement speed."},
+		[it.RedWhip] = {maxStack = 14, info = "+60% movement speed upon leaving combat for 1.5 seconds.", stackInfo = "+37.5% movement speed."},
 		[it.RustyJetpack] = {maxStack = 15, info = "Halves gravity, +10% jump height.", stackInfo = "+10% jump height."},
 		[it.SmartShopper] = {maxStack = nil, info = "+25% gold from enemies.", stackInfo = "+25% gold."},
 		[it.TimeKeepersSecret] = {maxStack = 8, info = "Stops time for 3 seconds upon reaching critical health.", stackInfo = "+1 second."},
 		[it.ToughTimes] = {maxStack = nil, info = "Increases Armor by 14.", stackInfo = "+14 Armor."},
-		[it.ToxicCentipede] = {maxStack = nil, info = "Infect an enemy on touch, dealing 50% DPS.", stackInfo = "Increases damage."},
+		[it.ToxicCentipede] = {maxStack = 1, info = "Infect an enemy on touch, dealing 50% DPS.", stackInfo = "Does not stack."},
 		[it.Ukulele] = {maxStack = nil, info = "20% chance on hit to fire chain lightning for 4x33% damage.", stackInfo = "+33% damage."},
 		[it["Will-o-the-wisp"]] = {maxStack = nil, info = "33% chance to detonate slain enemies for 250% damage.", stackInfo = "+100% damage."},
 
@@ -69,26 +69,26 @@ local items = {}
 		[it.CeremonialDagger] = {maxStack = nil, info = "Slain enemies create 4 homing daggers, dealing 100% damage each.", stackInfo = "+2 daggers."},
 		[it.DiosFriend] = {maxStack = nil, info = "Gain an extra life.", stackInfo = "+1 life."},
 		[it.FiremansBoots] = {maxStack = nil, info = "Leave a trail of fire while walking which deals 35% damage.", stackInfo = "+20% damage."},
-		[it.HappiestMask] = {maxStack = nil, info = "Slain enemies become allied ghosts with 70% HP and 50% damage for 15 seconds.", stackInfo = "Increases ghost duration and damage."},
-		[it.HeavenCracker] = {maxStack = 4, info = "Every fourth basic attack pierces enemies.", stackInfo = "Reduces the amount of attacks required."},
+		[it.HappiestMask] = {maxStack = nil, info = "Slain enemies become allied ghosts with 70% damage for 15 seconds.", stackInfo = "+20 HP, +30 damage."},
+		[it.HeavenCracker] = {maxStack = 4, info = "Every fourth basic attack pierces enemies.", stackInfo = "Reduces the amount of attacks required by 1."},
 		[it["Hyper-Threader"]] = {maxStack = nil, info = "Every attack fires a laser, bouncing for 40% damage to 2 enemies.", stackInfo = "+1 bounce."},
 		[it.InterstellarDeskPlant] = {maxStack = nil, info = "Spawn an alien plant when slaying an enemy which heals you for 8 HP when collected.", stackInfo = "+3 HP."},
 		[it.LaserTurbine] = {maxStack = nil, info = "Abilities charge a generator. When full, fire a laser dealing 2000% damage.", stackInfo = "Increases charge per ability."},
-		[it.OldBox] = {maxStack = nil, info = "Drop a box at low health, fearing enemies for 2 seconds.", stackInfo = "Increases minimun health required."},
+		[it.OldBox] = {maxStack = nil, info = "Drop a box at low health, fearing enemies for 2 seconds.", stackInfo = "+1 second."},
 		[it.Permafrost] = {maxStack = nil, info = "6% chance on hit to freeze enemies for 1.5 seconds.", stackInfo = "+6% chance."},
 		[it.PhotonJetpack] = {maxStack = nil, info = "Fly for up to 1.6 seconds. Charges while not in use.", stackInfo = "+0.8 seconds."},
-		[it.PlasmaChain] = {maxStack = nil, info = "Chance on hit to tether onto enemies, dealing 60% DPS.", stackInfo = "Increases max tethers."},
-		[it.RapidMitosis] = {maxStack = 30, info = "Reduces use item cooldown by 25%.", stackInfo = "Stacks multiplicatively."},
+		[it.PlasmaChain] = {maxStack = nil, info = "Chance on hit to tether onto enemies, dealing 60% DPS.", stackInfo = "Increases max tethers by 1."},
+		[it.RapidMitosis] = {maxStack = nil, info = "Reduces use item cooldown by 25%.", stackInfo = "Stacks multiplicatively."},
 		[it.RepulsionArmor] = {maxStack = 5, info = "After taking 6 hits, reduces incoming damage by 83% for 3 seconds.", stackInfo = "+1 second."},
 		[it.ShatteringJustice] = {maxStack = nil, info = "Reduces enemy Armor by 5, up to 25.", stackInfo = "+0.5 second duration."},
 		[it.TelescopicSight] = {maxStack = 5, info = "1% chance to instantly slay an enemy.", stackInfo = "+0.5% chance."},
 		[it.TeslaCoil] = {maxStack = nil, info = "Shock nearby enemies for 150% damage.", stackInfo = "+50% damage."},
 		[it.Thallium] = {maxStack = 1, info = "10% chance on hit to slow enemies by 100% and deal 500% as damage over time.", stackInfo = "Does not stack."},
-		[it.TheHitList] = {maxStack = nil, info = "Randomly marks an enemy. Slaying marked enemies permanently increases damage by 0.5, up to 20.", stackInfo = "increases marked enemies."},
+		[it.TheHitList] = {maxStack = nil, info = "Randomly marks an enemy. Slaying marked enemies permanently increases damage by 0.5, up to 20.", stackInfo = "+1 marked enemy."},
 		[it.TheOlLopper] = {maxStack = 8, info = "Deal Critical Strikes to enemies below 9% health.", stackInfo = "+4% minimum health."},
 		[it.WickedRing] = {maxStack = nil, info = "Critical Strikes reduce all ability cooldowns by 1 second.", stackInfo = "+1 second, +6% Critical Strike chance."},
 
-		[it.BurningWitness] = {maxStack = nil, info = "Slaying an enemy grants a fire trail that gives +5% movement speed speed and +1 damage for 6 seconds.", stackInfo = "+5% movement speed, increases duration."},
+		[it.BurningWitness] = {maxStack = nil, info = "Slaying an enemy grants a fire trail that gives +30% movement speed speed and +1 damage for 6 seconds.", stackInfo = "+2 seconds."},
 		[it.ColossalKnurl] = {maxStack = nil, info = "Increases health by 40, health regeneration by 1.2, and Armor by 6.", stackInfo = "+40 health, +1.2 health regeneration, +6 Armor."},
 		[it.IfritsHorn] = {maxStack = nil, info = "8% chance on hit to create a fire wave, hitting enemies for 220% damage.", stackInfo = "+30% damage."},
 		[it.ImpOverlordsTentacle] = {maxStack = nil, info = "Spawn an imp minion.", stackInfo = "+1 Imp."},
@@ -102,26 +102,26 @@ local items = {}
 		[it.DetritiveTrematode] = {maxStack = 35, info = "Enemies receive damage over time upon dropping below 3% health.", stackInfo = "Increases health threshold."},
 		[it.DormantFungus] = {maxStack = nil, info = "Regenerates 2% of your total health every second while moving.", stackInfo = "Increases health amount multiplicatively."},
 		[it.ArmedBackpack] = {maxStack = 14, info = "18.5% chance on hit of firing a bullet behind you for 150% damage.", stackInfo = "+6.5% chance."},
-		[it.BrassKnuckles] = {maxStack = nil, info = "Deal 40% extra damage to enemies at close range.", stackInfo = "Increases range by 45%."},
+		[it.BrassKnuckles] = {maxStack = nil, info = "Deal 40% extra damage to enemies at close range.", stackInfo = "+45% radius."},
 		[it.Diary] = {maxStack = nil, info = "Earn 0.84 experience per second.", stackInfo = "+0.84 experience per second."},
-		[it.DistinctiveStick] = {maxStack = nil, info = "Grows a tree nearby Teleporters, healing nearby players.", stackInfo = "Increases range."},
+		[it.DistinctiveStick] = {maxStack = nil, info = "Grows a tree nearby Teleporters, healing nearby players.", stackInfo = "+36% radius."},
 		[it.Fork] = {maxStack = nil, info = "Increases base damage by 3.", stackInfo = "+3 base damage."},
-		[it.IceTool] = {maxStack = nil, info = "Gain an extra jump while in contact with a wall. Increases speed while climbing by 50%.", stackInfo = "+1 jump, increases speed up to 250%."},
-		[it.Malice] = {maxStack = nil, info = "Damage dealt spreads to a nearby enemy for 45% damage.", stackInfo = "+1 target, increased range."},
+		[it.IceTool] = {maxStack = "Increases speed up to 250%.", info = "Gain an extra jump while in contact with a wall. Increases speed while climbing by 50%.", stackInfo = "+1 jump, +50% speed."},
+		[it.Malice] = {maxStack = nil, info = "Damage dealt spreads to a nearby enemy for 45% damage.", stackInfo = "+1 target, +13% radius."},
 		--[it.Gift Card] = {maxStack = 12, info = "15% chance for on-hit effects to roll twice.", stackInfo = "+8% chance."},
-		[it.CoffeeBag] = {maxStack = nil, info = "Increases movement speed by 10% and attack speed by 7.5%.", stackInfo = "+10% movement speed, +7.5% attack speed."},
+		[it.CoffeeBag] = {maxStack = nil, info = "Increases movement speed by 7.5% and attack speed by 7.5%.", stackInfo = "+7.5% movement speed, +7.5% attack speed."},
 		[it.WonderHerbs] = {maxStack = nil, info = "Increases healing from all sources by 12%.", stackInfo = "+12% healing from all sources."},
 		[it.Needles] = {maxStack = 49, info = "4% chance on hit to mark enemies for 100% Critical Strike chance. Lasts 3 seconds.", stackInfo = "+2% mark chance."},
-		[it.GuardingAmulet] = {maxStack = nil, info = "Reduces damage taken from behind you by 40%.", stackInfo = "Reduces damage multiplicatively."},
-		[it.MoltenCoin] = {maxStack = nil, info = "7% chance on hit to incinerate enemies for 6 seconds and earn $1.", stackInfo = "+4 seconds, +$1."},
+		[it.GuardingAmulet] = {maxStack = nil, info = "Reduces damage taken from behind you by 30%.", stackInfo = "Reduces damage multiplicatively."},
+		[it.MoltenCoin] = {maxStack = nil, info = "7% chance on hit to incinerate enemies for 120% damage over 3 seconds and earn $1.", stackInfo = "+40% damage, +2 seconds, +$1."},
 		[it.X4Stimulant] = {maxStack = nil, info = "Decreases secondary skill cooldown by 10%.", stackInfo = "-10% multiplicatively."},
 		
-		[it.StrangeCan] = {maxStack = nil, info = "8.5% chance on hit to intoxicate enemies for damage based on target's max HP every 90 seconds.", stackInfo = "+5% chance."},
+		[it.StrangeCan] = {maxStack = 20, info = "8.5% chance on hit to intoxicate enemies for damage based on target's max HP every 90 seconds.", stackInfo = "+5% chance."},
 		[it.BrokenBloodTester] = {maxStack = nil, info = "Earn $2 for every 15 HP regenerated.", stackInfo = "+$2."},
 		[it.Balloon] = {maxStack = nil, info = "Decreases your gravity by 25%.", stackInfo = "-25% multiplicatively."},
 		[it.PrototypeJetBoots] = {maxStack = nil, info = "Explode on jump for 150% damage.", stackInfo = "+100% damage."},
 		[it.PoisonousGland] = {maxStack = nil, info = "Getting hit while at full health creates a cloud of poison for 300% DPS. Lasts 5 seconds.", stackInfo = "+150% DPS."},
-		[it.LowQualitySpeakers] = {maxStack = nil, info = "Gain 55% movement speed while at or below 50% HP.", stackInfo = "Increases duration."},
+		[it.LowQualitySpeakers] = {maxStack = nil, info = "Gain 55% movement speed while at or below 50% HP.", stackInfo = "+35% speed."},
 		[it.Roulette] = {maxStack = nil, info = "Get a random buff that changes every minute.", stackInfo = "Increases buff value by 40%."},
 		[it.CrowningValiance] = {maxStack = nil, info = "All stats are increased when a boss is nearby.", stackInfo = "Further increases stats."},
 		[it.MetachronicTrinket] = {maxStack = "Down to 15 seconds.", info = "Reduces Teleporter charge time by 10 seconds.", stackInfo = "-10 seconds."},
@@ -144,14 +144,14 @@ local items = {}
 		[it.Insecticide] = {maxStack = nil, info = "All attacks poison enemies for 17.5% damage over 4 seconds.", stackInfo = "+2 seconds."},
 		[it.BabysToys] = {maxStack = nil, info = "Go back 3 levels while keeping all your stats.", stackInfo = "-3 levels."},
 		[it.CompositeInjector] = {maxStack = nil, info = "Merge one dropped use item with the one equipped.", stackInfo = "+1 merge."},
-		[it.SwiftSkateboard] = {maxStack = 5, info = "You can move while using any skill.", stackInfo = "+70% movement speed while using a skill."},
+		[it.SwiftSkateboard] = {maxStack = 5, info = "You can move while using any skill. Using a skill grants 100% movement speed", stackInfo = "+70% movement speed while using a skill."},
 		[it.JudderingEgg] = {maxStack = nil, info = "A baby wurm protects you, attacking surrounding enemies for 10x90% damage.", stackInfo = "+1 baby wurm."},
 		[it.PortableReactor] = {maxStack = 8, info = "Become invincible for 40 seconds after entering a stage.", stackInfo = "+15 seconds."},
 		[it.BaneFlask] = {maxStack = 8, info = "All attacks apply Bane, dealing 30% damage every 2 seconds. Debuffs spread to nearby enemies when slain.", stackInfo = "Increases range of spread by 100%."},
 		[it.GalvanicCore] = {maxStack = 8, info = "10% chance on hit to stun. Stunned enemies debuff all nearby enemies, reducing their HP by 20%, movement speed by 0.8, and damage by 30%.", stackInfo = "+7% chance, +30% debuff range."},
 		[it.GemBreacher] = {maxStack = nil, info = "Critical Strikes give you +3 temporary shield, up to 500.", 
 		stackInfo = "+500 shield cap."},
-		[it.ReflexPlus] = {maxStack = nil, info = "Tap a hprizontal direction twice to dash for brief immunity, up to 3 charges. Recharges every 4 seconds", stackInfo = "20% faster recharge, multiplicatively."},
+		[it.ReflexPlus] = {maxStack = nil, info = "Tap a horizontal direction twice to dash for brief immunity, up to 3 charges. Recharges every 4 seconds", stackInfo = "20% faster recharge, multiplicatively."},
 		[it["3DVisor"]] = {maxStack = nil, info = "On activating the teleporter, all previously existing enemies are marked for an instakill for 12 seconds.", stackInfo = "+7 seconds."},
 		
 		[it.ShellPiece] = {maxStack = nil, info = "Gain immunity for 3 seconds near death (once per stage).", stackInfo = "+1 time per stage."},
@@ -194,11 +194,11 @@ local items = {}
 	}
 	
 	if disabledstacks then
-		specialInfo[it.RedWhip] = {maxStack = 1, info = "+80% movement speed upon leaving combat for 1.5 seconds.", stackInfo = "Doesn't stack."}
+		specialInfo[it.RedWhip] = {maxStack = 1, info = "+60% movement speed upon leaving combat for 1.5 seconds.", stackInfo = "Doesn't stack."}
 		specialInfo[it.DiosFriend] = {maxStack = 1, info = "Gain an extra life.", stackInfo = "Doesn't stack."}
 	end
 	if global.rormlflag.ss_og_spikestrip then
-		specialInfo[it.Spikestrip] = {maxStack = nil, info = "When hit, drop spikestrips. Spikestrips slow enemies by 20%.", stackInfo = "Increases duration."}
+		specialInfo[it.Spikestrip] = {maxStack = nil, info = "When hit, drop spikestrips that last for 2 seconds. Spikestrips slow enemies by 20%.", stackInfo = "+1 second."}
 	end
 	if not global.rormlflag.ss_og_snakeeyes then
 		specialInfo[it.SnakeEyes] = {maxStack = nil, info = "Failing a shrine increases Critical Strike chance by 5%. Stacks up to 6 times. Lost when you succeed.", stackInfo = "+3% chance."}
@@ -492,7 +492,7 @@ callback.register("onHUDDraw", function()
 					graphics.alpha(0.9)
 					graphics.color(Color.fromHex(0x332B3C))
 					graphics.rectangle(xx + (w / 6), yyy + 3, w - xx - 3, yyy + block - 3)
-					graphics.rectangle(xx + (w / 6) - 38, yyy + 3, xx + (w / 6) - 1, yyy + (10 * scale), false)
+					graphics.rectangle(xx + (w / 6) - 25 - (12 * scale), yyy + 3, xx + (w / 6) - 1, yyy + (10 * scale), false)
 					
 					-- IMAGE
 					if player:get("dead") == 1 then
@@ -519,7 +519,7 @@ callback.register("onHUDDraw", function()
 							yscale = player.yscale,
 							scale = scale
 						}
-						if player:getSurvivor() == sur.Huntress and player:get("half") == 1 then
+						if (player:getSurvivor() == sur.Huntress or player:getSurvivor() == sur.pyro)  and player:get("half") == 1 then
 							graphics.drawImage{
 								image = Sprite.fromID(player:get("sprite_index2")) or spr.Nothing,
 								subimage = player:get("image_index2"),
@@ -583,10 +583,11 @@ callback.register("onHUDDraw", function()
 							table.insert(stats, {"Player Kills: ", player:getData().totalPlayerKills, "Total player kills in this run."})
 						end
 					end
+					
 					table.insert(stats, {"Damage: ", math.floor(player:get("damage")), "Damage dealt at 100%."})
 					table.insert(stats, {"Attack Spd: ", math.round(player:get("attack_speed") * 100).."%", "The speed of attacks."})
 					table.insert(stats, {"Armor: ", math.floor(player:get("armor")), "Damage reduction."})
-					table.insert(stats, {"Speed: ", math.floor(player:get("pHmax") * 10) / 10, "Movement speed."})
+					table.insert(stats, {"Speed: ", (math.floor(math.abs(player:get("pHspeed")) * 10) / 10), "Movement speed."})
 					table.insert(stats, {"Crit Chance: ", math.min(math.floor(player:get("critical_chance")), 100).."%", "Chance to deal double damage."})
 					table.insert(stats, {"Regen: ", (math.floor(player:get("hp_regen") * 600) / 10).."HP/s", "Health regenerated per second."})
 					
@@ -628,12 +629,12 @@ callback.register("onHUDDraw", function()
 						graphics.alpha(0.6)
 						customBar(xx + 6, yyy + staty - (5 * scale), xx + (w / 6) - 6, yyy + staty + (1 * scale), player:get("hp"), player:get("maxhp"), true, Color.fromGML(player:get("hud_health_color")))
 						graphics.color(Color.WHITE)
-						graphics.print(math.floor(player:get("hp")).."/"..player:get("maxhp"), xx + (w / 11.5), yyy + staty + 1, textsize, graphics.ALIGN_MIDDLE, graphics.ALIGN_CENTRE)
+						graphics.print(math.floor(player:get("hp")).."/"..player:get("maxhp"), xx + (w / 11.5), yyy + staty - (1.5 * (scale - 1)), textsize, graphics.ALIGN_MIDDLE, graphics.ALIGN_CENTRE)
 						
 						-- EXPERIENCE
 						customBar(xx + 6, yyy + staty + (3 * scale), xx + (w / 6) - 6, yyy + staty + (5 * scale), player:get("expr"), player:get("maxexp"), true, Color.fromHex(0xA8DFDA))
 						graphics.color(Color.WHITE)
-						graphics.print("level "..player:get("level"), xx + (w / 11.5), yyy + staty + (5.5 * scale), 3, graphics.ALIGN_MIDDLE, graphics.ALIGN_CENTRE)
+						graphics.print("level "..player:get("level"), xx + (w / 11.5), yyy + staty + (4.5 * (scale)) + 1 - 0.5 * scale, 3, graphics.ALIGN_MIDDLE, graphics.ALIGN_CENTRE)
 					end
 					
 					-- DIVIDER LINE

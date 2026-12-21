@@ -43,7 +43,7 @@ callback.register("onSkinInit", function(player, skin)
 		end
 		player:setSkill(1,
 		"Fierce",
-		"Cut in front of you.",
+		"Slice twice in front of you for 170% total damage.",
 		sprSkills, 1, 40)
 		player:setSkill(3,
 		"Hunter",
@@ -66,13 +66,19 @@ survivor:addCallback("onSkill", function(player, skill, relevantFrame)
 				sShoot:play(1.2 + math.random() * 0.2, 0.6)
 				if not player:survivorFireHeavenCracker(1.4) then
 					for i = 0, playerAc.sp do
-						player:fireExplosion(player.x, player.y, 20 / 19, 6 / 4, 1.1, nil, spr.Sparks10):set("stun", 0.25)
+						local fierce = player:fireExplosion(player.x, player.y, 20 / 19, 6 / 4, 1.1, nil, spr.Sparks10):set("stun", 0.25)
+						if i ~= 0 then
+							fierce:set("climb", i * 8)
+						end
 					end
 				end
 			elseif relevantFrame == 5 then
 				sShoot:play(1.6 + math.random() * 0.2, 0.6)
 				for i = 0, playerAc.sp do
-					player:fireExplosion(player.x, player.y, 20 / 19, 6 / 4, 0.6, nil, spr.Sparks10r):set("stun", 0.25)
+					local fierce = player:fireExplosion(player.x, player.y, 20 / 19, 6 / 4, 0.6, nil, spr.Sparks10r):set("stun", 0.25)
+					if i ~= 0 then
+						fierce:set("climb", i * 8)
+					end
 				end
 			end
 		elseif skill == 3 then

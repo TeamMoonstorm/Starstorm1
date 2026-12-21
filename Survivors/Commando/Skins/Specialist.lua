@@ -88,13 +88,8 @@ end)
 objGrenade:addCallback("destroy", function(self)
 	local selfData = self:getData()
 	if selfData.parent and selfData.parent:isValid() then
-		for i = 0, selfData.parent:get("sp") do
-			local r = selfData.range
-			local explosion = selfData.parent:fireExplosion(self.x, self.y + 4, r / 19, r / 4, 3.1, sprDirtExplosion, spr.Sparks):set("stun", 1.3)
-			if i ~= 0 then
-				explosion:set("climb", i * 8)
-			end
-		end
+		local r = selfData.range
+		local explosion = selfData.parent:fireExplosion(self.x, self.y + 4, r / 19, r / 4, 3.1, sprDirtExplosion, spr.Sparks):set("stun", 1.3)
 		sfx.RiotGrenade:play(0.8 + math.random() * 0.2, 1)
 	end
 end)
@@ -149,9 +144,9 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 			if relevantFrame == 1 then
 				sShoot:play(0.8 + math.random() * 0.2)
 				for i = 0, playerAc.sp do
-					local grenade = objGrenade:create(player.x, player.y):getData()
-					grenade.xspeed = playerAc.pHspeed + 3 * player.xscale
-					grenade.yspeed = - 2
+					local grenade = objGrenade:create(player.x, player.y ):getData()
+					grenade.xspeed = playerAc.pHspeed + 3 * player.xscale - player.xscale * i / 6
+					grenade.yspeed = - 2 - i / 2
 					grenade.parent = player
 					grenade.team = playerAc.team
 				end

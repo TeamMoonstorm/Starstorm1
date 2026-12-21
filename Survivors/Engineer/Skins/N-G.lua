@@ -28,7 +28,7 @@ local sShoot1= Sound.load("NGShoot1", path.."Shoot1")
 local sShoot3= Sound.load("NGShoot3", path.."Shoot3")
 
 SurvivorVariant.setLoadoutSkill(NG, "WELDING BEAM DISCHARGE", "RELEASE A BEAM DEALING &y&100% IMPACT + 100% ELECTRIC DAMAGE. &y&STUNS USERS BRIEFLY.", sprSkills, 1)
-SurvivorVariant.setLoadoutSkill(NG, "RAPID DISPLACEMENT", "&b&MOVE FORWARD &!&PUSHING ANY USERS IN THE WAY FOR &y&100% DAMAGE.", sprSkills, 2)
+SurvivorVariant.setLoadoutSkill(NG, "RAPID DISPLACEMENT", "&b&MOVE FORWARD &!&PUSHING ANY USERS IN THE WAY FOR &y&100% INITIAL DAMAGE + 10% DAMAGE ON SUBSEQUENT HITS.", sprSkills, 2)
 
 NG.endingQuote = "..and so it left, calculating an unprobable fate."
 
@@ -49,7 +49,7 @@ local onHitCall = function(damager, hit, x, y)
 	if damager:getData().lightning then
 		local parent = damager:getParent()
 		local lightning = obj.ChainLightning:create(x, y)
-		lightning:set("damage", math.ceil(damager:getData().lightning))
+		lightning:set("damage", math.ceil(damager:get("damage")))
 		lightning:set("bounce", 3)
 		lightning:set("team", parent:get("team"))
 		lightning:set("parent", parent.id)
@@ -69,7 +69,7 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 				if not player:survivorFireHeavenCracker(1) then
 					local color = Color.fromHex(0x25DE70)
 					for i = 0, playerAc.sp do
-						local bullet = player:fireBullet(player.x, player.y + 2, player:getFacingDirection(), 310, 1, spr.EngiGrenadeExplosion)
+						local bullet = player:fireBullet(player.x, player.y - 2, player:getFacingDirection(), 310, 1, spr.EngiGrenadeExplosion)
 						bullet:set("stun", 1)
 						bullet:getData().lightning = playerAc.damage
 						bullet:getData().lightningColor = color
@@ -142,10 +142,10 @@ callback.register("onSkinInit", function(player, skin)
 			player:survivorSetInitialStats(120, 12, 0.012)
 		end
 		player:setSkill(1,
-		"Welding Beam Discharge", "Fire a beam dealing 100% impact + 100% electric damage. Stuns enemies briefly.",
+		"WELDING BEAM DISCHARGE", "RELEASE A BEAM DEALING 100% IMPACT + 100% ELECTRIC DAMAGE. &y&STUNS USERS BRIEFLY.",
 		sprSkills, 1, 1 * 60)
 		player:setSkill(3,
-		"Rapid Displacement", "Move forward pushing any enemies in the way for 100% damage.",
+		"RAPID DISPLACEMENT", "MOVE FORWARD &!&PUSHING ANY USERS IN THE WAY FOR 100% INITIAL DAMAGE + 10% DAMAGE ON SUBSEQUENT HITS.",
 		sprSkills, 2, 5 * 60)
 		
 		player:getData()._hi = 0

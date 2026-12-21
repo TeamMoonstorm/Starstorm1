@@ -34,7 +34,7 @@ relicCrate.sprite = sprRelicCrate
 
 local sVoidPortal = Sound.load("VoidPortal", "Interactables/Resources/voidPortal")
 local sVoidChest = Sound.load("VoidChestActivate", "Interactables/Resources/voidChestActivate")
-local sVoidChestSmall = Sound.load("VoidChestSmall", "Interactables/Resources/VoidChestSmall")
+-- local sVoidChestSmall = Sound.load("VoidChestSmall", "Interactables/Resources/VoidChestSmall")
 local sVoidShards = Sound.load("VoidShards", "Interactables/Resources/voidShards")
 local sVoidAccumulator = Sound.load("VoidAccumulator", "Interactables/Resources/voidAccumulator")
 local sEscapePod = Sound.load("EscapePod", "Interactables/Resources/escapePod")
@@ -125,6 +125,7 @@ _newInteractables = {
 			onSSInteractableAction(object, player)
 			procFireworks(object, player)
 			sfx.Shrine1:play()
+			misc.shakeScreen(3)
 			object:set("activator", player.id)
 			object:set("active", 2)
 			object:set("charges", object:get("charges") - 1)
@@ -170,6 +171,7 @@ _newInteractables = {
 			onSSInteractableAction(object, player)
 			procFireworks(object, player)
 			sEscapePod:play(0.9 + math.random() * 0.2)
+			misc.shakeScreen(3)
 			object:set("activator", player.id)
 			object:set("active", 2)
 			if global.quality > 1 then
@@ -198,6 +200,7 @@ _newInteractables = {
 		activation = function(object, player)
 			onSSInteractableAction(object, player)
 			sfx.Shrine1:play(0.7)
+			misc.shakeScreen(3)
 			procFireworks(object, player)
 			object:set("activator", player.id)
 			object:set("active", 2)
@@ -283,6 +286,7 @@ _newInteractables = {
 			--end
 			data.func = false
 			sfx.Chest1:play(0.95)
+			misc.shakeScreen(3)
 			if net.host then
 				for i = 1, data.amount do
 					data.item:create(object.x, object.y - 25)
@@ -415,7 +419,7 @@ _newInteractables = {
 	},
 	[require("Interactables.expChest")] = {
 		name = "Experience Chest",
-		activation = function(object, player)
+		--[[activation = function(object, player)
 			local data = object:getData()
 			onSSInteractableAction(object, player)
 			procFireworks(object, player)
@@ -427,7 +431,8 @@ _newInteractables = {
 				obj.EfExp:create(object.x, object.y - 5):set("value", math.ceil(Difficulty.getScaling() * 3)):set("target", player.id)
 			end
 			sfx.Chest1:play(1.4)
-		end
+			misc.shakeScreen(3)
+		end]]
 	},
 	[require("Interactables.remChoice")] = {
 		name = "Remuneration Offering",
@@ -588,7 +593,7 @@ _newInteractables = {
 	},
 	[require("Interactables.voidChestSmall")] = {
 		name = "Small Void Chest",
-		activation = function(object, player)
+--[[		activation = function(object, player)				-- the way i converted small void chest into a chest is a bit hacky and these are no longer needed
 			onSSInteractableAction(object, player)
 			procFireworks(object, player)
 			sVoidChestSmall:play(0.9 + math.random() * 0.2)
@@ -597,7 +602,7 @@ _newInteractables = {
 			object:set("activator", player.id)
 			object:set("active", 2)
 			object:getData().timer = 20
-		end,
+		end,]]
 		data = {chance = 60, min = 2, max = 4, mpScale = 0.3, stages = VOID_STAGES}
 	},
 	[require("Interactables.judgement")] = {

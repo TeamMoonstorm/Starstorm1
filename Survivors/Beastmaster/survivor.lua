@@ -316,7 +316,9 @@ beastmaster:addCallback("onSkill", function(player, skill, relevantFrame)
 				bullet:getData()._chirrTag = true
 				bullet:set("knockback", bullet:get("knockback") + 5)
 				bullet:set("knockup", bullet:get("knockup") + 1)
-				bullet:set("climb", i * 8)
+				if i ~= 0 then
+					bullet:set("climb", i * 8)
+				end
 				bullet:set("stun", bullet:get("stun") + 2)
 			end
 		end

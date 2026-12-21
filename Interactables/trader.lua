@@ -148,6 +148,12 @@ ss.whitelist.zanzanQuotes = {
 	Cheeseburger = {"Holy shit!!", "Dude!!"}
 }
 
+QuotesTrader = {}
+QuotesTrader.add = function(obj, quote)
+	ss.whitelist.zanzanQuotes[obj] = quote
+end
+export("QuotesTrader")
+
 local sprCrystal = Sprite.find("Void Shard")
 local sprExit = Sprite.load("CancelCrate", "Misc/Menus/cancelCrate", 1, 15, 15)
 

@@ -91,6 +91,12 @@ local quotes = {
 	timeStop = {"Time....... MEANINGLESS.....", "Your joke.... OF NO USE WITH ME......", "Another.... FRUITLESS ATTEMPT.....", "Your trinkets..... CAN'T STOP ME....."}
 }
 
+QuotesBoss = {}
+QuotesBoss.add = function(obj, quote)
+	quotes.playerReference[obj] = quote
+end
+export("QuotesBoss")
+
 local getScalingFactor = function()
 	return 0.15 + #obj.P:findMatching("dead", 0) * 0.15
 end
@@ -545,6 +551,7 @@ obj.VBoss1:addCallback("step", function(self)
 				end
 				if foundPlayer then
 					selfData.personalSel = foundPlayer
+					log(selfData.personalSel)
 					selfData.quote = quotes.playerReference[selfData.personalSel][1]
 					selfData.quoteCooldown = 15
 				else
@@ -1686,21 +1693,15 @@ obj.VBoss3:addCallback("step", function(self)
 			else
 				selfData.createdNems = true
 				if net.host then
-					local nemeses = {
-						obj.NemesisCommando,
-						obj.NemesisEnforcer,
-						obj.NemesisBandit,
-						obj.NemesisHuntress,
-						obj.NemesisJanitor,
-						obj.NemesisMiner,
-						obj.NemesisSniper,
-						obj.NemesisMercenary,
-						obj.NemesisLoader,
-						obj.NemesisExecutioner
-					}
-					
+					local bossNemeses = NemesisBoss.get()
+					local edictNemeses = {}
+					for o, d in pairs(bossNemeses) do
+						table.insert(edictNemeses, o)
+					end
+					log(edictNemeses)
+		
 					local validNemeses = {}
-					for i, object in ipairs(nemeses) do
+					for i, object in ipairs(edictNemeses) do
 						if not runData["killed"..object:getName()] then
 							table.insert(validNemeses, object)
 						end

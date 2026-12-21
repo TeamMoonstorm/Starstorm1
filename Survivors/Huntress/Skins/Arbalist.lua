@@ -52,9 +52,14 @@ callback.register("onSkinInit", function(player, skin)
 		"Throw two glaives that bounce to up to 4 enemies for 300% damage. Increases by 30% per bounce",
 		sprOriginalSkills, 2, 60 * 4)
 		player:setSkill(4,
-		"Dual Serving",
+		"Cluster Bombs",
 		"Fire two explosive arrows for 320% damage. The arrows drop bomblets that detonate for 6x80%.",
 		sprOriginalSkills, 4, 60 * 7)
+	end
+end)
+survivor:addCallback("scepter", function(player)
+	if SurvivorVariant.getActive(player) == Arbalist then
+		player:setSkill(4, "Mk20 Rockeye II", "Fire two explosive arrows for 320% damage. The arrows drop bomblets that detonate for 12x80%.", sprOriginalSkills, 5, 60 * 7)
 	end
 end)
 survivor:addCallback("levelUp", function(player)
@@ -63,33 +68,38 @@ survivor:addCallback("levelUp", function(player)
 		player:set("attack_speed", player:get("attack_speed") - 0.025)
 	end
 end)
+
+local function shoot(bullet, player, i)
+	sShoot:play(0.9 + math.random() * 0.2)
+	bullet:set("parent", player.id)
+	bullet:set("direction", player:getFacingDirection())
+end
+
 survivor:addCallback("useSkill", function(player, skill)
 	local playerAc = player:getAccessor()
+	log(player:get("sp"))
 	if SurvivorVariant.getActive(player) == Arbalist then
 		local bullet = nil
 		if skill == 1 then
 			for i = 0, player:get("sp") do
-				bullet = obj.HuntressBolt1:create(player.x + 12 * player.xscale, player.y - i * 5)
+				if not player:survivorFireHeavenCracker(1.2) then
+					shoot(obj.HuntressBolt1:create(player.x + 12 * player.xscale, player.y - i * 10), player, i)
+				end
 			end
 		elseif skill == 2 then
 			for i = 0, player:get("sp") do
-				bullet = obj.HuntressBoomerang:create(player.x + 12 * player.xscale, player.y - i * 5)
+				shoot(obj.HuntressBoomerang:create(player.x + 12 * player.xscale, player.y - i * 10), player, i)
 			end
 		elseif skill == 4 then
 			if player:get("scepter") > 0 then
 				for i = 0, player:get("sp") do
-					bullet = obj.HuntressBolt3:create(player.x + 12 * player.xscale, player.y - i * 5)
+					shoot(obj.HuntressBolt3:create(player.x + 12 * player.xscale, player.y - i * 10), player, i)
 				end
 			else
 				for i = 0, player:get("sp") do
-					bullet = obj.HuntressBolt2:create(player.x + 12 * player.xscale, player.y - i * 5)
+					shoot(obj.HuntressBolt2:create(player.x + 12 * player.xscale, player.y - i * 10), player, i)
 				end
 			end
-		end
-		if bullet then
-			sShoot:play(0.9 + math.random() * 0.2)
-			bullet:set("parent", player.id)
-			bullet:set("direction", player:getFacingDirection())
 		end
 	end
 end)

@@ -1,5 +1,4 @@
 -- Boaroness
-
 local path = "Survivors/Baroness/Skins/Boaroness/"
 
 local survivor = Survivor.find("Baroness", "Starstorm")
@@ -29,8 +28,14 @@ local Boaroness = SurvivorVariant.new(survivor, "Boaroness", sprSelect, {
 	palette = Sprite.load("BoaronessPal", path.."Palette", 1, 0, 0)
 }, Color.fromHex(0x9B9183))
 SurvivorVariant.setInfoStats(Boaroness, {{"Strength", 6}, {"Vitality", 5}, {"Toughness", 2}, {"Agility", 9}, {"Difficulty", 4}, {"Instinct", 8}})
-SurvivorVariant.setDescription(Boaroness, "Molded by the planet, the &y&Boaroness&!& makes use of tamed boars to get what she wants whenever she wants it.")
-Boaroness.displayName = "Nomad"
+
+if global.rormlflag.ss_nomad then
+     Boaroness.displayName = "Nomad"
+     SurvivorVariant.setDescription(Boaroness, "Molded by the planet, the &y&Nomad&!& makes use of tamed boars to get what she wants whenever she wants it.")
+else
+     Boaroness.displayName = "Boaroness"
+     SurvivorVariant.setDescription(Boaroness, "Molded by the planet, the &y&Boaroness&!& makes use of tamed boars to get what she wants whenever she wants it.")
+end
 
 local sprSkills = Sprite.load("BoaronessSkills", path.."Skills", 6, 0, 0)
 local sShoot4 = Sound.load("BoaronessShoot4", path.."Shoot4")

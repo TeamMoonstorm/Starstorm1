@@ -49,8 +49,8 @@ local onPlayerDrawCall = function(player)
 		local alpha = math.cos(global.timer * 0.05) * 0.2
 		graphics.alpha(0.4 + alpha + addAlpha)
 		graphics.color(Color.fromHex(0xC638FF))
-		local xx = player.x + alpha * 7 + 11 * player.xscale * - 1
-		graphics.line(xx, player.y - 7, xx, player.y + 5, 2 + addSize)
+		local xx = math.round(player.x) + alpha * 7 + 11 * player.xscale * - 1
+		graphics.line(xx, math.round(player.y) - 7, xx, math.round(player.y) + 5, 2 + addSize)
 	end
 end
 it.GuardingAmulet:addCallback("pickup", function(player)

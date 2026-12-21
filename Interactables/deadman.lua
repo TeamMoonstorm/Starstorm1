@@ -54,6 +54,7 @@ obj.Deadman2:addCallback("step", function(self)
 		if self.subimage >= 9 and not selfData.spawned then
 			selfData.spawned = true
 			createSynced(obj.Bug, self.x, self.y)
+			misc.shakeScreen(5)
 		end
 		if self.subimage >= self.sprite.frames then
 			self.spriteSpeed = 0

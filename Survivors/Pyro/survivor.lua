@@ -82,7 +82,7 @@ pyro.loadoutSprite = Sprite.load("Pyro_Select", path.."select", 14, 2, 0)
 pyro:setLoadoutInfo(
 [[The &y&Pyro&!& uses heat to his advantage, equipped with a flamethrower,
 &y&scorch&!& enemies to build up his heat gauge, as with high heat levels, other abilities
-are empowered. The Pyro is also able to distance himself from threats with &y&suppressive fire&!&, 
+are empowered. The Pyro is also able to distance himself from threats with &y&"Suppressive Fire"&!&, 
 while clearing groups of enemies with &y&Blazeborne.]], sprSkills)
 
 -- Skill descriptions
@@ -91,13 +91,13 @@ pyro:setLoadoutSkill(1, "Scorch",
 [[Heat up by burning nearby enemies for &y&40% damage&!&.
 ]] .. colorString("High heat sets enemies on fire,", pyroFlavorColor) .. [[&!& dealing damage over time.]])
 
-pyro:setLoadoutSkill(2, [["Supressive Fire"]],
+pyro:setLoadoutSkill(2, [["Suppressive Fire"]],
 [[Consume heat and burn enemies for &y&80% damage&!&, pushing them back.
 ]] .. colorString("High heat applies extra damage.", pyroFlavorColor).." Always sets enemies on fire.")
 
 pyro:setLoadoutSkill(3, "Plan B",
 [[&y&Launch yourself forward.
-]] .. colorString("Heat launches yourself upward instead.", pyroFlavorColor))
+]] .. colorString("Heat increases verticality.", pyroFlavorColor))
 
 pyro:setLoadoutSkill(4, "Blazeborne",
 [[Launch heat pellets that deal &y&&y&150% damage&!& and set enemies on fire.
@@ -118,11 +118,14 @@ pyro:addCallback("init", function(player)
 	local playerData = player:getData()
 	
 	playerData._flight = nil
+	playerData._strafing = false
 	playerData.heat = 0
 	playerData.maxHeat = 100
+	playerData.heatReplenishDelay = -1
 	playerData.particleBig = par.PyroJump
 	playerData.particleSmall = par.PyroBullet
 	playerData.particleSmall2 = par.PyroBullet2
+	playerData.skateboardException = true
 	
 	player:setAnimations(sprites)
 	
@@ -135,7 +138,7 @@ pyro:addCallback("init", function(player)
 	player:setSkill(1, "Scorch", "Ignite enemies at close range for 40% damage. Heat burns them.",
 	sprSkills, 1, 10)
 		
-	player:setSkill(2, "Supressive Fire", "Ignite at a closer range for 80% damage and high knockback. Consumes heat.",
+	player:setSkill(2, [["Suppressive Fire"]], "Ignite at a closer range for 80% damage and high knockback. Consumes heat.",
 	sprSkills, 2, 10)
 		
 	player:setSkill(3, "Plan B", "Launch yourself forward. Heat increases verticality.",
@@ -230,7 +233,7 @@ pyro:addCallback("useSkill", function(player, skill)
 			playerAc.z_skill = 1
 		elseif skill == 2 and not playerData.skin_skill2Override then
 			-- X skill (Supressive Fire)
-			if playerData.heat > 0 then
+			if playerData.heat >= 1 then
 				shootFire(player, 40, 0.8, player:getAnimation("fire2"), nil, skill)
 			else
 				cd = false
@@ -528,18 +531,32 @@ pyro:addCallback("step", function(player)
 	if not playerData.heat_override and playerData.heat > 0 then
 		playerData.heat = math.approach(playerData.heat, 0, 0.08)
 	end
+
 	--[[if syncControlRelease(player, "ability1") then
 		playerAc.z_skill = 0
 	end
 	if syncControlRelease(player, "ability2") then
 		playerAc.x_skill = 0
 	end]]
+	
+	if playerData.heatReplenishDelay > -1 then
+		playerData.heatReplenishDelay = playerData.heatReplenishDelay - 1
+	end
+	
 	local usingSkill1 = playerAc.z_skill == 1 and playerAc.activity == 0 and not player:getData().noSkills and not playerData.skin_skill1Override and (not ar.Distortion.active or playerAc.artifact_lock_choice ~= 0)
 	local usingSkill2 = playerAc.x_skill == 1 and playerData.heat > 0 and playerAc.activity == 0 and not player:getData().noSkills and not playerData.skin_skill2Override and (not ar.Distortion.active or playerAc.artifact_lock_choice ~= 1) 
+	local skateboard = player:countItem(it.SwiftSkateboard)	-- i apologise for this being so hacky
+	
 	if usingSkill1 or usingSkill2 then
 		if not playerData._scz then
 			playerData._scz = player.xscale
-			playerAc.pHmax = playerAc.pHmax - 0.4
+			if skateboard == 0 then
+				playerAc.pHmax = playerAc.pHmax - 0.4
+				playerData._strafing = true
+			else
+				playerData._skateboardSpeed = playerAc.pHmax * math.min((0.7 * skateboard - 1) + 0.3, 3.8)
+				playerAc.pHmax = playerAc.pHmax + playerData._skateboardSpeed
+			end
 			player:setAnimation("walk", player:getAnimation("walkShoot"))
 			player:setAnimation("idle", player:getAnimation("shoot1"))
 			player:setAnimation("jump", player:getAnimation("shoot1"))
@@ -554,22 +571,27 @@ pyro:addCallback("step", function(player)
 			end
 		end
 		
-		if playerAc.z_skill == 1 and playerAc.x_skill == 0 then
+		if playerAc.z_skill == 1 and playerAc.x_skill == 0 and playerData.heatReplenishDelay == -1 then
 			playerData.heat = math.approach(playerData.heat, playerData.maxHeat, 0.4 * playerAc.attack_speed)
-		else
+		elseif playerAc.x_skill == 1 and playerData.heat >= 1 then
 			playerData.heat = math.approach(playerData.heat, 0, 0.5)
+			playerData.heatReplenishDelay = math.ceil(10.5 + 10.5 / playerAc.attack_speed)
 		end
 	else
 		if playerData._scz then
 			playerData._scz = nil
-			playerAc.pHmax = playerAc.pHmax + 0.4
+			if playerData._strafing then
+				playerAc.pHmax = playerAc.pHmax + 0.4
+				playerData._strafing = false
+			else
+				playerAc.pHmax = playerAc.pHmax - playerData._skateboardSpeed
+			end
 			sfx.PyroShoot1:stop()
 			player:setAnimation("walk", player:getAnimation("_walk"))
 			player:setAnimation("idle", player:getAnimation("_idle"))
 			player:setAnimation("jump", player:getAnimation("_jump"))
 		end
 	end
-	
 	if playerData._flight then
 		playerData.particleBig:burst("middle", player.x - (4 * player.xscale), player.y + 2, 2)
 		if playerAc.pVspeed >= -0.1 or playerAc.free == 0 then
@@ -578,7 +600,7 @@ pyro:addCallback("step", function(player)
 		end
 	end
 		
-	if playerAc.moveRight == 1 or playerAc.moveLeft == 1 then
+	if (playerAc.moveRight == 1 or playerAc.moveLeft == 1) and skateboard == 0 then
 		if not playerData._moving then
 			playerData._moving = true
 			playerAc.attack_speed = playerAc.attack_speed - 0.2
@@ -627,25 +649,26 @@ local onDrawCall = function()
 			local playerData = player:getData()
 			
 			if playerData.heat > 0 and not playerData.heat_override then
+				local roundedx = math.round(player.x)
 				local sub = 1
 				if playerData.heat >= playerData.maxHeat * 0.7 then
 					sub = 2
 				end
 				
-				local yy = player.y + 11
+				local yy = math.round(player.y) + 11
 				
 				graphics.drawImage{
 					image = player:getAnimation("heatBar"),
 					subimage = sub,
-					x = player.x,
+					x = roundedx,
 					y = yy,
 				}
 				
 				graphics.alpha(1)
 				graphics.color(Color.BLACK)
-				local xx = player.x - 12 + (25 * (playerData.heat / playerData.maxHeat)) 
+				local xx = roundedx - 12 + (25 * (playerData.heat / playerData.maxHeat)) 
 				
-				local xxx = player.x + 12
+				local xxx = roundedx + 12
 				graphics.rectangle(xx, yy, xxx, yy + 2, false)
 			end
 		end

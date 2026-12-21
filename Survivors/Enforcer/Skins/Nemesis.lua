@@ -55,7 +55,7 @@ local animations = {
 				player:survivorSetInitialStats(119, 11.5, 0.0095)
 			end
 			player:setSkill(1,
-			"Hammer",
+			"Golden Hammer",
 			"Bash close enemies for 500% damage.",
 			sprSkill, 1, 39)
 			player:setSkill(2,

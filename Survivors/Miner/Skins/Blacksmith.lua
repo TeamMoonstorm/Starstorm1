@@ -19,20 +19,22 @@ local Blacksmith = SurvivorVariant.new(survivor, "Blacksmith", sprSelect, {
 	palette = Sprite.load("BlacksmithPal", path.."Palette", 1, 0, 0)
 }, Color.fromHex(0x872F2A))
 SurvivorVariant.setInfoStats(Blacksmith, {{"Strength", 8}, {"Vitality", 6}, {"Toughness", 4}, {"Agility", 9}, {"Difficulty", 4}, {"Burns", 10}})
-SurvivorVariant.setDescription(Blacksmith, "The &y&Blacksmith&!&'s durability and force make him feared by creatures and humans alike, as nobody knows who's behind the mask anymore. Each one of his attacks deal &y&blazing damage&!&.")
+SurvivorVariant.setDescription(Blacksmith, "The &y&Blacksmith&!&'s durability and force make him feared by creatures and humans alike, as nobody knows who's behind the mask anymore.")
 
 local sprSkill = Sprite.load("BlacksmithSkill", path.."Skill", 1, 0, 0)
 local sprSparks = spr.Sparks7
 local sShoot = Sound.load("BlacksmithShoot1", path.."Shoot1")
 
-SurvivorVariant.setLoadoutSkill(Blacksmith, "Forged Slash", "Cut through your enemies in close range for &y&180% damage.", sprSkill)
+SurvivorVariant.setLoadoutSkill(Blacksmith, "Forged Slash", "Cut through your enemies in close range for &y&180% damage.\nEach attack deals &y&a bonus of 60% of damage dealt as blazing damage&!&.", sprSkill)
 
 Blacksmith.endingQuote = "..and so he left, scarred for eternity."
 
 
 local preHitCall = function(damager, hit)
 	if damager:getData().skinFireDamage then
-		DOT.applyToActor(hit, DOT_FIRE, damager:get("damage") * 0.2, damager:getData().skinFireDamage, "skin", false)
+		for i = 0, damager:getParent():get("sp") do
+			DOT.applyToActor(hit, DOT_FIRE, damager:get("damage") * 0.2, damager:getData().skinFireDamage, "skin"..i, false)
+		end
 	end
 end
 

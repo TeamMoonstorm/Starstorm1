@@ -34,7 +34,7 @@ if not global.rormlflag.ss_disable_enemies then
 
 	SurvivorVariant.setLoadoutSkill(NemesisBandit, "Gunslinger", "Fire a bullet for &y&220% damage.", sprSkills)
 	SurvivorVariant.setLoadoutSkill(NemesisBandit, "Restrain", "Throw a lasso to &b&restrain&!& and &b&pull&!& enemies on demand. &y&Restrained enemies can be mounted.", sprSkills, 2)
-	SurvivorVariant.setLoadoutSkill(NemesisBandit, "Lights Out", "Fire your shotgun, dealing &y&600% damage&!&. if the ability kills all hit enemies; &b&cooldowns are reset to 0.", spr.CowboySkills, 7)
+	SurvivorVariant.setLoadoutSkill(NemesisBandit, "Lights Out", "Fire your shotgun, dealing &y&600% damage&!&. If the ability kills &y&every enemy in range&!&, the Nemesis Bandit's &b&cooldowns are all reset to 0.", spr.CowboySkills, 7)
 	
 	NemesisBandit.endingQuote = "..and so he left, with absolutely no regrets."
 	
@@ -91,7 +91,7 @@ if not global.rormlflag.ss_disable_enemies then
 			)
 			player:setSkill(4,
 				"Lights Out",
-				"Fire your shotgun for 600% damage. If this ability kills all enemies, cooldowns are all reset to 0.",
+				"Fire your shotgun for 600% damage. If the ability kills every enemy in range, the Nemesis Bandit's cooldowns are all reset to 0.",
 				spr.CowboySkills, 7,
 				8 * 60
 			)
@@ -107,7 +107,7 @@ if not global.rormlflag.ss_disable_enemies then
 		if SurvivorVariant.getActive(player) == NemesisBandit then
 			player:setSkill(4,
 				"Assassinate",
-				"Fire your shotgun for 2x600% damage. If this ability kills all enemies, cooldowns are all reset to 0.",
+				"Fire your shotgun for 2x600% damage. If the ability kills every enemy in range, the Nemesis Bandit's cooldowns are all reset to 0.",
 				spr.CowboySkills, 5,
 				8 * 60
 			)
@@ -248,8 +248,13 @@ if not global.rormlflag.ss_disable_enemies then
 				elseif player.sprite == player:getAnimation("shoot2a") then
 					if relevantFrame == 8 and not playerData.skin_onActivity then
 						playerData.skin_onActivity = true
-						local bullet = player:fireBullet(player.x, player.y, player:getFacingDirection(), 400, 0.8, nil)
-						bullet:getData().isNBanditWhip = true
+						for i = 0, playerAc.sp do
+							local bullet = player:fireBullet(player.x, player.y, player:getFacingDirection(), 400, 0.8, nil)
+							bullet:getData().isNBanditWhip = true
+							if i ~= 0 then
+								bullet:set("climb", i * 8)
+							end
+						end
 					elseif relevantFrame ~= 8 then
 						playerData.skin_onActivity = nil
 					end
@@ -425,7 +430,7 @@ if not global.rormlflag.ss_disable_enemies then
 						player:setAnimation("shoot2", player:getAnimation("shoot2a"))
 						player:setSkill(2,
 							"Restrain",
-							"Throw a lasso to restrain an enemy in front of you.",
+							"Throw a lasso to restrain an enemy in front of you for 80% damage.",
 							sprSkills, 2,
 							1 * 60
 						)
@@ -433,7 +438,7 @@ if not global.rormlflag.ss_disable_enemies then
 						player:setAnimation("shoot2", player:getAnimation("shoot2b"))
 						player:setSkill(2,
 							"Pull",
-							"Pull the restrained enemy towards you, dealing 50% damage.",
+							"Pull the restrained enemy towards you, dealing up to 5x50% non-lethal damage.",
 							sprSkills, 3,
 							3 * 60
 						)
@@ -443,7 +448,7 @@ if not global.rormlflag.ss_disable_enemies then
 					player:setAnimation("shoot2", player:getAnimation("shoot2a"))
 					player:setSkill(2,
 						"Restrain",
-						"Throw a lasso to restrain an enemy in front of you.",
+						"Throw a lasso to restrain an enemy in front of you for 80% damage.",
 						sprSkills, 2,
 						1 * 60
 					)

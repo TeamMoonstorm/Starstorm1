@@ -39,7 +39,7 @@ shieldDebuff:addCallback("end", function(actor)
 end)
 
 SurvivorVariant.setLoadoutSkill(Legionary, "Sovereign Bash", "Impact a sword against the ground for &y&340% damage on nearby enemies.", sprSkills)
-SurvivorVariant.setLoadoutSkill(Legionary, "Shield Breaker", "Swing a sword creating a moving whirlind that &y&weakens enemies for 50% damage.", sprSkills, 2)
+SurvivorVariant.setLoadoutSkill(Legionary, "Shield Breaker", "Swing a sword creating a moving whirlwind that &y&weakens enemies for 50% damage.", sprSkills, 2)
 
 Legionary.endingQuote = "..and so he left, determined to prove his legacy."
 
@@ -90,7 +90,7 @@ callback.register("onSkinInit", function(player, skin)
 		sprSkills, 1, 85)
 		player:setSkill(2,
 		"Shield Breaker",
-		"Swing a sword creating a moving whirlind that weakens enemies for 50% damage.",
+		"Swing a sword creating a moving whirlwind that weakens enemies for 50% damage.",
 		sprSkills, 2, 5 * 60)
 	end
 end)
@@ -137,10 +137,12 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 				sShoot1_1:play(0.8 + math.random() * 0.2)
 			elseif relevantFrame == 5 then
 				sShoot2:play(0.9 + math.random() * 0.2)
-				local slash = obj.LegionarySlash:create(player.x + 4 * player.xscale, player.y)
-				slash:getData().team = playerAc.team
-				slash:getData().parent = player
-				slash.xscale = player.xscale
+				for i = 0, playerAc.sp do
+					local slash = obj.LegionarySlash:create(player.x + 4 * player.xscale * (i + 1), player.y)
+					slash:getData().team = playerAc.team
+					slash:getData().parent = player
+					slash.xscale = player.xscale
+				end
 			end
 			if player.subimage < 5 then
 				if playerAc.invincible < 5 then

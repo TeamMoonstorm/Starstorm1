@@ -66,15 +66,15 @@ the &y&Baroness&!& has the tools for the job.
 -- Skill descriptions
 baroness:setLoadoutSkill(1, "Pulling the Trigger",
 [[Hurl MG rounds for &y&95% damage&!&.
-&lt&Vehicle:&!& fire a laser &y&increasing in damage the longer it hits.]])
+&lt&Vehicle:&!& fire a constant piercing laser &y&increasing in damage the longer it hits.]])
 
 baroness:setLoadoutSkill(2, "Steady Target",
 [[Pick up an enemy, dealing &y&100% damage&!& and disabling them.
 Lasts 4 seconds.]])
 
 baroness:setLoadoutSkill(3, "Active Relocation",
-[[Summon a hovering vehicle that &b&increases movement speed&!&
-&r&but strips the ability to jump or climb. &b&Can attack while moving.]])
+[[Summon a hovering vehicle that &b&increases movement speed&!&,
+&r&but strips away your jump and the ability climb. &b&Can attack while moving.]])
 
 baroness:setLoadoutSkill(4, "Saturated O-Charge",
 [[Throw a grenade which seeks enemies and &y&explodes for
@@ -125,13 +125,13 @@ baroness:addCallback("init", function(player)
 		player:survivorSetInitialStats(100, 12, 0.01)
 	end
 	
-	player:setSkill(1, "Pulling the Trigger", "Fire bullets consecutively for 95% damage.",
+	player:setSkill(1, "Pulling the Trigger", "Hurl MG rounds for 95% damage.",
 	sprSkills, 1, 5)
 		
-	player:setSkill(2, "Steady Target", "Pick up and focus an enemy, dealing 100% damage",
+	player:setSkill(2, "Steady Target", "Pick up an enemy, dealing 100% damage and disabling them. Lasts 4 seconds.",
 	sprSkills, 2, 6 * 60)
 		
-	player:setSkill(3, "Active Relocation", "Summon a personal vehicle, increasing your movement speed.",
+	player:setSkill(3, "Active Relocation", "Summon a hovering vehicle that increases movement speed, but strips away your jump and the ability climb. Can attack while moving.",
 	sprSkills, 3, 60)
 		
 	player:setSkill(4, "Saturated O-Charge", "Throw a grenade which seeks enemies and explodes for 3x320% damage.",
@@ -470,7 +470,7 @@ baroness:addCallback("onSkill", function(player, skill, relevantFrame)
 				player:setSkill(1, "Pulling the Trigger", "Fire bullets consecutively for 95% damage.",
 				sprSkills, 1, 5)
 				
-				player:setSkill(3, "Active Relocation", "Summon a personal vehicle, increasing your movement speed.",
+				player:setSkill(3, "Active Relocation", "Summon a hovering vehicle that increases movement speed, but strips away your jump and ability climb. Can attack while moving.",
 				sprSkills, 3, 60)
 			else
 				playerData.sounds.skill3_1:play(1 + math.random() * 0.2)
@@ -480,7 +480,7 @@ baroness:addCallback("onSkill", function(player, skill, relevantFrame)
 				playerAc.canrope = 0
 				playerAc.walk_speed_coeff = 0.4 * (1.7 / playerData._SpeedBoost)
 				
-				player:setSkill(1, "Focusing Beam", "Fire a constant laser, dealing more damage the longer it hits.",
+				player:setSkill(1, "Focusing Beam", "Fire a constant piercing laser, dealing more damage the longer it hits.",
 				sprSkills, 6, 6)
 				
 				player:setSkill(3, "Face to Face", "Exit the vehicle.",

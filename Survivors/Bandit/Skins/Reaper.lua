@@ -24,10 +24,11 @@ SurvivorVariant.setDescription(Reaper, "The &y&Reaper&!&'s mission is to bring b
 Reaper.endingQuote = "..and so he left, seeking more souls to take."
 
 local sprSkill = Sprite.load("ReaperSkill", path.."Skill", 1, 0, 0)
+local sprOriginalSkills = spr.CowboySkills
 local sprSparks = Sprite.load("ReaperSparks", path.."Sparks", 3, 9, 5)
 local sShoot = Sound.load("ReaperShoot1", path.."Shoot1")
 
-SurvivorVariant.setLoadoutSkill(Reaper, ".32 Revolver", "Fire a bullet for &y&175% damage.", sprSkill)
+SurvivorVariant.setLoadoutSkill(Reaper, ".32 Revolver", "Fire a bullet for &y&120% damage.", sprSkill)
 
 callback.register("onSkinInit", function(player, skin)
 	if skin == Reaper then
@@ -38,9 +39,18 @@ callback.register("onSkinInit", function(player, skin)
 			player:survivorSetInitialStats(18, 50, 0.025)
 		end
 		player:setSkill(1,
-		"Deadeye",
+		".32 Revolver",
 		"Fire a bullet for 120% damage.",
 		sprSkill, 1, 10)
+		player:setSkill(4,
+		"Lights Out",
+		"Fire a headshot for 600% damage. If this ability kills an enemy, the Reaper's cooldowns are all reset to 0.",
+		sprOriginalSkills, 4, 60 * 7)
+	end
+end)
+survivor:addCallback("scepter", function(player)
+	if SurvivorVariant.getActive(player) == Reaper then
+		player:setSkill(4, "Assassinate", "Fire a headshot for 2x600% damage. If this ability kills an enemy, the Reaper's cooldowns are all reset to 0.", sprOriginalSkills, 5, 60 * 7)
 	end
 end)
 survivor:addCallback("levelUp", function(player)
@@ -62,7 +72,7 @@ survivor:addCallback("onSkill", function(player, skill, relevantFrame)
 				sShoot:play(0.95 + math.random() * 0.1)
 				if not player:survivorFireHeavenCracker(1.2) then
 					for i = 0, playerAc.sp do
-						local bullet = player:fireBullet(player.x, player.y - 2, player:getFacingDirection() + math.random(1), 450, 1.2, sprSparks)
+						local bullet = player:fireBullet(player.x, player.y - 2, player:getFacingDirection() + math.random(-1,1), 450, 1.2, sprSparks)
 						if i ~= 0 then
 							bullet:set("climb", i * 8)
 						end

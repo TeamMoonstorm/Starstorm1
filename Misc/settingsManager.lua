@@ -4067,7 +4067,7 @@ callback.register("onStep", function()
 					local setting = global.activeRules[2][2]
 					
 					playerAc.percent_hp = playerAc.percent_hp * setting
-					tcallback.register("onStep", onPlayerStepFixHealth)
+					tcallback.register("postStep", onPlayerStepFixHealth)
 				end
 				
 				if global.activeRules[2][3] then

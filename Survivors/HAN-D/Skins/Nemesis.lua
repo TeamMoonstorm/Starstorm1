@@ -33,7 +33,7 @@ if not global.rormlflag.ss_disable_enemies then
 	
 	SurvivorVariant.setLoadoutSkill(NemesisHAND, "SHEAR", "CUT THROUGH CONTENDERS FOR &y&120% DAMAGE.", sprSkills)
 	SurvivorVariant.setLoadoutSkill(NemesisHAND, "FOCUS", "TEMPORARILY REDUCE YOUR &b&MOVEMENT SPEED&!& WHILE DEALING &y&50% EXTRA DAMAGE.", sprSkills, 2)
-	SurvivorVariant.setLoadoutSkill(NemesisHAND, "DOUBLE SHAVE", "SAW NEARBY CONTENDERS FOR &y&12x75% DAMAGE.", sprSkills, 3)
+	SurvivorVariant.setLoadoutSkill(NemesisHAND, "DUAL_SHAVE", "SAW NEARBY CONTENDERS FOR &y&12x75% DAMAGE.", sprSkills, 3)
 
 	NemesisHAND.endingQuote = "..and so it left, rebooting itself for once."
 	
@@ -93,7 +93,7 @@ if not global.rormlflag.ss_disable_enemies then
 			"TEMPORARILY REDUCE YOUR MOVEMENT SPEED WHILE DEALING 50% EXTRA DAMAGE.",
 			sprSkills, 2, 60 * 8)
 			player:setSkill(4,
-			"DUAL SHAVE",
+			"DUAL_SHAVE",
 			"SAW NEARBY CONTENDERS FOR 12x75%DAMAGE.",
 			sprSkills, 3, 60 * 6)
 			tcallback.register("postPlayerStep", postPlayerStepCall)
@@ -112,8 +112,8 @@ if not global.rormlflag.ss_disable_enemies then
 		if playerData.setScepter then
 			if SurvivorVariant.getActive(player) == NemesisHAND then
 				player:setSkill(4,
-				"DUAL SHAVE",
-				"SAW NEARBY CONTENDERS FOR 75%x12 BLEEDING DAMAGE.",
+				"DOUBLE_SHAVE",
+				"SAW NEARBY CONTENDERS FOR 12x75% BLEEDING DAMAGE.",
 				sprSkills, 4, 60 * 6)
 			end
 			playerData.setScepter = nil

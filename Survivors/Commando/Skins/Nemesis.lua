@@ -83,10 +83,13 @@ if not global.rormlflag.ss_disable_enemies then
 			elseif skill == 2 then
 				if relevantFrame == 1 then
 					sShoot2:play(0.9 + math.random() * 0.2)
-					local slash = obj.NemesisSlash:create(player.x + player.xscale * 3, player.y + 6)
-					slash:getData().direction = player.xscale
-					slash:getData().parent = player
-					slash:getData().team = player:get("team")
+					for i = 0, playerAc.sp do
+						local slash = obj.NemesisSlash:create(player.x + player.xscale * 3, player.y + 6 - (i * 8))
+						slash:getData().direction = player.xscale
+						slash:getData().parent = player
+						slash:getData().team = player:get("team")
+						slash:getData().sp = playerAc.sp
+					end
 				end
 			end
 		end

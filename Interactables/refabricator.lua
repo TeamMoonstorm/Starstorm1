@@ -92,6 +92,7 @@ obj.Refabricator:addCallback("step", function(self)
 				sparks.yscale = 1
 				sparks.depth = self.depth - 1
 				sfx.DroneDeath:play(1, 0.5)
+				misc.shakeScreen(5)
 				syncDestroy(selfData.droneSelection)
 				selfData.droneSelection:destroy()
 				selfData.droneSelection = nil

@@ -2172,6 +2172,7 @@ end)
 
 ------------------------------- Torrid Outlands --------------------------------
 Sprite.load("toBack", "Stages/TorridOutlands/back.png", 1, 0, 0)
+Sprite.load("toBlock", "Stages/TorridOutlands/block.png", 1, 0, 0)
 Sprite.load("toArch1", "Stages/TorridOutlands/arch1.png", 1, 0, 0)
 Sprite.load("toArch2", "Stages/TorridOutlands/arch2.png", 1, 0, 0)
 Sprite.load("toArch3", "Stages/TorridOutlands/arch3.png", 1, 0, 0)
@@ -2269,6 +2270,7 @@ end)
 ------------------------------- Stray Tarn --------------------------------
 Sprite.load("newTileset", "Stages/StrayTarn/tileset.png", 1, 0, 0)
 Sprite.load("nStars", "Stages/StrayTarn/stars.png", 1, 0, 0)
+Sprite.load("nBlock", "Stages/StrayTarn/block.png", 1, 0, 0)
 Sprite.load("nMid", "Stages/StrayTarn/mid.png", 1, 0, 0)
 Sprite.load("nFar", "Stages/StrayTarn/far.png", 1, 0, 0)
 Sprite.load("nSky", "Stages/StrayTarn/sky.png", 1, 0, 0)

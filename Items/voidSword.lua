@@ -31,12 +31,12 @@ objSword:addCallback("step", function(self)
 					arraign:getData().noInvincible = true
 				end
 			end
-			local bullet = misc.fireExplosion(self.x + 14 * self.xscale, self.y, 100 / 19, 28 / 4, swordDamage, selfData.parent:get("team")):set("damage_fake", swordDamage):set("critical", 1)
+			local bullet = misc.fireExplosion(self.x + 14 * self.xscale, self.y, 34 / 19, 28 / 4, swordDamage, selfData.parent:get("team")):set("damage_fake", swordDamage):set("critical", 1)
 			bullet:getData().canDamageArraign = true
 			bullet:getData().parent = selfData.parent
 			sfx.Boss1Shoot1:play()
 			Sound.find("Boss2Impact"):play(3)
-			par.VoidPortal:burst("middle", self.x + 90, self.y, 2)
+			par.VoidPortal:burst("middle", self.x + 90 * self.xscale, self.y, 2)
 		end
 	end
 	if self.subimage >= self.sprite.frames then
@@ -64,7 +64,7 @@ callback.register("onPlayerDeath", function(player)
 	if player.useItem == it.TaintedFate or player:getData().mergedItems and contains(player:getData().mergedItems, it.TaintedFate)then
 		player.useItem = nil
 		if net.host then
-			it.TaintedFate:getObject():create(player.x, player.y - 6)
+			it.TaintedFate:getObject():create(player.x, player.y -6)
 		end
 	end
 end)

@@ -7,7 +7,7 @@ it.LowQualitySpeakers.sprite = Sprite.load("LowQualitySpeakers", path.."Low Qual
 it.LowQualitySpeakers:setTier("uncommon")
 it.LowQualitySpeakers:setLog{
 	group = "uncommon",
-	description = "Gain a &b&55% movement speed boost&!& while at or below 50% HP.",
+	description = "Gain a &b&73% movement speed boost&!& while at or below 50% HP.",
 	story = "Congratulations [REDACTED]! Thank you for participating in our monthly raffle. Here is your prize! If you have any questions, or for further information on your product, please visit RERAFFLES.mul/help.",
 	destination = "Floor 2,\nBetween Ridy & Low,\nEarth",
 	date = "03/30/2058"
@@ -46,7 +46,9 @@ local onPlayerDrawCall = function(player)
 	-- Low Quality Speakers
 	local lowQualitySpeakers = player:countItem(it.LowQualitySpeakers)
 	if lowQualitySpeakers > 0 then
-		if not playerData.lqc then
+		if playerData.lqc then
+			local roundedx = math.round(player.x)
+			local roundedy = math.round(player.y)
 			if playerData.speakersCounter then
 				if playerData.speakersCounter >= math.pi * 2 then
 					playerData.speakersCounter = 0
@@ -55,17 +57,16 @@ local onPlayerDrawCall = function(player)
 				end
 				graphics.color(Color.WHITE)
 				graphics.alpha(math.cos(playerData.speakersCounter)-0.73)
-				graphics.circle(player.x, player.y - 3, math.cos(playerData.speakersCounter - 1) * 25 , true)
-				graphics.circle(player.x, player.y - 3, math.sin(playerData.speakersCounter) * 50 , true)
+				graphics.circle(roundedx, roundedy - 3, math.cos(playerData.speakersCounter - 1) * 25 , true)
+				graphics.circle(roundedx, roundedy - 3, math.sin(playerData.speakersCounter) * 50 , true)
 				
 			else
 				playerData.speakersCounter = 0
 			end
-		else
 			graphics.drawImage{
 				image = player.sprite,
-				x = player.x + math.random(-10, 10) * 0.1,
-				y = player.y + math.random(-10, 10) * 0.1,
+				x = roundedx + math.random(-10, 10) * 0.1,
+				y = roundedy + math.random(-10, 10) * 0.1,
 				xscale = player.xscale,
 				yscale = player.yscale,
 				angle = player.angle,

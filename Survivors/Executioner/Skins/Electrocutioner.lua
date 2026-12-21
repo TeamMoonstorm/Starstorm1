@@ -58,7 +58,7 @@ callback.register("onSkinInit", function(player, skin)
 		end
 		player:setSkill(1,
 		"Deadly Voltage",
-		"Shoot lightning forward dealing 180% damage per second.",
+		"Shoot lightning forward dealing 200% damage per second.",
 		sprSkill, 1, 13)
 		tcallback.register("preHit", preHitCall)
 	end

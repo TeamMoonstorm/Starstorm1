@@ -14,25 +14,37 @@ Maybe nothing is what we think it is. Our quest for knowledge could be in vain, 
 	date = "11/11/2056"
 }
 
+local function recalculate()
+	local directorData = misc.director:getData()
+	directorData.reduction = 0
+	for p, player in ipairs(misc.players) do
+		directorData.reduction = directorData.reduction + player:countItem(it.MetachronicTrinket) * 600
+	end
+end
+
 local onStepCall = function()
 	for _, teleporter in pairs(obj.Teleporter:findAll()) do
-		if teleporter:get("active") > 0 and teleporter:get("maxtime") > 900 and not teleporter:getData().started and Stage.getCurrentStage() ~= stg.BoarBeach then
-			local metaTrinketed = false
-			for p, player in ipairs(misc.players) do
-				local metaTrinket = player:countItem(it.MetachronicTrinket)
-				if metaTrinket > 0 then
-					metaTrinketed = true
-					teleporter:set("maxtime", math.max(teleporter:get("maxtime") - (metaTrinket * 600), 900))
-				end
-			end
-			if onScreen(teleporter) and metaTrinketed == true then 
+		local teleporterAc = teleporter:getAccessor()
+		local teleporterData = teleporter:getData()
+		if not teleporterData.duration then
+			teleporterData.duration = teleporterAc.maxtime
+		else
+			local newTime = math.max(teleporterData.duration - (misc.director:getData().reduction), 900)
+			if teleporterAc.active > 0 and teleporterAc.maxtime ~= newTime and Stage.getCurrentStage() ~= stg.BoarBeach then
+				teleporterAc.maxtime = newTime
 				sMetatrinket:play()
 			end
-			teleporter:getData().started = true
 		end
 	end
 end
 
 it.MetachronicTrinket:addCallback("pickup", function(player)
 	tcallback.register("onStep", onStepCall)
+	recalculate()
+end)
+
+callback.register("onItemRemoval", function(player, item, amount)
+	if item == it.MetachronicTrinket then
+		recalculate()
+	end
 end)

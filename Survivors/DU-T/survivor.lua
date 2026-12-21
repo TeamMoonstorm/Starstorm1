@@ -53,7 +53,7 @@ THIS UNIT HAS BEEN GIVEN THE FOLLOWING INSTRUCTIONS:
 -- Skill descriptions
 
 dut:setLoadoutSkill(1, "HARVEST", [[&y&ABSORB HEALTH&!& FROM &r&NEARBY ENEMIES&!& OR &g&YOURSELF&!& TO &y&CHARGE ENERGY.
-RELEASE TO DISCHARGE ENERGY IN A &r&LASER BLAST&!& OR A &g&HEALING AURA]])
+RELEASE TO DISCHARGE ENERGY IN A &r&LASER BLAST&!& OR A &g&HEALING AURA.]])
 
 dut:setLoadoutSkill(2, "TOGGLE MODE", [[SWITCH BETWEEN &g&SELF&!& AND &r&ENEMY&!& HARVEST MODE.]])
 
@@ -93,7 +93,7 @@ dut:addCallback("init", function(player)
 	
 	playerAc.pHmax = playerAc.pHmax - 0.2
 	
-	player:setSkill(1, "HARVEST (ENEMY)", "ABSORB HEALTH FROM ENEMIES TO CHARGE. RELEASE TO DISCHARGE IN A LASER BLAST",
+	player:setSkill(1, "HARVEST (ENEMY)", "ABSORB HEALTH FROM ENEMIES FOR 10% DAMAGE PER SECOND TO CHARGE. RELEASE TO DISCHARGE IN A LASER BLAST OF UP TO 1350% DAMAGE AT STANDARD CAPACITY",
 	sprSkills, 1, 2)
 		
 	player:setSkill(2, "TOGGLE MODE", "SWITCH BETWEEN SELF AND ENEMY HARVEST MODE.",
@@ -102,7 +102,7 @@ dut:addCallback("init", function(player)
 	player:setSkill(3, "PERFORMANCE BOOST", "EARN A TEMPORARY SPEED BOOST.",
 	sprSkills, 3, 6 * 60)
 		
-	player:setSkill(4, "ENERGY FLARE", "CREATE A FLARE THAT ABSORBS HEALTH FROM ENEMIES FOR ENERGY. ENERGY GOES BACK TO YOU AS CHARGE.",
+	player:setSkill(4, "ENERGY FLARE", "CREATE A FLARE THAT ABSORBS HEALTH FROM ENEMIES FOR 40% DAMAGE PER SECOND. ENERGY GOES BACK TO YOU AS CHARGE AND CAN EXCEED STANDARD CAPACITY.",
 	sprSkills, 4, 12 * 60)
 end)
 
@@ -114,10 +114,10 @@ end)
 -- Called when the player picks up the Ancient Scepter
 dut:addCallback("scepter", function(player)
 	if player:getData().mode == 1 then
-		player:setSkill(4, "ENERGY FUSILLADE", "CREATE A FUSILLADE THAT ABSORBS HEALTH FROM ENEMIES FOR ENERGY. ENERGY GOES BACK TO YOU AS CHARGE.",
+		player:setSkill(4, "ENERGY FUSILLADE", "CREATE A FUSILLADE THAT ABSORBS HEALTH FROM ENEMIES FOR 2x40% DAMAGE PER SECOND. ENERGY GOES BACK TO YOU AS CHARGE AND CAN EXCEED STANDARD CAPACITY.",
 		sprSkills, 5, 12 * 60)
 	else
-		player:setSkill(4, "ENERGY FUSILLADE", "CREATE A FUSILLADE THAT HEALS ALLIES FOR ENERGY. ENERGY GOES BACK TO YOU AS CHARGE.",
+		player:setSkill(4, "ENERGY FUSILLADE", "CREATE A FUSILLADE THAT HEALS ALLIES FOR 20% OF YOUR TOTAL HEALTH PER SECOND. ENERGY GOES BACK TO YOU AS CHARGE AND CAN EXCEED STANDARD CAPACITY.",
 		sprSkills, 8, 12 * 60)
 	end
 end)
@@ -463,19 +463,19 @@ dut:addCallback("useSkill", function(player, skill)
 			--player:survivorActivityState(2, player:getAnimation("shoot2"), 0.25, true, false)
 			if playerData.mode == 1 then
 				playerData.mode = 2
-				player:setSkill(1, "HARVEST (SELF)", "ABSORB HEALTH FROM YOURSELF TO CHARGE. RELEASE TO DISCHARGE IN A LASER BLAST", sprSkills, 6, 2)
+				player:setSkill(1, "HARVEST (SELF)", "ABSORB 10% OF YOUR CURRENT HEALTH PER SECOND TO CHARGE. RELEASE TO DISCHARGE IN A HEALING BLAST OF UP TO 10% OF YOUR TOTAL HEALTH AT STANDARD CAPACITY.", sprSkills, 6, 2)
 				if playerAc.scepter > 0 then
-					player:setSkill(4, "ENERGY FUSILLADE", "CREATE A FUSILLADE THAT HEALS ALLIES FOR ENERGY. ENERGY GOES BACK TO YOU AS CHARGE.", sprSkills, 8, 12 * 60)
+					player:setSkill(4, "ENERGY FUSILLADE", "CREATE A FUSILLADE THAT HEALS ALLIES FOR 2x20% OF YOUR TOTAL HEALTH PER SECOND. ENERGY GOES BACK TO YOU AS CHARGE AND CAN EXCEED STANDARD CAPACITY.", sprSkills, 8, 12 * 60)
 				else
-					player:setSkill(4, "ENERGY FLARE", "CREATE A FLARE THAT HEALS ALLIES FOR ENERGY. ENERGY GOES BACK TO YOU AS CHARGE.", sprSkills, 7, 12 * 60)
+					player:setSkill(4, "ENERGY FLARE", "CREATE A FLARE THAT HEALS ALLIES FOR 20% OF YOUR TOTAL HEALTH PER SECOND. ENERGY GOES BACK TO YOU AS CHARGE AND CAN EXCEED STANDARD CAPACITY.", sprSkills, 7, 12 * 60)
 				end
 			else
 				playerData.mode = 1
-				player:setSkill(1, "HARVEST (ENEMY)", "ABSORB HEALTH FROM ENEMIES TO CHARGE. RELEASE TO DISCHARGE IN A LASER BLAST", sprSkills, 1, 2)
+				player:setSkill(1, "HARVEST (ENEMY)", "ABSORB HEALTH FROM ENEMIES FOR 10% DAMAGE PER SECOND TO CHARGE. RELEASE TO DISCHARGE IN A LASER BLAST OF UP TO 1350% DAMAGE AT STANDARD CAPACITY.", sprSkills, 1, 2)
 				if playerAc.scepter > 0 then
-					player:setSkill(4, "ENERGY FUSILLADE", "CREATE A FUSILLADE THAT ABSORBS HEALTH FROM ENEMIES FOR ENERGY. ENERGY GOES BACK TO YOU AS CHARGE.", sprSkills, 5, 12 * 60)
+					player:setSkill(4, "ENERGY FUSILLADE", "CREATE A FUSILADE THAT ABSORBS HEALTH FROM ENEMIES FOR 2x40% DAMAGE PER SECOND AND CONVERTS IT INTO ENERGY. ENERGY GOES BACK TO YOU AS CHARGE AND CAN EXCEED STANDARD CAPACITY.", sprSkills, 5, 12 * 60)
 				else
-					player:setSkill(4, "ENERGY FLARE", "CREATE A FLARE THAT ABSORBS HEALTH FROM ENEMIES FOR ENERGY. ENERGY GOES BACK TO YOU AS CHARGE.", sprSkills, 4, 12 * 60)
+					player:setSkill(4, "ENERGY FLARE", "CREATE A FLARE THAT ABSORBS HEALTH FROM ENEMIES FOR 40% DAMAGE PER SECOND. ENERGY GOES BACK TO YOU AS CHARGE AND CAN EXCEED STANDARD CAPACITY.", sprSkills, 4, 12 * 60)
 				end
 			end
 			sDutSkill2:play(0.9 + math.random() * 0.2)
@@ -658,8 +658,8 @@ dut:addCallback("draw", function(player)
 			size = size + math.random(- 5 * add, 5 * add)
 		end
 		
-		local xx = player.x + (5 + (player:getData().charge * 0.2)) * player.xscale
-		local yy = player.y - 2
+		local xx = math.round(player.x) + (5 + (player:getData().charge * 0.2)) * player.xscale
+		local yy = math.round(player.y) - 2
 		graphics.alpha(0.7)
 		graphics.color(playerData.activeColor)
 		graphics.circle(xx, yy, size, false)
