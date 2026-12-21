@@ -1,0 +1,95 @@
+{
+    "name": "Starstorm",
+	"version": "1.14.9",
+    "description": "A content expansion mod which focuses on bringing new survivors, items, artifacts, survivor variants and much more into Risk of Rain! \n\nFor updates and documentation don't forget to check Starstorm on rainfusion.net!\n\nMod Options marked with * are significant, make sure that they are shared through players in online games to avoid critical errors.",
+	"internalname": "Starstorm",
+    "author": "Nk",
+	"mpcompat": true,
+	"dependencies": [
+		{
+			"name": "ExtendedMenu",
+			"version": "1.0.0",
+			"optional": true
+		}
+	],
+    "options" : [
+        {
+            "name" : "Info menu Keybind:",
+            "flag" : "ss_menubind_",
+            "text" : true
+        },
+        {
+            "name" : "Ping Keybind:",
+            "flag" : "ss_pingbind_",
+            "text" : true
+        },
+        {
+            "name" : "Playstation Gamepad Layout",
+            "flag" : "ss_layout_ps",
+        },
+        {
+            "name" : "Disable UI reskin",
+            "flag" : "ss_disable_ui_reskin",
+        },
+        {
+            "name" : "Disable menu reskin",
+            "flag" : "ss_disable_menu_reskin",
+        },
+        {
+            "name" : "Disable added font outlines",
+            "flag" : "ss_disable_font_outline",
+		},
+        {
+            "name" : "Disable new enemies*",
+            "flag" : "ss_disable_enemies"
+        },
+        {
+            "name" : "Disable new survivors*",
+            "flag" : "ss_disable_survivors"
+        },
+        {
+            "name" : "Disable survivor variants*",
+            "flag" : "ss_disable_skins"
+        },
+        {
+            "name" : "Disable new artifacts*",
+            "flag" : "ss_disable_artifacts"
+        },
+        {
+            "name" : "Disable multiplayer chest count scaling",
+            "flag" : "ss_disable_mp_chest_scaling"
+        },
+        {
+            "name" : "Disable menu music remix",
+            "flag" : "ss_disable_menu_music_remix",
+        },
+        {
+            "name" : "Disable holiday events*",
+            "flag" : "ss_disable_holidays",
+        },
+        {
+            "name" : "Hide variant menu stat graph",
+            "flag" : "ss_disable_ui_graph",
+        },
+        {
+            "name" : "Replace Kinetic elites with Weakening*",
+            "flag" : "ss_classic_weakening_elites",
+        },
+        {
+            "name" : "Replace Dazing elites with Hardening*",
+            "flag" : "ss_new_hardening_elites",
+        },
+        {
+            "name" : "Disable mimics and evolved lemurians\n(for some, this fixes some random freezes)*",
+            "flag" : "ss_stable",
+        },
+        {
+            "name" : "Enable scrapped survivors",
+            "flag" : "ss_test",
+        },
+        {
+            "name" : "Enable cataclysm difficulty*",
+            "flag" : "23",
+        },
+    ]
+}

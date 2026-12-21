@@ -1,0 +1,33 @@
+To change certain aspects of Starstorm you can use the options available through the launcher Mod Options or additionally you can enter the
+following advanced profile flags:
+
+- ss_menubind_[key]: Binds the TAB menu to the desired key
+- ss_pingbind_[key]: Binds the Ping action to the desired key
+- ss_disable_enemies: Disables Starstorm's enemies
+- ss_disable_survivors: Disables Starstorm's survivors
+- ss_disable_artifacts: Disables Starstorm's artifacts
+- ss_disable_submenu: Disables the survivor variant (and rulesets) submenu
+- ss_disable_reskin: Disables Starstorm's UI visual changes
+- ss_disable_font_outline: Disables the improved readability outlined font
+- ss_disable_menu_music_remix: Disables Starstorm's main menu music remix
+- ss_disable_bettercrates: Disables crate improvements
+- ss_disable_betterpickups: Disables pickup improvements
+- ss_disable_command_mimics: Disables Security Chest enemies from spawning when the artifacts of Command and Sacrifice are enabled
+- ss_disable_ui_graph: Disables the variant menu stat graph
+- ss_disable_holidays: Disables holiday events
+- ss_disable_mp_chest_scaling: Disables added vanilla interactable scaling for multiplayer games
+- ss_stable: Disables mimics and evolved lemurians (in case the game freezes randomly)
+- ss_classic_exploder: Returns exploders to their pre-Starstorm 1.8.6 appearance
+- ss_classic_weakening_elites: Replaces Kinetic elites with their pre-Starstorm 1.11.0 equivalents
+- ss_new_hardening_elites: Replaces Dazing elites with new Hardening elites
+- ss_test: Enables Starstorm's 2020 poll WIP survivors
+
+Specials
+
+- ss_layout_ps: Switches all Xbox gamepad icons with Playstation icons
+- ss_accessibility_mode: Enables accessibility mode which currently only highlights spite bombs and displays enemy elite types as small icons
+- ss_april_fools: Forces 2020's April Fools' Day event
+- ss_halloween: Forces 2020's Halloween event
+- ss_christmas: Forces 2021's Christmas event
+
+Note that in multiplayer, most content-altering profile flags will need to be enabled by all players

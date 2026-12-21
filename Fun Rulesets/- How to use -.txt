@@ -1,0 +1,13 @@
+These are some rulesets creatively crafted to offer unique experiences!
+
+To use them you may copy the one that interests you the most and paste it
+into "Risk of Rain\ModLoader\moddata", if you have existing rulesets you
+may notice that they are named after each slot.
+
+You may rename the file you pasted to "Slot 1" if you want it to take the
+first slot in your rulesets menu.
+
+After doing this simply open the game and you should see your new ruleset
+
+
+Enjoy!

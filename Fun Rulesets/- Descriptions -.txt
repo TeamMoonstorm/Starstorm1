@@ -1,0 +1,13 @@
+Blitz - A fast paced ruleset where everything happens quickly! Scaling is
+at 300% so you gotta go fast!
+
+Counterfeits - Natural teleporters are disabled and the only equipment available is Counterfeit Teleporters as the means to move forward!
+
+Hurricane - Is Typhoon not enough? Hurricane will shake you up with the
+hardest yet possible challenge
+
+PVP arena - For online multiplayer duels! Defaulted to an objective of 15
+kills and Free for All, many items blacklisted for balance
+
+Vanilla - The closest equivalent of the vanilla experience possible with 
+rulesets
