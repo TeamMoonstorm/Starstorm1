@@ -1,4 +1,9 @@
 -- Credits
+local boaroness = "Boaroness'"
+if global.rormlflag.ss_nomad then
+	boaroness = "Nomad's"
+end
+
 
 local blackAlpha = 0
 local yoff = 0
@@ -102,7 +107,7 @@ local function drawCredits()
 		yyy = 2200
 	end
 	
-	--thanks mover
+	--this just eclipses the thanks if scale isnt 3x, and draws a new thankyou message
 	graphics.alpha(1)
 	graphics.colour(Colour.BLACK)
 	graphics.rectangle(w * 0.5 + 30, yy + 1500 + 630, w * 0.5 + 485, yy + yyy + 700)
@@ -135,15 +140,14 @@ Torrid Outlands' art - Wooph
 Overseer, Squall Elver, Sand
 Crab King log art - Subwit
 Follower log art - retroPacifist
-Boaroness' select animation
+]]..boaroness..[[ select animation
 - jesuspxp
 Cyclone Icon - Jingo
 Commission variants - Fate
 Whistling Basin Music -  Altzeus
 G-Hook & Gem-Breacher logs
 - QandQuestion
-Copy editing - Polly Edaline
-Bug fixes - Fox
+Maintainence - Fox
 
 = Testing =
 

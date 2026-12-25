@@ -70,6 +70,7 @@ obj.NemesisSniperDrone:addCallback("step", function(self)
 				end
 				
 				if selfData.attackingTimer % 60 == 0 then
+					log(selfData.attackingTimer)
 					local lightning = obj.ChainLightning:create(self.x, self.y + 10)
 					lightning:set("parent", parent.id)
 					lightning:set("team", (parent:get("team") or "player").."proc")

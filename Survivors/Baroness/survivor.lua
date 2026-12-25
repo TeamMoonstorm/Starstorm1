@@ -38,6 +38,8 @@ local sprites = {
 	shoot3_2 = Sprite.load("Baroness_Shoot3B", path.."shoot3b", 8, 19, 18),
 	shoot4_1 = Sprite.load("Baroness_Shoot4A", path.."shoot4a", 7, 7, 9),
 	shoot4_2 = Sprite.load("Baroness_Shoot4B", path.."shoot4b", 7, 16, 15),
+	shoot5_1 = Sprite.load("Baroness_Shoot5A", path.."shoot5a", 7, 7, 9),
+	shoot5_2 = Sprite.load("Baroness_Shoot5B", path.."shoot5b", 7, 16, 15),
 	palette = Sprite.load("BaronessPal", path.."Palette", 1, 0, 0)
 	--shoot4_1 = Sprite.load("Baroness_Shoot4A", path.."shoot4a", 7, 5, 14),
 	--shoot4_2 = Sprite.load("Baroness_Shoot4B", path.."shoot4b", 7, 16, 15),
@@ -363,7 +365,7 @@ baroness:addCallback("useSkill", function(player, skill)
 			if playerData.vehicle == false or playerData.skin_skill1Override then
 				player:survivorActivityState(1, player:getAnimation("shoot1"), 0.21, true, true)
 			else
-				playerData.firingSlow = math.min(playerData.firingSlow + 1, 2) 
+				playerData.firingSlow = math.min(playerData.firingSlow + 1, 2)
 				local bullet = nil
 				for i = 0, playerAc.sp do
 					if playerData.firingAnimTimer  > 0 then
@@ -375,13 +377,15 @@ baroness:addCallback("useSkill", function(player, skill)
 					if i ~= 0 then
 						bullet:set("climb", i * 8)
 					end
+					local bulletData = bullet:getData()
+					if playerData.shockChild and playerData.shockChild:isValid() and playerData.shockChild:getData().isShocked then
+						bullet:set("specific_target", playerData.shockChild.id)
+					end
+					bulletData.isLaser = true
+					bulletData.focusTimer = player:getData().focusTimer
+					bulletData.laserC = 0
+					bullet:set("knockback_direction", player.xscale)
 				end
-				if playerData.shockChild and playerData.shockChild:isValid() and playerData.shockChild:getData().isShocked then
-					bullet:set("specific_target", playerData.shockChild.id)
-				end
-				bullet:getData().isLaser = true
-				bullet:getData().laserC = 0
-				bullet:set("knockback_direction", player.xscale)
 			end
 		elseif skill == 2 then
 			-- X skill
@@ -400,9 +404,17 @@ baroness:addCallback("useSkill", function(player, skill)
 		elseif skill == 4 then
 			-- V skill
 			if playerData.vehicle == false then
-				player:survivorActivityState(4, player:getAnimation("shoot4_1"), 0.25, true, true)
+				if playerAc.scepter > 0 then
+					player:survivorActivityState(4, player:getAnimation("shoot5_1"), 0.25, true, true)
+				else
+					player:survivorActivityState(4, player:getAnimation("shoot4_1"), 0.25, true, true)
+				end
 			else
-				player:survivorActivityState(4, player:getAnimation("shoot4_2"), 0.25, true, true)
+				if playerAc.scepter > 0 then
+					player:survivorActivityState(4, player:getAnimation("shoot5_2"), 0.25, true, true)
+				else
+					player:survivorActivityState(4, player:getAnimation("shoot4_2"), 0.25, true, true)
+				end
 			end
 		end
 		player:activateSkillCooldown(skill)
@@ -633,7 +645,7 @@ local preHitCall = function(damager, hit)
 			local multiplier = 1
 			damager:getData().laserC = damager:getData().laserC + 1
 			multiplier = 1 / damager:getData().laserC
-			local damage = math.min(damager:get("damage") * 0.25 + (0.4 * parent:getData().focusTimer), parent:get("damage") * 2) * multiplier
+			local damage = math.min(damager:get("damage") * 0.25 + damager:get("damage") / parent:get("damage") * 2 * parent:getData().focusTimer, damager:get("damage") * 10) * multiplier
 			damager:set("damage", damage)
 			damager:set("damage_fake", damage)
 			if not damager:getData().focusincreased then
