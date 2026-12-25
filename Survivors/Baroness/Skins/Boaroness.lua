@@ -43,7 +43,7 @@ local sShoot4 = Sound.load("BoaronessShoot4", path.."Shoot4")
 SurvivorVariant.setLoadoutSkill(Boaroness, "Bo Lance", "Attack at a short range for &y&120% piercing damage.", sprSkills)
 --SurvivorVariant.setLoadoutSkill(Boaroness, "Steady Target", "Pick up an enemy &y&pulling it close and disabling it for 4 seconds.", sprSkills, 2)
 SurvivorVariant.setLoadoutSkill(Boaroness, "Active Relocation", "Summon a war boar &b&increasing movement speed. Can attack while moving.", sprSkills, 3)
-SurvivorVariant.setLoadoutSkill(Boaroness, "Ambush", "Command a &y&group of boars&!& to &y&charge&!& towards the direction you are facing for &y&120% dps.", sprSkills, 4)
+SurvivorVariant.setLoadoutSkill(Boaroness, "Ambush", "Command a &y&group of boars&!& to &y&charge&!& towards the direction you are facing for &y&120% dps.", sprSkills, 5)
 
 Boaroness.endingQuote = "..and so she left, ready to start all over again."
 
@@ -170,7 +170,7 @@ survivor:addCallback("levelUp", function(player)
 		player:survivorLevelUpStats(-3, 0, 0.0014, 0)
 	end
 end)
-survivor:addCallback("step", function(player)
+survivor:addCallback("draw", function(player)
 	if SurvivorVariant.getActive(player) == Boaroness then
 		if player:getData().vehicle then
 			player:setAnimation("shoot1", player:getAnimation("shoot1_2"))
@@ -181,7 +181,7 @@ survivor:addCallback("step", function(player)
 			player:setSkill(3,
 			"Face to Face",
 			"Unmount the war boar.",
-			sprSkills, 3, 6 * 60)
+			sprSkills, 4, 6 * 60)
 		else
 			player:setAnimation("shoot1", player:getAnimation("shoot1_1"))
 			player:setSkill(1,
@@ -289,12 +289,13 @@ survivor:addCallback("onSkill", function(player, skill, relevantFrame)
 			end
 			if relevantFrame == 1 or relevantFrame == 3 or relevantFrame == 5 or relevantFrame == 6 then
 				local o = objInvokedBoar:create(player.x + player.xscale * -7, player.y - 4)
-				o:getData().parent = player
-				o:getData().speed = 1 + math.random() * 0.5
+				oData = o:getData()
+				oData.parent = player
+				oData.speed = 1 + math.random() * 0.5
 				if playerAc.scepter > 0 then
-					o:getData().damage = 0.6
-					o:getData().maxspeed = 2.9
-					o:getData().knockback = 6
+					oData.damage = 0.3 * (playerAc.scepter + 1)
+					oData.maxspeed = 2.3 + 0.3 * playerAc.scepter
+					oData.knockback = 4 + 2 * playerAc.scepter
 				end
 				o.xscale = math.sign(player.xscale)
 			end
