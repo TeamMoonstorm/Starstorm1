@@ -91,11 +91,9 @@ local quotes = {
 	timeStop = {"Time....... MEANINGLESS.....", "Your joke.... OF NO USE WITH ME......", "Another.... FRUITLESS ATTEMPT.....", "Your trinkets..... CAN'T STOP ME....."}
 }
 
-QuotesBoss = {}
-QuotesBoss.add = function(obj, quote)
-	quotes.playerReference[obj] = quote
+addBossQuotes = function(survivor, quote)
+	quotes.playerReference[survivor] = quote
 end
-export("QuotesBoss")
 
 local getScalingFactor = function()
 	return 0.15 + #obj.P:findMatching("dead", 0) * 0.15

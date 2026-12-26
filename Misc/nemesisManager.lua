@@ -1,8 +1,8 @@
 local nemesisData = {}
 local nemesisList = {}
 local survivorToNemesis = {}
-if obj.NemesisCommando then
-nemesisData = {
+--if obj.NemesisCommando then
+local nemesisData = {
 	[obj.NemesisCommando] = {aura = 1, dialogue = {txt = {"*Radio chatter*", "...", "*Unintelligible*"}, portrait = {spr.NemesisCommandoPortrait}}},
 	[obj.NemesisEnforcer] = {aura = 2},
 	[obj.NemesisBandit] = {aura = 3},
@@ -16,7 +16,7 @@ nemesisData = {
 	[obj.NemesisChef] = {aura = 12},
 	[obj.NemesisExecutioner] = {aura = 13}
 }
-survivorToNemesis = {
+local survivorToNemesis = {
 	["Commando"] = obj.NemesisCommando,
 	["Enforcer"] = obj.NemesisEnforcer,
 	["Bandit"] = obj.NemesisBandit,
@@ -30,7 +30,7 @@ survivorToNemesis = {
 	["CHEF"] = obj.NemesisChef,
 	["Executioner"] = obj.NemesisExecutioner
 }
-end
+--end
 
 NemesisBoss = {}
 NemesisBoss.add = function(obj, original)
