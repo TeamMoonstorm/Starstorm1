@@ -1479,7 +1479,7 @@ getItemAchievement = function(item) -- for use outside this file
 end
 
 -- External Dialogue Additions
-starstormQuoteAdditions = function(survivor, variant, traderQuotes, bossQuotes) --if not a variant, use nil for the variant argument 
+StarstormQuoteAdditions = function(survivor, variant, traderQuotes, bossQuotes) --if not a variant, use nil for the variant argument 
 	if traderQuotes then
 		addTraderQuotes(survivor, variant, traderQuotes)
 	end
@@ -1487,4 +1487,4 @@ starstormQuoteAdditions = function(survivor, variant, traderQuotes, bossQuotes) 
 		addBossQuotes(survivor, bossQuotes)
 	end
 end
-export("starstormQuoteAdditions")
+export("StarstormQuoteAdditions")
