@@ -24,6 +24,7 @@ SurvivorVariant.setDescription(Poacher, "The &y&Poacher&!& has infiltrated to se
 Poacher.endingQuote = "..and so he left, after the hunt of a lifetime."
 
 local sprSkills = Sprite.load("PoacherSkill", path.."Skills", 2, 0, 0)
+local sprOriginalSkills = spr.CowboySkills
 local sShoot = Sound.load("PoacherShoot1", path.."Shoot1")
 
 SurvivorVariant.setLoadoutSkill(Poacher, "Night Time", "Fire a tranquilizer dart for &y&140% damage&!&, slowing down enemies. &y&Consecutive hits stun foes, making them vulnerable.", sprSkills)
@@ -62,6 +63,7 @@ buff.poacher3.sprite = buffSprite
 buff.poacher3.subimage = 3
 buff.poacher3:addCallback("start", function(actor)
 	actor:set("pHmax", actor:get("pHmax") - 0.7)
+	actor:removeBuff(buff.poacher1)
 	actor:removeBuff(buff.poacher2)
 end)
 buff.poacher3:addCallback("step", function(actor, t)
@@ -81,6 +83,8 @@ buff.poacher4:addCallback("start", function(actor)
 	--actor:set("activity", 48)
 	actor:set("armor", actor:get("armor") - 50)
 	actor:set("pHmax", actor:get("pHmax") - 0.8)
+	actor:removeBuff(buff.poacher1)
+	actor:removeBuff(buff.poacher2)
 	actor:removeBuff(buff.poacher3)
 end)
 buff.poacher4:addCallback("step", function(actor,t)
@@ -124,9 +128,18 @@ callback.register("onSkinInit", function(player, skin)
 		sprSkills, 1, 31)
 		player:setSkill(2,
 		"Metal Trap",
-		"Place a trap that stuns an enemy on contact, dealing 4x120% damage",
+		"Place a trap that stuns an enemy on contact, dealing 5x120% damage",
 		sprSkills, 2, 4 * 60)
 		tcallback.register("onHit", onHitCall)
+		player:setSkill(4,
+		"Lights Out",
+		"Fire a headshot for 600% damage. If this ability kills an enemy, the Poacher's cooldowns are all reset to 0.",
+		sprOriginalSkills, 4, 60 * 7)
+	end
+end)
+survivor:addCallback("scepter", function(player)
+	if SurvivorVariant.getActive(player) == Poacher then
+		player:setSkill(4, "Assassinate", "Fire a headshot for 2x600% damage. If this ability kills an enemy, the Poacher's cooldowns are all reset to 0.", sprOriginalSkills, 5, 60 * 7)
 	end
 end)
 survivor:addCallback("levelUp", function(player)
@@ -220,9 +233,9 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, skin)
 				player:getData().skin_onActivity = true
 				playerAc.darksight_timer = 0
 				sShoot:play(0.9 + math.random() * 0.2)
-				if not player:survivorFireHeavenCracker(1.2) then
+				if not player:survivorFireHeavenCracker(1.4) then
 					for i = 0, playerAc.sp do
-						local bullet = player:fireBullet(player.x, player.y - 2, player:getFacingDirection() + math.random(1), 450, 1.4)
+						local bullet = player:fireBullet(player.x, player.y - 2, player:getFacingDirection() + math.random(-1,1), 450, 1.4)
 						bullet:getData().poacherBuff = true
 						if i ~= 0 then
 							bullet:set("climb", i * 8)
@@ -232,10 +245,12 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, skin)
 			end
 		elseif skill == 2 then
 			if relevantFrame == 2 then
-				local trap = obj.PoacherTrap:create(player.x, player.y + 6)
-				trap:getData().damage = playerAc.damage * 1.2
-				trap:getData().team = playerAc.team
-				trap:getData().parent = player
+				for i = 0, playerAc.sp do
+					local trap = obj.PoacherTrap:create(player.x + player.xscale * i * 14, player.y + 6)
+					trap:getData().damage = playerAc.damage * 1.2
+					trap:getData().team = playerAc.team
+					trap:getData().parent = player
+				end
 				sfx.MinerShoot1:play(2.9 + math.random() * 0.2)
 			end
 		end

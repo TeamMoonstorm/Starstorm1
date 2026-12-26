@@ -35,7 +35,7 @@ local onPlayerStepCall = function(player)
 			if not poi or not poi:isValid() then
 				local newpoi = obj.POI:create(player.x, player.y)
 				newpoi:set("parent", player.id)
-				player:set("child_poi ", newpoi.id)
+				player:set("child_poi", newpoi.id)
 			end
 			
 			playerData.generatePOITimer = nil

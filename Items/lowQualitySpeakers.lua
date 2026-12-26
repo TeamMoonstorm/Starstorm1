@@ -46,7 +46,9 @@ local onPlayerDrawCall = function(player)
 	-- Low Quality Speakers
 	local lowQualitySpeakers = player:countItem(it.LowQualitySpeakers)
 	if lowQualitySpeakers > 0 then
-		if not playerData.lqc then
+		if playerData.lqc then
+			local roundedx = math.round(player.x)
+			local roundedy = math.round(player.y)
 			if playerData.speakersCounter then
 				if playerData.speakersCounter >= math.pi * 2 then
 					playerData.speakersCounter = 0
@@ -55,17 +57,16 @@ local onPlayerDrawCall = function(player)
 				end
 				graphics.color(Color.WHITE)
 				graphics.alpha(math.cos(playerData.speakersCounter)-0.73)
-				graphics.circle(player.x, player.y - 3, math.cos(playerData.speakersCounter - 1) * 25 , true)
-				graphics.circle(player.x, player.y - 3, math.sin(playerData.speakersCounter) * 50 , true)
+				graphics.circle(roundedx, roundedy - 3, math.cos(playerData.speakersCounter - 1) * 25 , true)
+				graphics.circle(roundedx, roundedy - 3, math.sin(playerData.speakersCounter) * 50 , true)
 				
 			else
 				playerData.speakersCounter = 0
 			end
-		else
 			graphics.drawImage{
 				image = player.sprite,
-				x = player.x + math.random(-10, 10) * 0.1,
-				y = player.y + math.random(-10, 10) * 0.1,
+				x = roundedx + math.random(-10, 10) * 0.1,
+				y = roundedy + math.random(-10, 10) * 0.1,
 				xscale = player.xscale,
 				yscale = player.yscale,
 				angle = player.angle,

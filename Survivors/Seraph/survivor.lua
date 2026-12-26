@@ -55,7 +55,7 @@ and &y&Void Breach&!& without putting yourself or your allies at risk.]], sprSki
 -- Skill descriptions
 
 seraph:setLoadoutSkill(1, "Seraph's Grasp",
-[[Fire energy at enemies for &y&140% damage on a small area.
+[[Fire energy at enemies for &y&140% damage in a small area.
 You can shoot while moving.]])
 
 seraph:setLoadoutSkill(2, "Void Breach",
@@ -94,7 +94,7 @@ seraph:addCallback("init", function(player)
 		player:survivorSetInitialStats(95, 14, 0.011)
 	end
 	
-	player:setSkill(1, "Seraph's Grasp", "Fire energy at enemies for 140% damage on a small area.",
+	player:setSkill(1, "Seraph's Grasp", "Fire energy at enemies for 140% damage in a small area.",
 	sprSkills, 1, 50)
 		
 	player:setSkill(2, "Void Breach", "Create a breach giving the Shatter debuff on contact. Enemies with the Shatter debuff explode when hit for 400% damage.",
@@ -528,7 +528,7 @@ seraph:addCallback("onSkill", function(player, skill, relevantFrame)
 		end
 		
 	elseif skill == 3.1 then
-        -- Disturbance
+		-- Disturbance
 		if relevantFrame == 1 then
 			sSeraphShoot3_1:play(0.9 + math.random() * 0.2)
 			playerData.slam = false

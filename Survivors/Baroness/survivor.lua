@@ -38,6 +38,8 @@ local sprites = {
 	shoot3_2 = Sprite.load("Baroness_Shoot3B", path.."shoot3b", 8, 19, 18),
 	shoot4_1 = Sprite.load("Baroness_Shoot4A", path.."shoot4a", 7, 7, 9),
 	shoot4_2 = Sprite.load("Baroness_Shoot4B", path.."shoot4b", 7, 16, 15),
+	shoot5_1 = Sprite.load("Baroness_Shoot5A", path.."shoot5a", 7, 7, 9),
+	shoot5_2 = Sprite.load("Baroness_Shoot5B", path.."shoot5b", 7, 16, 15),
 	palette = Sprite.load("BaronessPal", path.."Palette", 1, 0, 0)
 	--shoot4_1 = Sprite.load("Baroness_Shoot4A", path.."shoot4a", 7, 5, 14),
 	--shoot4_2 = Sprite.load("Baroness_Shoot4B", path.."shoot4b", 7, 16, 15),
@@ -66,15 +68,15 @@ the &y&Baroness&!& has the tools for the job.
 -- Skill descriptions
 baroness:setLoadoutSkill(1, "Pulling the Trigger",
 [[Hurl MG rounds for &y&95% damage&!&.
-&lt&Vehicle:&!& fire a laser &y&increasing in damage the longer it hits.]])
+&lt&Vehicle:&!& fire a constant piercing laser &y&increasing in damage the longer it hits.]])
 
 baroness:setLoadoutSkill(2, "Steady Target",
 [[Pick up an enemy, dealing &y&100% damage&!& and disabling them.
 Lasts 4 seconds.]])
 
 baroness:setLoadoutSkill(3, "Active Relocation",
-[[Summon a hovering vehicle that &b&increases movement speed&!&
-&r&but strips the ability to jump or climb. &b&Can attack while moving.]])
+[[Summon a hovering vehicle that &b&increases movement speed&!&,
+&r&but strips away your jump and the ability climb. &b&Can attack while moving.]])
 
 baroness:setLoadoutSkill(4, "Saturated O-Charge",
 [[Throw a grenade which seeks enemies and &y&explodes for
@@ -125,13 +127,13 @@ baroness:addCallback("init", function(player)
 		player:survivorSetInitialStats(100, 12, 0.01)
 	end
 	
-	player:setSkill(1, "Pulling the Trigger", "Fire bullets consecutively for 95% damage.",
+	player:setSkill(1, "Pulling the Trigger", "Hurl MG rounds for 95% damage.",
 	sprSkills, 1, 5)
 		
-	player:setSkill(2, "Steady Target", "Pick up and focus an enemy, dealing 100% damage",
+	player:setSkill(2, "Steady Target", "Pick up an enemy, dealing 100% damage and disabling them. Lasts 4 seconds.",
 	sprSkills, 2, 6 * 60)
 		
-	player:setSkill(3, "Active Relocation", "Summon a personal vehicle, increasing your movement speed.",
+	player:setSkill(3, "Active Relocation", "Summon a hovering vehicle that increases movement speed, but strips away your jump and the ability climb. Can attack while moving.",
 	sprSkills, 3, 60)
 		
 	player:setSkill(4, "Saturated O-Charge", "Throw a grenade which seeks enemies and explodes for 3x320% damage.",
@@ -363,7 +365,7 @@ baroness:addCallback("useSkill", function(player, skill)
 			if playerData.vehicle == false or playerData.skin_skill1Override then
 				player:survivorActivityState(1, player:getAnimation("shoot1"), 0.21, true, true)
 			else
-				playerData.firingSlow = math.min(playerData.firingSlow + 1, 2) 
+				playerData.firingSlow = math.min(playerData.firingSlow + 1, 2)
 				local bullet = nil
 				for i = 0, playerAc.sp do
 					if playerData.firingAnimTimer  > 0 then
@@ -375,13 +377,15 @@ baroness:addCallback("useSkill", function(player, skill)
 					if i ~= 0 then
 						bullet:set("climb", i * 8)
 					end
+					local bulletData = bullet:getData()
+					if playerData.shockChild and playerData.shockChild:isValid() and playerData.shockChild:getData().isShocked then
+						bullet:set("specific_target", playerData.shockChild.id)
+					end
+					bulletData.isLaser = true
+					bulletData.focusTimer = player:getData().focusTimer
+					bulletData.laserC = 0
+					bullet:set("knockback_direction", player.xscale)
 				end
-				if playerData.shockChild and playerData.shockChild:isValid() and playerData.shockChild:getData().isShocked then
-					bullet:set("specific_target", playerData.shockChild.id)
-				end
-				bullet:getData().isLaser = true
-				bullet:getData().laserC = 0
-				bullet:set("knockback_direction", player.xscale)
 			end
 		elseif skill == 2 then
 			-- X skill
@@ -400,9 +404,17 @@ baroness:addCallback("useSkill", function(player, skill)
 		elseif skill == 4 then
 			-- V skill
 			if playerData.vehicle == false then
-				player:survivorActivityState(4, player:getAnimation("shoot4_1"), 0.25, true, true)
+				if playerAc.scepter > 0 then
+					player:survivorActivityState(4, player:getAnimation("shoot5_1"), 0.25, true, true)
+				else
+					player:survivorActivityState(4, player:getAnimation("shoot4_1"), 0.25, true, true)
+				end
 			else
-				player:survivorActivityState(4, player:getAnimation("shoot4_2"), 0.25, true, true)
+				if playerAc.scepter > 0 then
+					player:survivorActivityState(4, player:getAnimation("shoot5_2"), 0.25, true, true)
+				else
+					player:survivorActivityState(4, player:getAnimation("shoot4_2"), 0.25, true, true)
+				end
 			end
 		end
 		player:activateSkillCooldown(skill)
@@ -470,7 +482,7 @@ baroness:addCallback("onSkill", function(player, skill, relevantFrame)
 				player:setSkill(1, "Pulling the Trigger", "Fire bullets consecutively for 95% damage.",
 				sprSkills, 1, 5)
 				
-				player:setSkill(3, "Active Relocation", "Summon a personal vehicle, increasing your movement speed.",
+				player:setSkill(3, "Active Relocation", "Summon a hovering vehicle that increases movement speed, but strips away your jump and ability climb. Can attack while moving.",
 				sprSkills, 3, 60)
 			else
 				playerData.sounds.skill3_1:play(1 + math.random() * 0.2)
@@ -480,7 +492,7 @@ baroness:addCallback("onSkill", function(player, skill, relevantFrame)
 				playerAc.canrope = 0
 				playerAc.walk_speed_coeff = 0.4 * (1.7 / playerData._SpeedBoost)
 				
-				player:setSkill(1, "Focusing Beam", "Fire a constant laser, dealing more damage the longer it hits.",
+				player:setSkill(1, "Focusing Beam", "Fire a constant piercing laser, dealing more damage the longer it hits.",
 				sprSkills, 6, 6)
 				
 				player:setSkill(3, "Face to Face", "Exit the vehicle.",
@@ -633,7 +645,7 @@ local preHitCall = function(damager, hit)
 			local multiplier = 1
 			damager:getData().laserC = damager:getData().laserC + 1
 			multiplier = 1 / damager:getData().laserC
-			local damage = math.min(damager:get("damage") * 0.25 + (0.4 * parent:getData().focusTimer), parent:get("damage") * 2) * multiplier
+			local damage = math.min(damager:get("damage") * 0.25 + damager:get("damage") / parent:get("damage") * 2 * parent:getData().focusTimer, damager:get("damage") * 10) * multiplier
 			damager:set("damage", damage)
 			damager:set("damage_fake", damage)
 			if not damager:getData().focusincreased then

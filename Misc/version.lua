@@ -28,14 +28,47 @@ end
 local ii = 0
 local patchNotes = [[PATCH NOTES:
 
-- Added Hex (Cyborg Variant)
-- Corrected several strings accross survivors for consistency.
-- Fixed error with Sticky Overloader.
-- Fixed issue with aspect equipment skins and Augury.
-- Fixed a bug preventing mods from reading starstorm included ruleset settings correctly.
+- Tweaked Pyro's heat drain on "Suppressive Fire". 
+- Changed Nucleus Gems to no longer override Artifact of Gathering.
+- Rewrote many survivor skills for greater accuracy and clarity.
+- Tab menu now has better support for different zoom scales.
+- Tab menu now displays current speed for greater accuracy.
+- Corrected many item stats and stacking values on the tab menu.
+- Corrected many instances of incorrect skill damage values.
+- Updated credits to be more consistent with the vanilla ones.
+- Updated credits to include recent supporters and wiki-editors.
+- Wyvernlings no longer get distracted by map elements.
+- Removed some stray pixels on DU-T's character select sprite.
+- Removed the dysfunctional ss_disable_items flag.
+- Added better support for external vestiges and dialogue.
+- Added Shattered Mirror support for more skills.
+- Fixed Heaven Cracker activating every 8 shots on Arbalist
+- Fixed many skill interactions with Shattered Mirror.
+- Fixed an off-by-one error on Combatant's Scepter upgrade.
+- Fixed jitter on item displays, special player names and bars.
+- Fixed Low Quality Speakers' visual effect being inverted.
+- Fixed some missing clouds on the alternate Stray Tarn Layout.
+- Fixed some many stage backgrounds on 1x zoom setting.
+- Fixed the unique trade from overriding Shattered Mirror. 
+- Fixed N-G's primary bypassing the global damage multiplier.
+- Fixed variant descriptions referencing the base survivors.
+- Fixed Explorer's Key opening Small Void Chests or treasure.
+- Fixed many interactables lacking screen shake.
+- Fixed Red Whip stacking behaviour and adjusted stacking values.
+- Fixed Coffee Bag giving slightly more speed than intended.
+- Fixed dysfunctional bullet spread on Bandit's variants.
+- Fixed Nemesis CHEF not appearing in the End of the Line.
+- Fixed HP modifier in the ruleset not impacting variants.
+- Fixed Cloaking Headband breaking Bandit's invisibilty.
+- Fixed Swift Skateboard not working on Pyro and Beekeeper.
+- Fixed Galvanic Core dealing damage to invulnerable enemies.
+- Fixed the last row of the command crate not displaying lock icon.
+- Fixed N-G's and Nemesis Sniper's primaries vertical offsets.
+- Fixed a RoRML bug where CHEF's oil failed to slow down enemies.
+- Fixed Metachronic Trinket not always reducing the charge time of active teleporters on pickup.
 - - - - - - - - - - - -
 For the full log enter:
-pastebin.com/JkJ2tMAB]]
+idk lol]]
 --[[- - - - - - - - - - - -
 For the full log enter:]]
 -- pastebin.com/0xjghHLA (dev)
@@ -51,7 +84,7 @@ local function drawVersionName()
 	graphics.alpha(1)
 	graphics.print(verString, w - 3, 3, 3, 2)
 	
-	local verWidth = graphics.textWidth(verString, 3)
+	local verWidth = graphics.textWidth(verString, 1)
 	local verHeight = graphics.textHeight(verString, 3)
 	
 	if mx > w - verWidth - 6 and my < verHeight + 3 then
@@ -63,7 +96,7 @@ local function drawVersionName()
 	end
 	
 	if ii > 0 then
-		local notesString = split(patchNotes, math.floor(w * 0.05))
+		local notesString = split(patchNotes, math.floor(w * 0.07))
 		
 		local notesWidth = graphics.textWidth(notesString, 3)
 		local notesHeight = graphics.textHeight(notesString, 3)

@@ -20,13 +20,13 @@ local Acerbid = SurvivorVariant.new(survivor, "Acerbid", sprSelect, {
 	palette = Sprite.load("AcerbidPal", path.."Palette", 1, 0, 0)
 }, Color.fromHex(0x5A38C1))
 SurvivorVariant.setInfoStats(Acerbid, {{"Strength", 5}, {"Vitality", 8}, {"Toughness", 1}, {"Agility", 6}, {"Difficulty", 6}, {"Natural Order", 1}})
-SurvivorVariant.setDescription(Acerbid, "The &y&Acerbid&!& is a ranged creature which immortality seems plausible due to its overwhelming self healing attributes.")
+SurvivorVariant.setDescription(Acerbid, "The &y&Acerbid&!& is a ranged creature to which immortality seems plausible due to its overwhelming self healing attributes.")
 
 local sprSkill = Sprite.load("AcerbidSkill", path.."Skill", 1, 0, 0)
 local sShoot = Sound.load("AcerbidShoot1", path.."Shoot1")
 local sprSparks = spr.Sparks5
 
-SurvivorVariant.setLoadoutSkill(Acerbid, "Corroding Spit", "Shoot corrosive matter dealing &y&140% corrosive damage.", sprSkill)
+SurvivorVariant.setLoadoutSkill(Acerbid, "Corrosive Spit", "Shoot corrosive matter dealing &y&140% damage&!&. The target is corroded for &y&50% damage per second", sprSkill)
 
 Acerbid.endingQuote = "..and so it left, leaving a trail of what it once was."
 
@@ -39,8 +39,8 @@ callback.register("onSkinInit", function(player, skin)
 			player:survivorSetInitialStats(74, 12, 0.035)
 		end
 		player:setSkill(1,
-		"Corrosion",
-		"Shoot corrosive matter dealing 140% corrosion damage.",
+		"Corrosive spit",
+		"Shoot corrosive matter dealing 140% damage. The target is corroded for 50% damage per second",
 		sprSkill, 1, 40)
 	end
 end)
@@ -64,7 +64,7 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 				if not player:survivorFireHeavenCracker(1.4) then
 					for i = 0, playerAc.sp do
 						local bullet = player:fireBullet(player.x, player.y, player:getFacingDirection(), 340, 1.4, sprSparks)
-						DOT.addToDamager(bullet, DOT_CORROSION, player:get("damage") * 0.5, 4, "acerbid", false)
+						DOT.addToDamager(bullet, DOT_CORROSION, player:get("damage") * 0.5, 4, "acerbid"..i, false)
 						if i ~= 0 then
 							bullet:set("climb", i * 8)
 						end

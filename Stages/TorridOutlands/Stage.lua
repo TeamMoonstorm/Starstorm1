@@ -1659,6 +1659,7 @@ local STAGE_BACKGROUNDS = {
     [9100] = {"toArch2", "Starstorm", 1, 0, 0.7, 0.9, 0, 0, 0, 0.62 },
     [9300] = {"toArch3", "Starstorm", 0, 0, 0.87, 0.93, 0, 0, 0.30, 0.52 },
     [9200] = {"toBack", "Starstorm", 1, 0, 0.8, 0.93, 0, 0, 0, 0.55 },
+    [9000] = {"toBlock", "Starstorm", 1, 0, 0.8, 0.93, 0, 0, 0, 0.8 },
     [8800] = {"toClouds", "Starstorm", 1, 0, 0.75, 0.85, 0, 0, 0, 0.3 },
     [8900] = {"toFront", "Starstorm", 1, 0, 0.55, 0.83, 0, 0, 0, 0.88 },
     [9900] = {"toPlanet", "Starstorm", 0, 0, 0.95, 0.95, 0, 0, 0.30, -0.30 },

@@ -52,6 +52,7 @@ callback.register("onStep", function()
 				teleporter:set("value", 0)
 				teleporter:set("m_id", 2)
 				teleporter:getData().tweaked = true
+				teleporter:getData().duration = teleporter:get("maxtime")
 			elseif teleporter:get("active") > 1 then
 				teleporter.subimage = 2
 			end

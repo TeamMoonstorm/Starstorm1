@@ -113,7 +113,7 @@ Mortarman:addCallback("init", function(player)
 	player:setSkill(2, "Load", "Load an extra shell onto the mortar. Hold for the duration of the cooldown to quickly load all shells.",
 	sprSkills, 2, 2 * 60)
 		
-	player:setSkill(3, "Low Launch", "Launch a mortar bomb below you that knocks all characters back.",
+	player:setSkill(3, "Low Launch", "Launch a mortar bomb below you that knocks all characters back. Deals 200% damage.",
 	sprSkills, 5, 3 * 60)
 		
 	player:setSkill(4, "Tracking Munition", "For 4 seconds, launched mortar bombs seek enemies.",

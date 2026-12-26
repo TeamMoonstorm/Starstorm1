@@ -1,4 +1,9 @@
 -- Credits
+local boaroness = "Boaroness'"
+if global.rormlflag.ss_nomad then
+	boaroness = "Nomad's"
+end
+
 
 local blackAlpha = 0
 local yoff = 0
@@ -70,11 +75,12 @@ end
 local function drawCredits()
 	local w, h = graphics.getGameResolution()
 	local xx = w * 0.94
-	local yy = (yoff)
+	local yy = math.round(yoff)
+	
 	
 	graphics.alpha(1 - blackAlpha)
 	graphics.color(Color.fromHex(0xEFD27B))
-	graphics.print("Starstorm", xx, yy + 0.5, 2, 2)
+	graphics.print("Starstorm", xx - 1, yy + 0.5, 2, 2)
 	graphics.color(Color.WHITE)
 	graphics.print("by Nk", xx, yy + 21.5, 1, 2)
 	
@@ -86,8 +92,8 @@ local function drawCredits()
 	end	
 	
 	for i, monster in ipairs(creditCreatureSprites) do
-		local yyyy = yy + yyy + i * (32 + 16)
-		graphics.print(monster.name, xx, yyyy, 1, 2)
+		local yyyy = yy + yyy + i * (32 + 16) - 1
+		graphics.print(monster.name, xx + 16 - xoff, yyyy, 1)
 		graphics.drawImage{
 			image = monster.sprite,
 			x = xx - xoff - 8,
@@ -96,12 +102,26 @@ local function drawCredits()
 		}
 	end
 	
-	yyy = 1500.5
+	yyy = 1500
 	if w < 800 then
-		yyy = 2200.5
+		yyy = 2200
 	end
 	
-	graphics.print("---Mod Credits----", xx, yy + yyy, 1, 2)
+	--this just eclipses the thanks if scale isnt 3x, and draws a new thankyou message
+	graphics.alpha(1)
+	graphics.colour(Colour.BLACK)
+	graphics.rectangle(w * 0.5 + 30, yy + 1500 + 630, w * 0.5 + 485, yy + yyy + 700)
+	graphics.alpha(1 - blackAlpha)
+	graphics.color(Color.WHITE)
+	graphics.print(
+[[.. and you, for playing our game. I still can't believe where we are
+
+Thank you.]], w * 0.5 + 32, yy + yyy + 1060)
+	graphics.colour(Colour.fromHex(0x1c1724))
+	graphics.rectangle(w * 0.5 + 30, yy + 1500 + 630, w * 0.5 + 485, yy + yyy + 700)
+		
+	graphics.color(Color.WHITE)
+	graphics.print("---Mod Credits----", xx + 6, yy + yyy - 20, 1, 2)
 	graphics.print(
 [[Modloader by Saturnyoshi
 
@@ -120,7 +140,7 @@ Torrid Outlands' art - Wooph
 Overseer, Squall Elver, Sand
 Crab King log art - Subwit
 Follower log art - retroPacifist
-Boaroness' select animation
+]]..boaroness..[[ select animation
 - jesuspxp
 Cyclone Icon - Jingo
 Commission variants - Fate
@@ -128,6 +148,7 @@ Whistling Basin Music -  Altzeus
 G-Hook & Gem-Breacher logs
 - QandQuestion
 Copy editing - Polly Edaline
+Maintainence - Fox
 
 = Testing =
 
@@ -150,6 +171,8 @@ Little Wasp, fancyhat,
 Gurkil, Kevin, Griz,
 Arlwiss, Fyrebw, Digette,
 blake, blankey, kofy!,
+Uimitorul, Fox, Buns,
+Moffein, Redacted
 
 = Wiki Contributors =
 
@@ -161,6 +184,10 @@ Jingo
 Neptunia
 ZeaTheMays
 Polly Edaline
+Fox
+kinaclipse
+TRYAGAIN211
+Destroyed Clone
 
 = Special Thanks =
 
@@ -178,7 +205,8 @@ KKHTA
 Zarah
 Ruxbieno
 ]]
-	, xx, yy + yyy + 21, 1, 2)
+	, xx + 6, yy + yyy - 8 , 1, 2)
+	
 end
 callback.register("globalRoomStart", function(room)
 	if room == rm.Credits then
@@ -215,7 +243,7 @@ callback.register("globalStep", function(room)
 		local credits = obj.Credits:find(1)
 		if credits and credits:isValid() then
 			blackAlpha = credits:get("black_alpha")
-			yoff = credits:get("yoff")
+			yoff = math.floor(credits:get("yoff"))
 		end
 	end
 end)

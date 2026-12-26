@@ -696,13 +696,15 @@ local commando = sur.Commando
 	acFatmando.deathReset = true
 	acFatmando.description = "Commando: Reach a total of 5001 HP."
 
-	callback.register("onPlayerStep", function(player)
-		if not net.online or player == net.localPlayer then
-			if player:getSurvivor() == commando and player:get("maxhp") >= 5001 then
-				HiddenAchievement.increment(acFatmando, 1)
+	if not acFatmando:isComplete() then
+		callback.register("onPlayerStep", function(player)
+			if not net.online or player == net.localPlayer then
+				if player:getSurvivor() == commando and player:get("maxhp") >= 5001 then
+					HiddenAchievement.increment(acFatmando, 1)
+				end
 			end
-		end
-	end)	
+		end)
+	end
 	
 -- Bandit
 local bandit = sur.Bandit
@@ -759,7 +761,7 @@ local sniper = sur.Sniper
 	acHunter.sprite = Sprite.find("HunterIdle", "Starstorm")
 	acHunter.requirement = 1
 	acHunter.deathReset = true
-	acHunter.description = "Sniper: Defeat Providence while carrying an 'Ol Lopper', 'Fireman's Boots', and 'Heaven Cracker'."
+	acHunter.description = "Sniper: Defeat Providence while carrying 'The Ol' Lopper', 'Fireman's Boots', and 'Heaven Cracker'."
 	
 	if not HiddenAchievement.isComplete(acHunter) then
 		callback.register("onProvidenceBeat", function(player)

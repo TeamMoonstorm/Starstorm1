@@ -20,16 +20,27 @@ end)
 local preStepCall = function()
 	if runData.nucleusGems then
 		for _, gold in ipairs(obj.EfGold:findAll()) do
-			local target = gold:get("target")
-			if runData.nucleusGems[target] then
-				if gold:getData().nucleusGem == nil then
-					gold:getData().nucleusGem = true
+			local selfData = gold:getData()
+			local selfAc = gold:getAccessor()
+			if selfAc.target ~= -4 then 
+				selfData.originalTarget = gold:get("target")
+			end
+			if runData.nucleusGems[selfData.originalTarget] then
+				if selfData.nucleusGem == nil then
+					selfData.nucleusGem = true
 					gold.sprite = sprGemDrop
 				else
-					local targetI = Object.findInstance(target)
+					local targetI = Object.findInstance(selfData.originalTarget)
 					if targetI and targetI:isValid() then
-						if global.timer % 10 == 0 then
-							misc.fireExplosion(gold.x, gold.y, 5 / 19, 5 / 4, targetI:get("damage") * 0.25, targetI:get("team"), nil, spr.Sparks11)
+						if ar.Gathering.active then
+							selfAc.target = -4
+							if global.timer % 15 == 0 then
+								misc.fireExplosion(gold.x, gold.y, 5 / 19, 5 / 4, targetI:get("damage") * 0.2, targetI:get("team"), nil, spr.Sparks11)
+							end
+						else
+							if global.timer % 10 == 0 then
+								misc.fireExplosion(gold.x, gold.y, 5 / 19, 5 / 4, targetI:get("damage") * 0.25, targetI:get("team"), nil, spr.Sparks11)
+							end
 						end
 					end
 				end

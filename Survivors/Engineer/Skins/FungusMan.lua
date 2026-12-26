@@ -30,7 +30,7 @@ SurvivorVariant.setDescription(FungusMan, "The Engineer's passion for fungi is w
 local sprSkill = Sprite.load("FungusManSkill", path.."Skill", 2, 0, 0)
 local sprSkill2 = Sprite.load("FungusManSkill2", path.."Skill2", 25, 0, 11)
 
-SurvivorVariant.setLoadoutSkill(FungusMan, "Fungi-Turret", "&y&Drop a turret&!& that &g&heals nearby allies&!& and shoots &y&poisonous roots at enemies.", sprSkill, 2)
+SurvivorVariant.setLoadoutSkill(FungusMan, "Fungi-Turret", "&y&Drop a turret&!& that &g&heals nearby allies&!& and shoots &y&poisonous roots at enemies that deal 5x50% damage.&!& &b&Hold up to two.", sprSkill, 2)
 
 FungusMan.endingQuote = "..and so he left, more spore and fungus than man."
 
@@ -49,7 +49,7 @@ survivor:addCallback("draw", function(player)
 		if SurvivorVariant.getActive(player) == FungusMan then
 			player:setSkill(4,
 			"Alpha Fungi-Turret",
-			"Drop a turret that heals nearby allies and shoots poisonous roots at enemies that deal 75x5 damage",
+			"Drop a turret that heals nearby allies and shoots poisonous roots at enemies that deal 5x75% damage. Hold up to two.",
 			sprSkill2, 22, 35 * 60)
 		end
 		playerData.setScepter = nil
@@ -140,7 +140,7 @@ callback.register("onSkinInit", function(player, skin)
 		end
 		player:setSkill(4,
 		"Fungi-Turret",
-		"Drop a turret that heals nearby allies and shoots poisonous roots at enemies that deal 50x5 damage.",
+		"Drop a turret that heals nearby allies and shoots poisonous roots at enemies that deal 5x50% damage. Hold up to two.",
 		sprSkill2, 19, 35 * 60)
 		
 		tcallback.register("onStep", onStepCall)

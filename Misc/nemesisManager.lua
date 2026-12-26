@@ -1,5 +1,6 @@
 local nemesisData = {}
 local nemesisList = {}
+local survivorToNemesis = {}
 if obj.NemesisCommando then
 nemesisData = {
 	[obj.NemesisCommando] = {aura = 1, dialogue = {txt = {"*Radio chatter*", "...", "*Unintelligible*"}, portrait = {spr.NemesisCommandoPortrait}}},
@@ -15,7 +16,33 @@ nemesisData = {
 	[obj.NemesisChef] = {aura = 12},
 	[obj.NemesisExecutioner] = {aura = 13}
 }
+survivorToNemesis = {
+	["Commando"] = obj.NemesisCommando,
+	["Enforcer"] = obj.NemesisEnforcer,
+	["Bandit"] = obj.NemesisBandit,
+	["Huntress"] = obj.NemesisHuntress,
+	["Han-D"] = obj.NemesisJanitor,
+	["Miner"] = obj.NemesisMiner,
+	["Sniper"] = obj.NemesisSniper,
+	["Acrid"] = obj.NemesisAcrid,
+	["Mercenary"] = obj.NemesisMercenary,
+	["Loader"] = obj.NemesisLoader,
+	["CHEF"] = obj.NemesisChef,
+	["Executioner"] = obj.NemesisExecutioner
+}
 end
+
+NemesisBoss = {}
+NemesisBoss.add = function(obj, original)
+	nemesisData[obj] = {}
+	survivorToNemesis[original] = obj
+end
+NemesisBoss.get = function()
+	return nemesisData
+end
+callback.register("onLoad", NemesisBoss.get)
+export("NemesisBoss")
+
 local nemAura = Sprite.load("NemesisAura", "Gameplay/nemesisAura.png", 13, 25, 25)
 spr.VoidPortrait = Sprite.load("VoidPortrait", "Actors/Boss/Portrait.png", 2, 0, 0)
 
@@ -33,12 +60,6 @@ local voidDialog = {
 	[25] = {":(", ":)", ":( :)"},
 	[28] = {"..."}
 }
-
-NemesisBoss = {}
-NemesisBoss.add = function(obj)
-	nemesisData[obj] = {}
-end
-export("NemesisBoss")
 
 local voidSteps = 2
 
@@ -73,23 +94,6 @@ callback.register("onPlayerDeath", function(player)
 	end
 end)
 
-local survivorToNemesis = {}
-if obj.NemesisCommando then
-survivorToNemesis = {
-	["Commando"] = obj.NemesisCommando,
-	["Enforcer"] = obj.NemesisEnforcer,
-	["Bandit"] = obj.NemesisBandit,
-	["Huntress"] = obj.NemesisHuntress,
-	["Han-D"] = obj.NemesisJanitor,
-	["Miner"] = obj.NemesisMiner,
-	["Sniper"] = obj.NemesisSniper,
-	["Acrid"] = obj.NemesisAcrid,
-	["Mercenary"] = obj.NemesisMercenary,
-	["Loader"] = obj.NemesisLoader,
-	["CHEF"] = obj.NemesisChef,
-	["Executioner"] = obj.NemesisExecutioner
-}
-end
 
 callback.register("onGameStart", function()
 	nemesisList = {}

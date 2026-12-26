@@ -129,7 +129,7 @@ obj.NemChefFry:addCallback("step", function(self)
 					damager:set("direction", parent:getFacingDirection())
 					--print(DOT.checkActor(actor, DOT_FIRE))
 					--if not DOT.checkActor(actor, DOT_FIRE) then
-					DOT.addToDamager(damager, DOT_FIRE, parent:get("damage") * 0.2, 5, "nemchef", false)
+					DOT.addToDamager(damager, DOT_FIRE, parent:get("damage") * 0.2, 5, "nemchef"..i, false)
 					--end
 					if i ~= 0 then
 						damager:set("climb", i * 8)
