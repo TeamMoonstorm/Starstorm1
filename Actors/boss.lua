@@ -551,7 +551,6 @@ obj.VBoss1:addCallback("step", function(self)
 				end
 				if foundPlayer then
 					selfData.personalSel = foundPlayer
-					log(selfData.personalSel)
 					selfData.quote = quotes.playerReference[selfData.personalSel][1]
 					selfData.quoteCooldown = 15
 				else
@@ -1698,7 +1697,6 @@ obj.VBoss3:addCallback("step", function(self)
 					for o, d in pairs(bossNemeses) do
 						table.insert(edictNemeses, o)
 					end
-					log(edictNemeses)
 		
 					local validNemeses = {}
 					for i, object in ipairs(edictNemeses) do
