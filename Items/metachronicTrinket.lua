@@ -14,37 +14,49 @@ Maybe nothing is what we think it is. Our quest for knowledge could be in vain, 
 	date = "11/11/2056"
 }
 
-local function recalculate()
+
+local sfx = function()
+	for _, teleporter in pairs(obj.Teleporter:findAll()) do
+		if teleporter:get("time") == 1 and teleporter:get("active") == 1 and onScreen(teleporter) and Stage.getCurrentStage() ~= stg.BoarBeach then
+			sMetatrinket:play()
+		end
+	end
+end
+
+
+local procMetachronic = function()
 	local directorData = misc.director:getData()
 	directorData.reduction = 0
 	for p, player in ipairs(misc.players) do
 		directorData.reduction = directorData.reduction + player:countItem(it.MetachronicTrinket) * 600
 	end
-end
-
-local onStepCall = function()
 	for _, teleporter in pairs(obj.Teleporter:findAll()) do
 		local teleporterAc = teleporter:getAccessor()
 		local teleporterData = teleporter:getData()
 		if not teleporterData.duration then
 			teleporterData.duration = teleporterAc.maxtime
-		else
-			local newTime = math.max(teleporterData.duration - (misc.director:getData().reduction), 900)
-			if teleporterAc.active > 0 and teleporterAc.maxtime ~= newTime and Stage.getCurrentStage() ~= stg.BoarBeach then
-				teleporterAc.maxtime = newTime
+		end
+		local newTime = math.max(teleporterData.duration - (misc.director:getData().reduction), 900)
+		if teleporterAc.maxtime ~= newTime and Stage.getCurrentStage() ~= stg.BoarBeach then
+			teleporterAc.maxtime = newTime
+			if teleporterAc.active > 0 and onScreen(teleporter) then
 				sMetatrinket:play()
 			end
 		end
 	end
 end
 
+
 it.MetachronicTrinket:addCallback("pickup", function(player)
-	tcallback.register("onStep", onStepCall)
-	recalculate()
+	procMetachronic()
+	tcallback.register("onStageEntry", procMetachronic)
+	tcallback.register("onStep", sfx)
 end)
 
 callback.register("onItemRemoval", function(player, item, amount)
 	if item == it.MetachronicTrinket then
-		recalculate()
+		procMetachronic()
+		tcallback.unregister("onStageEntry", procMetachronic)
+		tcallback.unregister("onStep", sfx)
 	end
 end)

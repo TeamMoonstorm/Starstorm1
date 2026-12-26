@@ -125,7 +125,6 @@ pyro:addCallback("init", function(player)
 	playerData.particleBig = par.PyroJump
 	playerData.particleSmall = par.PyroBullet
 	playerData.particleSmall2 = par.PyroBullet2
-	playerData.skateboardException = true
 	
 	player:setAnimations(sprites)
 	
@@ -168,6 +167,8 @@ pyro:addCallback("scepter", function(player)
 		sprSkills, 5, 10 * 60
 	)
 end)
+
+local experimentalPyro = global.rormlflag.ss_experimental_pyro
 
 local function shootFire(player, range, damage, spr, ispr, index)
 	local data = player:getData()
@@ -571,7 +572,7 @@ pyro:addCallback("step", function(player)
 			end
 		end
 		
-		if playerAc.z_skill == 1 and playerAc.x_skill == 0 and playerData.heatReplenishDelay == -1 then
+		if playerAc.z_skill == 1 and playerAc.x_skill == 0 and (playerData.heatReplenishDelay == -1 or not experimentalPyro) then
 			playerData.heat = math.approach(playerData.heat, playerData.maxHeat, 0.4 * playerAc.attack_speed)
 		elseif playerAc.x_skill == 1 and playerData.heat >= 1 then
 			playerData.heat = math.approach(playerData.heat, 0, 0.5)
