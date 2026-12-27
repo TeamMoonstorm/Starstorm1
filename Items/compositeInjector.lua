@@ -72,6 +72,9 @@ local onDrawCall = function()
 					end
 					
 					if activate == input.PRESSED then
+						if itemInst:getData().echelonOutline and itemInst:getData().echelonOutline:isValid() then
+							itemInst:getData().echelonOutline:destroy()
+						end
 						table.insert(player:getData().mergedItems, item)
 						if net.online then
 							if net.host then

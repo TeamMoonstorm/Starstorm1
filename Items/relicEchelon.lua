@@ -142,7 +142,7 @@ end)
 local onPlayerDrawCall = function(player)
 	local relicEchelon = player:countItem(it.RelicEchelon)
 	if relicEchelon > 0 then
-		graphics.drawImage{image = sprRelicEchelon, x = player.x, y = player.y, alpha = 0.35}
+		graphics.drawImage{image = sprRelicEchelon, x = math.round(player.x), y = math.round(player.y), alpha = 0.35}
 	end
 end
 
