@@ -147,6 +147,7 @@ Commission variants - Fate
 Whistling Basin Music -  Altzeus
 G-Hook & Gem-Breacher logs
 - QandQuestion
+Copy editing - Polly Edaline
 Maintainence - Fox
 
 = Testing =
