@@ -880,7 +880,7 @@ local knight = Survivor.find("Knight", "Starstorm")
 	acCrusader.sprite = Sprite.find("Crusader_Idle", "Starstorm")
 	acCrusader.requirement = 1
 	acCrusader.deathReset = true
-	acCrusader.description = "Knight: Beat the game while carrying an 'Ol Lopper', 'Guardian's Heart', and 'Repulsion Armor'."
+	acCrusader.description = "Knight: Beat the game while carrying 'The Ol' Lopper', 'Guardian's Heart', and 'Repulsion Armor'."
 	
 	if not HiddenAchievement.isComplete(acCrusader) then
 		callback.register("onGameBeat", function(player)
