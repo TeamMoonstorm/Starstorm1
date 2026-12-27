@@ -50,7 +50,7 @@ local items = {}
 		[it.Infusion] = {maxStack = nil, info = "Slaying an enemy increases total health by 1 permanently.", stackInfo = "+0.5 total health."},
 		[it.LeechingSeed] = {maxStack = nil, info = "Dealing damage heals you for 2 HP. Doesn't account for pierce.", stackInfo = "+1 HP."},
 		[it.PanicMines] = {maxStack = nil, info = "Drop a mine at low health, dealing 500% damage.", stackInfo = "+1 mine."},
-		[it.PredatoryInstincts] = {maxStack = nil, info = "+5% Critical Strike chance. +11% attack speed on Critical Strike, up to 33%.", stackInfo = "+5% Critical Strike chance, +1% attack speed."},
+		[it.PredatoryInstincts] = {maxStack = nil, info = "+5% Critical Strike chance. +11% attack speed on Critical Strike, up to 3.", stackInfo = "+5% Critical Strike chance, +1% attack speed."},
 		[it.PrisonShackles] = {maxStack = nil, info = "Slow enemies by 20% on hit.", stackInfo = "+0.5 seconds duration."},
 		[it.RedWhip] = {maxStack = 14, info = "+60% movement speed upon leaving combat for 1.5 seconds.", stackInfo = "+37.5% movement speed."},
 		[it.RustyJetpack] = {maxStack = 15, info = "Halves gravity, +10% jump height.", stackInfo = "+10% jump height."},
@@ -58,8 +58,8 @@ local items = {}
 		[it.TimeKeepersSecret] = {maxStack = 8, info = "Stops time for 3 seconds upon reaching critical health.", stackInfo = "+1 second."},
 		[it.ToughTimes] = {maxStack = nil, info = "Increases Armor by 14.", stackInfo = "+14 Armor."},
 		[it.ToxicCentipede] = {maxStack = 1, info = "Infect an enemy on touch, dealing 50% DPS.", stackInfo = "Does not stack."},
-		[it.Ukulele] = {maxStack = nil, info = "20% chance on hit to fire chain lightning for 4x33% damage.", stackInfo = "+33% damage."},
-		[it["Will-o-the-wisp"]] = {maxStack = nil, info = "33% chance to detonate slain enemies for 250% damage.", stackInfo = "+100% damage."},
+		[it.Ukulele] = {maxStack = nil, info = "20% chance on hit to fire chain lightning for 4x33% damage.", stackInfo = "+3 damage."},
+		[it["Will-o-the-wisp"]] = {maxStack = nil, info = "3 chance to detonate slain enemies for 250% damage.", stackInfo = "+100% damage."},
 
 		[it.AlienHead] = {maxStack = 3, info = "Decreases all ability cooldowns by 25%.", stackInfo = "Stacks multiplicatively."},
 		[it.AncientScepter] = {maxStack = 1, info = "Upgrades your fourth ability.", stackInfo = "Does not stack."},
@@ -79,7 +79,7 @@ local items = {}
 		[it.PhotonJetpack] = {maxStack = nil, info = "Fly for up to 1.6 seconds. Charges while not in use.", stackInfo = "+0.8 seconds."},
 		[it.PlasmaChain] = {maxStack = nil, info = "Chance on hit to tether onto enemies, dealing 60% DPS.", stackInfo = "Increases max tethers by 1."},
 		[it.RapidMitosis] = {maxStack = nil, info = "Reduces use item cooldown by 25%.", stackInfo = "Stacks multiplicatively."},
-		[it.RepulsionArmor] = {maxStack = 5, info = "After taking 6 hits, reduces incoming damage by 83% for 3 seconds.", stackInfo = "+1 second."},
+		[it.RepulsionArmor] = {maxStack = 5, info = "After taking 6 hits, reduces incoming damage by 8 for 3 seconds.", stackInfo = "+1 second."},
 		[it.ShatteringJustice] = {maxStack = nil, info = "Reduces enemy Armor by 5, up to 25.", stackInfo = "+0.5 second duration."},
 		[it.TelescopicSight] = {maxStack = 5, info = "1% chance to instantly slay an enemy.", stackInfo = "+0.5% chance."},
 		[it.TeslaCoil] = {maxStack = nil, info = "Shock nearby enemies for 150% damage.", stackInfo = "+50% damage."},
@@ -99,7 +99,7 @@ local items = {}
 		[it["WhiteUndershirt(M)"]] = {maxStack = nil, info = "Increases Armor by 3.", stackInfo = "+3 Armor.'"},
 
 		-- STARSTORM ITEMS
-		[it.DetritiveTrematode] = {maxStack = 35, info = "Enemies receive damage over time upon dropping below 3% health.", stackInfo = "Increases health threshold."},
+		[it.DetritiveTrematode] = {maxStack = 35, info = "Enemies receive damage over time upon dropping below 5% health.", stackInfo = "Increases health threshold."},
 		[it.DormantFungus] = {maxStack = nil, info = "Regenerates 2% of your total health every second while moving.", stackInfo = "Increases health amount multiplicatively."},
 		[it.ArmedBackpack] = {maxStack = 14, info = "18.5% chance on hit of firing a bullet behind you for 150% damage.", stackInfo = "+6.5% chance."},
 		[it.BrassKnuckles] = {maxStack = nil, info = "Deal 40% extra damage to enemies at close range.", stackInfo = "+45% radius."},
