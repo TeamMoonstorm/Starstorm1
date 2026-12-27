@@ -28,8 +28,7 @@ end
 local ii = 0
 local patchNotes = [[PATCH NOTES:
 
-- Tweaked Pyro's heat drain on "Suppressive Fire". 
-- Changed Nucleus Gems to no longer override Artifact of Gathering.
+- Tweaked Nucleus Gems to no longer override Artifact of Gathering.
 - Rewrote many survivor skills for greater accuracy and clarity.
 - Tab menu now has better support for different zoom scales.
 - Tab menu now displays current speed for greater accuracy.
@@ -40,31 +39,42 @@ local patchNotes = [[PATCH NOTES:
 - Wyvernlings no longer get distracted by map elements.
 - Removed some stray pixels on DU-T's character select sprite.
 - Removed the dysfunctional ss_disable_items flag.
-- Added better support for external vestiges and dialogue.
+- Reverted Boaroness name change. Can be unreverted with ss_nomad
+- Added better support for external vestiges and NPC dialogue.
 - Added Shattered Mirror support for more skills.
-- Fixed Heaven Cracker activating every 8 shots on Arbalist
-- Fixed many skill interactions with Shattered Mirror.
+- Added unique sprites for Baroness' Ancient Scepter.
+- Added optional heat drain tweak for Pyro - ss_experimental_pyro 
+- Fixed Baroness' Focusing Beam not scaling with crit or Mirror.
+- Fixed Heaven Cracker activating every 8 shots on Arbalist.
+- Fixed Arbalist's Cluster Bombs' sprites to show her firing twice.
+- Fixed many survivor skill interactions with Shattered Mirror.
+- Fixed the sprites of many variant's skills in the select screen
 - Fixed an off-by-one error on Combatant's Scepter upgrade.
 - Fixed jitter on item displays, special player names and bars.
 - Fixed Low Quality Speakers' visual effect being inverted.
 - Fixed some missing clouds on the alternate Stray Tarn Layout.
-- Fixed some many stage backgrounds on 1x zoom setting.
-- Fixed the unique trade from overriding Shattered Mirror. 
+- Fixed stage backgrounds having holes on 1x zoom setting.
+- Fixed the unique trade from overriding Shattered Mirror's effect. 
 - Fixed N-G's primary bypassing the global damage multiplier.
-- Fixed variant descriptions referencing the base survivors.
+- Fixed multiple issues with Boaroness' skill icons in game.
+- Fixed the Ancient Scepter not stacking on Boaroness.
+- Fixed some variant descriptions referencing the base survivors.
 - Fixed Explorer's Key opening Small Void Chests or treasure.
-- Fixed many interactables lacking screen shake.
+- Fixed Pyro and Beekeeper being cut off in the tab menu.
+- Fixed many interactables lacking screen shake effects.
 - Fixed Red Whip stacking behaviour and adjusted stacking values.
 - Fixed Coffee Bag giving slightly more speed than intended.
 - Fixed dysfunctional bullet spread on Bandit's variants.
 - Fixed Nemesis CHEF not appearing in the End of the Line.
 - Fixed HP modifier in the ruleset not impacting variants.
-- Fixed Cloaking Headband breaking Bandit's invisibilty.
+- Fixed using Cloaking Headband breaking Bandit's invisibilty.
 - Fixed Swift Skateboard not working on Pyro and Beekeeper.
 - Fixed Galvanic Core dealing damage to invulnerable enemies.
 - Fixed the last row of the command crate not displaying lock icon.
 - Fixed N-G's and Nemesis Sniper's primaries vertical offsets.
+- Fixed visual bug between Relic of Echelon and Composite Injector. 
 - Fixed a RoRML bug where CHEF's oil failed to slow down enemies.
+- Fixed GML errors when pausing vestige fights or getting cursed.
 - Fixed Metachronic Trinket not always reducing the charge time of active teleporters on pickup.
 - - - - - - - - - - - -
 For the full log enter:

@@ -466,10 +466,10 @@ obj.NemesisLoader:addCallback("step", function(self)
 		end
 	end
 	
-	if misc.director:get("time_start") % 5 == 0 then
+	if global.timer % 300 == 0 then
 		local target = nearestMatchingOp(self, pobj.actors, "team", "~=", self:get("team"))
 		if target then target = target.id end
-		selfAc.target = target or -4
+		selfAc.target = target or -5
 	end
 	
 	if selfAc.target then

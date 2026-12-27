@@ -35,7 +35,7 @@ local preStepCall = function()
 						if ar.Gathering.active then
 							selfAc.target = -4
 							if global.timer % 15 == 0 then
-								misc.fireExplosion(gold.x, gold.y, 5 / 19, 5 / 4, targetI:get("damage") * 0.2, targetI:get("team"), nil, spr.Sparks11)
+								misc.fireExplosion(gold.x, gold.y, 5 / 19, 5 / 4, targetI:get("damage") * 0.125, targetI:get("team"), nil, spr.Sparks11)
 							end
 						else
 							if global.timer % 10 == 0 then

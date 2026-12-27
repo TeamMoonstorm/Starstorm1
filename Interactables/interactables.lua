@@ -320,6 +320,11 @@ _newInteractables = {
 				data.synctimer = 0
 			end
 			data.uses = data.uses - 1
+			if data.uses == 0 then
+				object:set("active", -1)
+				object.subimage = 1
+				object.spriteSpeed = 0
+			end
 		end
 	},
 	[require("Interactables.shards")] = {

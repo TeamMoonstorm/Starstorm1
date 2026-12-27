@@ -76,8 +76,8 @@ obj.VoidChestSmall:addCallback("step", function(self)
 				if net.host then
 					for i = 1, 2 do
 						local itemPool = itp.uncommon
-							if ar.Command.active then
-								createdItem = itemPool:getCrate():create(self.x - 45 + 30 * i, self.y - 14)
+						if ar.Command.active then
+							createdItem = itemPool:getCrate():create(self.x - 45 + 30 * i, self.y - 14)
 						else
 							createdItem = itemPool:roll():create(self.x - 45 + 30 * i, self.y - 14)
 						end
