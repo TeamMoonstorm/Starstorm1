@@ -107,10 +107,10 @@ local function drawCredits()
 		yyy = 2200
 	end
 	
-	--this just eclipses the thanks if scale isnt 3x, and draws a new thankyou message
+	--thanks mover
 	graphics.alpha(1)
 	graphics.colour(Colour.BLACK)
-	graphics.rectangle(w * 0.5 + 30, yy + 1500 + 630, w * 0.5 + 485, yy + yyy + 700)
+	graphics.rectangle(w * 0.5 + 29, yy + yyy + 630, w * 0.5 + 485, yy + yyy + 700)
 	graphics.alpha(1 - blackAlpha)
 	graphics.color(Color.WHITE)
 	graphics.print(
@@ -118,7 +118,7 @@ local function drawCredits()
 
 Thank you.]], w * 0.5 + 32, yy + yyy + 1060)
 	graphics.colour(Colour.fromHex(0x1c1724))
-	graphics.rectangle(w * 0.5 + 30, yy + 1500 + 630, w * 0.5 + 485, yy + yyy + 700)
+	graphics.rectangle(w * 0.5 + 29, yy + yyy + 630, w * 0.5 + 485, yy + yyy + 700)
 		
 	graphics.color(Color.WHITE)
 	graphics.print("---Mod Credits----", xx + 6, yy + yyy - 20, 1, 2)
@@ -147,7 +147,6 @@ Commission variants - Fate
 Whistling Basin Music -  Altzeus
 G-Hook & Gem-Breacher logs
 - QandQuestion
-Copy editing - Polly Edaline
 Maintainence - Fox
 
 = Testing =
