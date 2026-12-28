@@ -48,6 +48,6 @@ end)
 callback.register("onItemRemoval", function(player, item, amount)
 	if item == it.MetachronicTrinket then
 		recalculate()
-		tcallback.register("onStep", onStepCall)
+		tcallback.unregister("onStep", onStepCall)
 	end
 end)
