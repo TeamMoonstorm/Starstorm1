@@ -1386,7 +1386,7 @@ callback.register("onHUDDraw", function() -- I am an absolute piece of ham for d
 		if global.activeRuleset then
 			if net.host then
 				if global.activeRuleset == 1 then
-					graphics.print("Classic Ruleset", ww, h - yOffset - 20, 1, 1, 1)
+					graphics.print("Default Ruleset", ww, h - yOffset - 20, 1, 1, 1)
 				else
 					local rulesetName
 					if string.find(global.rulesets[global.activeRuleset].name, "Ruleset ", 1) then

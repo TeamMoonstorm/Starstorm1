@@ -15,7 +15,7 @@ local vanillaSprites = {
 local newSprites = {
 	Drizzle = Sprite.load("Difficulty_Drizzle", "Gameplay/HUD/difDrizzle", 3, 13, 12),
 	Rainstorm = Sprite.load("Difficulty_Rainstorm", "Gameplay/HUD/difRainstorm", 3, 13, 12),
-	Monsoon = Sprite.load("Difficulty_Monsoon", "Gameplay/HUD/difMonsoon", 3, 13, 11),
+	Monsoon = Sprite.load("Difficulty_Monsoon", "Gameplay/HUD/difMonsoon", 3, 13, 12),
 	TyphoonMenu = Sprite.load("Difficulty_TyphoonMenuO", "Gameplay/HUD/difTyphoonMenu", 3, 13, 11),
 	Typhoon = Sprite.load("Difficulty_Typhoon", "Gameplay/HUD/difTyphoon", 3, 13, 11),
 	CataclysmMenu = Sprite.load("Difficulty_MenuCataclysmO", "Gameplay/HUD/difCataclysmMenu", 3, 13, 14),
@@ -26,8 +26,8 @@ local ethSprites = {
 	Deluge = Sprite.load("Difficulty_Deluge", "Gameplay/HUD/difDeluge", 3, 13, 12),
 	Tempest = Sprite.load("Difficulty_Tempest", "Gameplay/HUD/difTempest", 3, 13, 12),
 	Cyclone = Sprite.load("Difficulty_Cyclone", "Gameplay/HUD/difCyclone", 3, 13, 11),
-	SuperTyphoon = Sprite.load("Difficulty_SuperTyphoon", "Gameplay/HUD/difSTyphoon", 3, 14, 13),
-	Apocalypse = Sprite.load("Difficulty_Apocalypse", "Gameplay/HUD/difApocalypse", 3, 14, 14)
+	SuperTyphoon = Sprite.load("Difficulty_SuperTyphoon", "Gameplay/HUD/difSTyphoon", 3, 13, 12),
+	Apocalypse = Sprite.load("Difficulty_Apocalypse", "Gameplay/HUD/difApocalypse", 3, 13, 13)
 }
 
 ss.blacklist.ultra = {

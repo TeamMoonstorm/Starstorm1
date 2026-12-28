@@ -34,12 +34,13 @@ end)
 objNemLoaderRod:addCallback("step", function(self)
 	local data = self:getData()
 	local selfAc = self:getAccessor()
+	local sp = data.parent:get("sp")
 	if data.stuck then
 		selfAc.speed = 0
 		if data.parent and data.parent:isValid() then
 			if data.life % data.rate == 0 then
 				if data.hit and data.hit:isValid() then
-					for i = 0, data.parent:getAccessor().sp do
+					for i = 0, sp do
 						local bullet = data.parent:fireBullet(data.hit.x, data.hit.y, data.hit:getFacingDirection(), 2, 0.5, nil, DAMAGER_NO_PROC):set("specific_target", data.hit.id)
 						if i ~= 0 then
 							bullet:set("climb", i * 8)
@@ -49,7 +50,7 @@ objNemLoaderRod:addCallback("step", function(self)
 				for _, actor in ipairs(pobj.actors:findAllLine(data.parent.x, data.parent.y, self.x, self.y)) do
 					if actor:get("team") ~= data.team then
 						if not data.hit or data.hit ~= actor then
-							for i = 0, data.parent:get("sp") do
+							for i = 0, sp do
 								local bullet = data.parent:fireBullet(actor.x, actor.y, actor:getFacingDirection(), 2, 0.5, nil, DAMAGER_NO_PROC):set("specific_target", actor.id)
 								if i ~= 0 then
 									bullet:set("climb", i * 8)

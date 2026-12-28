@@ -444,9 +444,14 @@ baroness:addCallback("onSkill", function(player, skill, relevantFrame)
 		-- Steady Target
 		if relevantFrame == 3 then
 			playerData.sounds.skill2_1:play(1 + math.random() * 0.2)
-			local bullet = player:fireBullet(player.x, player.y, player:getFacingDirection(), 200, 1)
-			bullet:getData().shock = true
-			bullet:set("stun", 0.5 + playerData._SteadyDuration * 0.01)
+			for i = 0, playerAc.sp do
+				local bullet = player:fireBullet(player.x, player.y, player:getFacingDirection(), 200, 1)
+				bullet:getData().shock = true
+				bullet:set("stun", 0.5 + playerData._SteadyDuration * 0.01)
+				if i ~= 0 then
+					bullet:set("climb", i * 8)
+				end
+			end
 		end
 		if playerData.vehicle then
 			if player:hasBuff(buff.daze) then

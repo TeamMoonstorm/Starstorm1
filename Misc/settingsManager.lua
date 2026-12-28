@@ -356,7 +356,7 @@ end
 
 global.rulesets = {
 	{
-		name = "Classic",
+		name = "Default",
 		rules = {
 		{}, {}, {}, {}, {}, {},
 		},

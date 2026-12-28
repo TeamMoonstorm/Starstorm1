@@ -111,16 +111,19 @@ local onDrawCall = function(player)
 				
 				local percent = augury / (player:get("maxhp") * auguryMult)
 				
+				local roundedx = math.round(player.x)
+				local roundedy = math.round(player.y)
+				
 				graphics.color(Color.BLACK)
 				graphics.setBlendModeAdvanced("sourceAlphaSaturation", "destColourInv")
 				graphics.alpha(1)
-				graphics.circle(player.x, player.y, 30 * percent, false)
+				graphics.circle(roundedx, roundedy, (29 + math.random(0, 1)) * percent, false)
 				
 				if player:getData().auguryCharge then
 					local charge = player:getData().auguryCharge
 					graphics.alpha((100 - charge) / 100)
 					graphics.setBlendModeAdvanced("destAlphaInv", "sourceColour")
-					graphics.circle(player.x, player.y, (100 - charge) * 20, false)
+					graphics.circle(roundedx, roundedy, (100 - charge) * 20, false)
 				end
 				
 				graphics.setBlendMode("normal")

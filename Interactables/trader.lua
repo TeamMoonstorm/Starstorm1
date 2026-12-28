@@ -116,7 +116,7 @@ local dialogue = {
 		"Time, steady...",
 	},
 }
-local zanzanQuotes = {
+ss.whitelist.zanzanQuotes = {
 	Commando = {"Orange... Soldier.", "Bowl, helmet?", "Gate traveler, weapon, versatile..."},
 	Enforcer = {"Blue... Officer.", "Blue... Red... Blue... Red...   Fun gate traveler...", "Gate traveler bulk... Good"},
 	Bandit = {"Hat... Soldier.", "Gate traveler smell... Bad.", "Gate traveler weapon, big..."},
@@ -146,15 +146,7 @@ local zanzanQuotes = {
 	Railgunner = {"Green... Soldier...", "Gate traveler... Weapon energy... Warm..."},
 	Providence = {"Gilded king? ....", "...", "Ruse..."},
 	Cheeseburger = {"Holy shit!!", "Dude!!"}
-}
-
-addTraderQuotes = function(survivor, variant, quote)
-	if not variant then
-		zanzanQuotes[survivor] = quote
-	else
-		zanzanQuotes[survivor][variant] = quote
-	end
-end
+}	--variants can be added with ss.whitelist.zanzanQuotes["survivor"]["variant"]
 
 local sprCrystal = Sprite.find("Void Shard")
 local sprExit = Sprite.load("CancelCrate", "Misc/Menus/cancelCrate", 1, 15, 15)
@@ -522,10 +514,10 @@ obj.Crystal:addCallback("step", function(self)
 					local player = obj.P:findEllipse(self.x - r, self.y - r, self.x + r, self.y + r)
 					if player then
 						selfData.saluted = true
-						if not player:getData().skin_id and zanzanQuotes[player:getSurvivor().displayName] then
-							text = zanzanQuotes[player:getSurvivor().displayName][1]
-						elseif player:getData().skin_id and zanzanQuotes[player:getSurvivor().displayName][player:get("name")] then
-							text = zanzanQuotes[player:getSurvivor().displayName][player:get("name")][1]
+						if not player:getData().skin_id and ss.whitelist.zanzanQuotes[player:getSurvivor().displayName] then
+							text = ss.whitelist.zanzanQuotes[player:getSurvivor().displayName][1]
+						elseif player:getData().skin_id and ss.whitelist.zanzanQuotes[player:getSurvivor().displayName][player:get("name")] then
+							text = ss.whitelist.zanzanQuotes[player:getSurvivor().displayName][player:get("name")][1]
 						else
 							text = table.irandom(dialogue.entry)
 						end
@@ -1101,14 +1093,14 @@ callback.register("onPlayerStep", function(player)
 					sfx.Pickup:play()
 				end
 					
-				if zanzanQuotes[player:getSurvivor().displayName] and math.chance(60) then
+				if ss.whitelist.zanzanQuotes[player:getSurvivor().displayName] and math.chance(60) then
 					local crystal = obj.Crystal:findNearest(player.x, player.y)
 					if crystal and crystal:isValid() then
 						local crystalData = crystal:getData()
 						crystalData.specialDialogueIndex = (crystalData.specialDialogueIndex or 1) + 1
-						if zanzanQuotes[player:getSurvivor().displayName][crystalData.specialDialogueIndex] then
+						if ss.whitelist.zanzanQuotes[player:getSurvivor().displayName][crystalData.specialDialogueIndex] then
 							local duration = 330
-							local text = zanzanQuotes[player:getSurvivor().displayName][crystalData.specialDialogueIndex]
+							local text = ss.whitelist.zanzanQuotes[player:getSurvivor().displayName][crystalData.specialDialogueIndex]
 							if net.host then
 								syncText:sendAsHost(net.ALL, nil, text, duration)
 							else
