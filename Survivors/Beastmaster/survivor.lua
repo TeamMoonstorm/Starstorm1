@@ -292,7 +292,7 @@ beastmaster:addCallback("onSkill", function(player, skill, relevantFrame)
 						local bullet = player:fireBullet(player.x, player.y, player:getFacingDirection(), 200, 1, sprSparks)
 						bullet:getData()._chirrTag = true
 						if i ~= 0 then
-							bullet:set("climb", (i * 8)
+							bullet:set("climb", (i * 8))
 						end
 					end
 				end
