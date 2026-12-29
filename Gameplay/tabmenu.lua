@@ -587,7 +587,7 @@ callback.register("onHUDDraw", function()
 					table.insert(stats, {"Damage: ", math.floor(player:get("damage")), "Damage dealt at 100%."})
 					table.insert(stats, {"Attack Spd: ", math.round(player:get("attack_speed") * 100).."%", "The speed of attacks."})
 					table.insert(stats, {"Armor: ", math.floor(player:get("armor")), "Damage reduction."})
-					table.insert(stats, {"Speed: ", (math.floor(math.abs(player:get("pHspeed")) * 10) / 10), "Movement speed."})
+					table.insert(stats, {"Speed: ", (math.floor(math.abs(player:get("pHspeed")) * 100) / 100), "Movement speed."})
 					table.insert(stats, {"Crit Chance: ", math.min(math.floor(player:get("critical_chance")), 100).."%", "Chance to deal double damage."})
 					table.insert(stats, {"Regen: ", (math.floor(player:get("hp_regen") * 600) / 10).."HP/s", "Health regenerated per second."})
 					

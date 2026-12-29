@@ -64,7 +64,7 @@ callback.register("onPlayerDeath", function(player)
 	if player.useItem == it.TaintedFate or player:getData().mergedItems and contains(player:getData().mergedItems, it.TaintedFate)then
 		player.useItem = nil
 		if net.host then
-			it.TaintedFate:getObject():create(player.x, player.y -6)
+			it.TaintedFate:getObject():create(player.x, player.y - 6)
 		end
 	end
 end)
