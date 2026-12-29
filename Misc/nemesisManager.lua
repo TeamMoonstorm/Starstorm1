@@ -42,7 +42,7 @@ local voidDialog = {
 local voidSteps = 2
 
 callback.register("onDraw", function()
-	for o, d in pairs(ss.whitelist.ss.whitelist.nemesisData) do
+	for o, d in pairs(ss.whitelist.nemesisData) do
 		if d.aura then
 			local i = o:find(1)
 			if i and i:isValid() and i.visible and i.alpha > 0 then
