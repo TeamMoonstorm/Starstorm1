@@ -78,7 +78,7 @@ end)
 callback.register("onSkinInit", function(player, skin)
 	if skin == Legionary then
 		player:set("armor", player:get("armor") + 5)
-		player:set("pHmax", player:get("pHmax") - 0.15)
+		player:set("pHmax", player:get("pHmax") * 0.893)
 		if Difficulty.getActive() == dif.Drizzle then
 			player:survivorSetInitialStats(167, 12.5, 0.043)
 		else

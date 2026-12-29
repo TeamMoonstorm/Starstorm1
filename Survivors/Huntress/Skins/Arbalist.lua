@@ -35,8 +35,8 @@ SurvivorVariant.setLoadoutSkill(Arbalist, "Dual Serving", "Each attack ability &
 
 callback.register("onSkinInit", function(player, skin)
 	if skin == Arbalist then
-		player:set("pHmax", player:get("pHmax") - 0.05)
-		player:set("pVmax", player:get("pVmax") + 0.5)
+		player:set("pHmax", player:get("pHmax") * 0.962)
+		player:set("pVmax", player:get("pVmax") * 1.0167)
 		player:set("attack_speed", player:get("attack_speed") - 0.4)
 		if Difficulty.getActive() == dif.Drizzle then
 			player:survivorSetInitialStats(148, 10.5, 0.05)
