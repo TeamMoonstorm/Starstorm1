@@ -29,9 +29,10 @@ local ii = 0
 local patchNotes = [[PATCH NOTES:
 
 - Tweaked many skill descriptions for greater accuracy and clarity.
-- Renamed Acerbid's Z to be Corroding Spit
+- Renamed Acerbid's Z to Corroding Spit for consistency.
 - Reverted Boaroness name change - can be unreverted with ss_nomad.
-- Renamed the classic ruleset to be default ruleset.
+- Renamed the classic ruleset to be called default ruleset.
+- Fixed the ruleset text being offset one pixel to the right.
 - Updated credits visuals to be more consistent with vanilla.
 - Corrected many instances of incorrect skill damage values.
 - Corrected many item stats and stacking values on the tab menu.
@@ -43,11 +44,13 @@ local patchNotes = [[PATCH NOTES:
 - Updated credits to include recent supporters and wiki-editors.
 - Added better support for external vestiges and NPC dialogue.
 - Fixed ss_disable_skins causing errors upon launching the game.
-- Added optional heat drain tweak for Pyro - ss_experimental_pyro 
+- Added optional heat drain tweak for Pyro - ss_experimental_pyro
 - Removed the broken ss_disable_items flag, use rulebook instead.
-- Fixed some stray pixels on DU-T's character select sprite.
-- Fixed Heaven Cracker activating every 8 shots on Arbalist.
+- Fixed some stray pixels on DU-T and Cyborg's select sprites.
+- Added unique sprites for Baroness' Ancient Scepter upgrade.
 - Fixed Arbalist's Cluster Bombs' sprites to show her firing twice.
+- Fixed Nemesis HAN-D's climbing sprites being horizontally offset
+- Fixed Heaven Cracker activating every 8 shots on Arbalist.
 - Fixed Shattered mirror duplicating Specialist's Dirt Bomb twice.
 - Fixed Baroness' Focusing Beam not scaling with crit or Mirror.
 - Fixed the unique trade from overriding Shattered Mirror's effect. 
@@ -55,7 +58,6 @@ local patchNotes = [[PATCH NOTES:
 - Fixed an off-by-one error on Combatant's Scepter upgrade.
 - Fixed some variant skill descriptions referencing base survivors.
 - Fixed dysfunctional bullet spread on Bandit's variants.
-- Added unique sprites for Baroness' Ancient Scepter upgrade.
 - Added damage number offsets for Chirr's Life Thorns.
 - Added Shattered Mirror support for many survivor skills.
 - Fixed vertical offsets on N-G's and Nemesis Sniper's Z skills.

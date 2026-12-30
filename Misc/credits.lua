@@ -75,16 +75,15 @@ end
 local function drawCredits()
 	local w, h = graphics.getGameResolution()
 	local xx = w * 0.94
-	local yy = math.round(yoff)
-	
+	local yy = math.floor(yoff)
 	
 	graphics.alpha(1 - blackAlpha)
 	graphics.color(Color.fromHex(0xEFD27B))
-	graphics.print("Starstorm", xx - 1, yy + 0.5, 2, 2)
+	graphics.print("Starstorm", xx - 1, yy, 2, 2)
 	graphics.color(Color.WHITE)
-	graphics.print("by Nk", xx, yy + 21.5, 1, 2)
+	graphics.print("by Nk", xx - 1, yy + 21, 1, 2)
 	
-	local yyy = 52 - 14
+	local yyy = 38
 	
 	local xoff = 150
 	if w < 700 then
@@ -92,7 +91,7 @@ local function drawCredits()
 	end	
 	
 	for i, monster in ipairs(creditCreatureSprites) do
-		local yyyy = yy + yyy + i * (32 + 16) - 1
+		local yyyy = yy + yyy + i * (31 + 16)
 		graphics.print(monster.name, xx + 16 - xoff, yyyy, 1)
 		graphics.drawImage{
 			image = monster.sprite,
@@ -116,7 +115,7 @@ local function drawCredits()
 	graphics.print(
 [[.. and you, for playing our game. I still can't believe where we are
 
-Thank you.]], w * 0.5 + 32, yy + yyy + 1060)
+Thank you.]], w * 0.5 + 28, yy + yyy + 1062)
 	graphics.colour(Colour.fromHex(0x1c1724))
 	graphics.rectangle(w * 0.5 + 29, yy + yyy + 630, w * 0.5 + 485, yy + yyy + 700)
 		
@@ -205,12 +204,11 @@ KKHTA
 Zarah
 Ruxbieno
 ]]
-	, xx + 6, yy + yyy - 8 , 1, 2)
-	
+	, xx + 6, yy + yyy - 4, 1, 2)
 end
 callback.register("globalRoomStart", function(room)
 	if room == rm.Credits then
-		creditScroll = 0
+		--creditScroll = 0
 		graphics.bindDepth(-9999999, drawCredits) -- e
 	end
 end)
@@ -243,7 +241,7 @@ callback.register("globalStep", function(room)
 		local credits = obj.Credits:find(1)
 		if credits and credits:isValid() then
 			blackAlpha = credits:get("black_alpha")
-			yoff = math.floor(credits:get("yoff"))
+			yoff = credits:get("yoff")
 		end
 	end
 end)

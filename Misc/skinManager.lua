@@ -947,7 +947,7 @@ callback.register("onHUDDraw", function() -- I am an absolute piece of ham for d
 	if selectionMenu.active then
 		
 		local w, h = graphics.getGameResolution()
-		local ww = w / 2
+		local ww = w / 2 + 1
 		local hh = h / 2
 		local www = (w * 0.75)
 		local mx, my = input.getMousePos(true)
@@ -1744,7 +1744,7 @@ callback.register("postLoad", function()
 			if skin._skinName == "Anointed "..data.survivor.displayName then
 				local save = save.read("judgement_"..name)
 				if not save then
-					skin.hidden = true -- oh hello, you aren't here to cheat, are you?
+					skin.hidden = false -- oh hello, you aren't here to cheat, are you?
 				end
 				break
 			end
