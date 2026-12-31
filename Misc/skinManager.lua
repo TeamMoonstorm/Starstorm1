@@ -1744,7 +1744,7 @@ callback.register("postLoad", function()
 			if skin._skinName == "Anointed "..data.survivor.displayName then
 				local save = save.read("judgement_"..name)
 				if not save then
-					skin.hidden = false -- oh hello, you aren't here to cheat, are you?
+					skin.hidden = true -- oh hello, you aren't here to cheat, are you?
 				end
 				break
 			end
