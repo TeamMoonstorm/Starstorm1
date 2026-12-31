@@ -51,7 +51,7 @@ local patchNotes = [[PATCH NOTES:
 - Fixed Arbalist's Cluster Bombs' sprites to show her firing twice.
 - Fixed Nemesis HAN-D's climbing sprites being horizontally offset
 - Fixed Heaven Cracker activating every 8 shots on Arbalist.
-- Tweaked  Nemesis Executioner's minions to use Shattered Mirror.
+- Tweaked Nemesis Executioner's minions to use Shattered Mirror.
 - Fixed Shattered mirror duplicating Specialist's Dirt Bomb twice.
 - Fixed Baroness' Focusing Beam not scaling with crit or Mirror.
 - Fixed the unique trade from overriding Shattered Mirror's effect. 
