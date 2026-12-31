@@ -2,7 +2,7 @@ local path = "Items/Resources/"
 
 it.Wyvernling = Item.new("Wyvernling")
 it.Wyvernling.pickupText = "Gain brief aid in battle." 
-it.Wyvernling.sprite = Sprite.load("Wyvernling", path.."Wyvernling.png", 2, 17, 17)
+it.Wyvernling.sprite = Sprite.load("Wyvernling", path.."Wyvernling.png", 2, 17, 16)
 it.Wyvernling.isUseItem = true
 it.Wyvernling.useCooldown = 40
 itp.legendary:add(it.Wyvernling)

@@ -3,7 +3,7 @@ local path = "Items/Resources/"
 it.OraclesOrdeal = Item.new("Oracle's Ordeal")
 --local sOraclesOrdeal = Sound.load("OraclesOrdeal", path.."oraclesordeal")
 it.OraclesOrdeal.pickupText = "Revelation upon my eyes." 
-it.OraclesOrdeal.sprite = Sprite.load("OraclesOrdeal", path.."Oracle's Ordeal.png", 1, 16, 16)
+it.OraclesOrdeal.sprite = Sprite.load("OraclesOrdeal", path.."Oracle's Ordeal.png", 1, 15, 16)
 itp.sibylline:add(it.OraclesOrdeal)
 it.OraclesOrdeal.color = col.itemSibyline
 callback.register("onLogBookSibylline", function()

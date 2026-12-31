@@ -3,7 +3,7 @@ local path = "Items/Resources/"
 it.BleedingContract = Item.new("Bleeding Contract")
 local sBleedingContract = Sound.load("BleedingContract", path.."bleedingContract")
 it.BleedingContract.pickupText = "Contract sealed." 
-it.BleedingContract.sprite = Sprite.load("BleedingContract", path.."Bleeding Contract.png", 1, 16, 16)
+it.BleedingContract.sprite = Sprite.load("BleedingContract", path.."Bleeding Contract.png", 1, 16, 15)
 itp.sibylline:add(it.BleedingContract)
 it.BleedingContract.color = col.itemSibyline
 callback.register("onLogBookSibylline", function()

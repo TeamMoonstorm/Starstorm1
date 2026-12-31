@@ -29,7 +29,7 @@ local ii = 0
 local patchNotes = [[PATCH NOTES:
 
 - Tweaked many skill descriptions for greater accuracy and clarity.
-- Renamed Acerbid's Z to Corroding Spit for consistency.
+- Renamed Acerbid's Z skill to Corrosive Spit for consistency.
 - Reverted Boaroness name change - can be unreverted with ss_nomad.
 - Renamed the classic ruleset to be called default ruleset.
 - Fixed the ruleset text being offset one pixel to the right.
@@ -51,10 +51,11 @@ local patchNotes = [[PATCH NOTES:
 - Fixed Arbalist's Cluster Bombs' sprites to show her firing twice.
 - Fixed Nemesis HAN-D's climbing sprites being horizontally offset
 - Fixed Heaven Cracker activating every 8 shots on Arbalist.
+- Tweaked  Nemesis Executioner's minions to use Shattered Mirror.
 - Fixed Shattered mirror duplicating Specialist's Dirt Bomb twice.
 - Fixed Baroness' Focusing Beam not scaling with crit or Mirror.
 - Fixed the unique trade from overriding Shattered Mirror's effect. 
-- Fixed the sprites of many variant's skills in the select screen
+- Fixed the sprites of many variant's skills in the select screen.
 - Fixed an off-by-one error on Combatant's Scepter upgrade.
 - Fixed some variant skill descriptions referencing base survivors.
 - Fixed dysfunctional bullet spread on Bandit's variants.
@@ -66,6 +67,8 @@ local patchNotes = [[PATCH NOTES:
 - Tweaked Boaroness to have stacking Ancient Scepter benefits.
 - Fixed jitter on Legionary, Arbalist and Nemesis Huntress.
 - Fixed jitter on item displays, special player names and bars.
+- Tweaked many item sprite offsets for neater logbook appearance.
+- Fixed some stray pixels on a few white item sprites.
 - Updated Nucleus Gems to no longer override Artifact of Gathering.
 - Tweaked Wyvernlings to no longer get distracted by map elements.
 - Fixed Explorer's Key not opening Small Void Chests and treasure.
@@ -84,10 +87,7 @@ local patchNotes = [[PATCH NOTES:
 - Fixed Nemesis CHEF not appearing in the End of the Line.
 - Fixed GML errors when pausing vestige fights or getting cursed.
 - Fixed a RoRML bug where CHEF's oil failed to slow down enemies.
-- Fixed Metachronic Trinket not always reducing the charge time of active teleporters on pickup.
-- - - - - - - - - - - -
-For the full log enter:
-idk lol]]
+- Fixed Metachronic Trinket not always reducing the charge time of active teleporters on pickup.]]
 --[[- - - - - - - - - - - -
 For the full log enter:]]
 -- pastebin.com/0xjghHLA (dev)

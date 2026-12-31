@@ -172,7 +172,12 @@ end, function(actor, relevantFrame)
 	
 	if relevantFrame == 4 then
 		sSkeleShoot:play(0.9 + math.random() * 0.2, 1)
-		actor:fireExplosion(actor.x + 10 * actor.xscale, actor.y, 20 / 19, 10 / 4, 0.5)
+		for i = 0, actor:getData().parent:get("sp") do --tttt
+			local explosion = actor:fireExplosion(actor.x + 10 * actor.xscale, actor.y, 20 / 19, 10 / 4, 0.5)
+			if i ~= 0 then
+				explosion:set("climb", i * 8)
+			end
+		end
 	end
 end)
 
@@ -321,6 +326,7 @@ local spawnSkeleFunc = setFunc(function(actor, parent)
 		actorAc.critical_chance = parentAc.critical_chance
 		actorAc.hp_regen = parentAc.hp_regen
 		actorAc.team = parentAc.team
+		actor:getData().parent = parent
 	end
 end)
 

@@ -3,7 +3,7 @@ local path = "Items/Resources/"
 it.YearningDemise = Item.new("Yearning Demise")
 --local sYearningDemise = Sound.load("YearningDemise", path.."yearningDemise")
 it.YearningDemise.pickupText = "It's never enough." 
-it.YearningDemise.sprite = Sprite.load("YearningDemise", path.."Yearning Demise.png", 1, 14, 12)
+it.YearningDemise.sprite = Sprite.load("YearningDemise", path.."Yearning Demise.png", 1, 15, 12)
 itp.sibylline:add(it.YearningDemise)
 it.YearningDemise.color = col.itemSibyline
 callback.register("onLogBookSibylline", function()

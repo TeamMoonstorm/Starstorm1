@@ -116,7 +116,7 @@ survivor:addCallback("scepter", function(player)
 	if SurvivorVariant.getActive(player) == NExecutioner then
 		player:setSkill(4,
 			"Abyssal Reaper",
-			"Slash a projected scythe forwards for 1000% damage, each kill heals you and your allies.",
+			"Slash a projected scythe forwards for 1300% damage, each kill heals you and your allies.",
 			sprSkills, 8,
 			9 * 60
 		)
@@ -146,6 +146,7 @@ local spawnSkeleFunc = setFunc(function(actor, parent)
 		--actorAc.hp_regen = parentAc.hp_regen * 0.5
 		
 		actorAc.team = parentAc.team
+		actor:getData().parent = parent
 	end
 end)
 

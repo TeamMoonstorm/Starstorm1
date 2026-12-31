@@ -3,7 +3,7 @@ local path = "Items/Resources/"
 it.RemoteControl = Item.new("Remote Control")
 --local sRemoteControl = Sound.load("RemoteControl", path.."remote")
 it.RemoteControl.pickupText = "Drones temporarily seek out enemies." 
-it.RemoteControl.sprite = Sprite.load("RemoteControl", path.."Remote Control.png", 2, 14, 16)
+it.RemoteControl.sprite = Sprite.load("RemoteControl", path.."Remote Control.png", 2, 14, 15)
 it.RemoteControl.isUseItem = true
 it.RemoteControl.useCooldown = 45
 it.RemoteControl:setTier("use")
