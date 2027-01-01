@@ -42,7 +42,7 @@ SurvivorVariant.setLoadoutSkill(NemesisHuntress, "Laser Hatchet", "Throw a &y&pi
 
 callback.register("onSkinInit", function(player, skin)
 	if skin == NemesisHuntress then
-		player:set("pHmax", player:get("pHmax") - 0.05)
+		player:set("pHmax", player:get("pHmax") * 0.962)
 		player:set("attack_speed", player:get("attack_speed") - 0.4)
 		player:getData().chargeLvl = 0
 		player:getData().hold = nil

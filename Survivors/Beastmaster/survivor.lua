@@ -300,9 +300,7 @@ beastmaster:addCallback("onSkill", function(player, skill, relevantFrame)
 				for i = 0, playerAc.sp do
 					local bullet = player:fireBullet(player.x, player.y, player:getFacingDirection(), 190, 0.6, sprSparks)
 					bullet:getData()._chirrTag = true
-					if i ~= 0 then
-						bullet:set("climb", i * 8)
-					end
+					bullet:set("climb", (i + relevantFrame - 2) * 8)
 				end
 			end
 		end
@@ -316,7 +314,9 @@ beastmaster:addCallback("onSkill", function(player, skill, relevantFrame)
 				bullet:getData()._chirrTag = true
 				bullet:set("knockback", bullet:get("knockback") + 5)
 				bullet:set("knockup", bullet:get("knockup") + 1)
-				bullet:set("climb", i * 8)
+				if i ~= 0 then
+					bullet:set("climb", i * 8)
+				end
 				bullet:set("stun", bullet:get("stun") + 2)
 			end
 		end

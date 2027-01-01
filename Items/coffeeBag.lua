@@ -12,12 +12,12 @@ it.CoffeeBag:setLog{
 	date = "05/22/2056"
 }
 it.CoffeeBag:addCallback("pickup", function(player)
-	player:set("pHmax", player:get("pHmax") + 0.09)
+	player:set("pHmax", player:get("pHmax") + 0.075)
 	player:set("attack_speed", player:get("attack_speed") + 0.075)
 end)
 callback.register("onItemRemoval", function(player, item, amount)
 	if item == it.CoffeeBag then
-		player:set("pHmax", player:get("pHmax") - (0.09 * amount))
+		player:set("pHmax", player:get("pHmax") - (0.075 * amount))
 		player:set("attack_speed", player:get("attack_speed") - (0.075 * amount))
 	end
 end)

@@ -3,7 +3,7 @@ local path = "Items/Resources/"
 it.MindshiftGas = Item.new("Mind-shift Gas")
 local sMindshiftGas = Sound.load("MindshiftGas", path.."mindshiftGas")
 it.MindshiftGas.pickupText = "Throw a gas canister. Enemies around it attack each other." 
-it.MindshiftGas.sprite = Sprite.load("MindshiftGas", path.."Mind-shift Gas.png", 2, 17, 12)
+it.MindshiftGas.sprite = Sprite.load("MindshiftGas", path.."Mind-shift Gas.png", 2, 16, 12)
 it.MindshiftGas.isUseItem = true
 it.MindshiftGas.useCooldown = 50
 it.MindshiftGas:setTier("use")

@@ -88,7 +88,7 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 					misc.shakeScreen(3)
 				end
 				sfx.SamuraiShoot2:play(0.4 + math.random() * 0.2, 0.8)
-				for i = 1, 5 do
+				for i = 0, 4 do
 					local fry = obj.NemChefFry:create(player.x, player.y)
 					fry:getData().team = playerAc.team
 					fry:getData().parent = player

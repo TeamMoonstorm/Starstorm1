@@ -106,7 +106,7 @@ executioner:addCallback("init", function(player)
 	player:setSkill(3, "Crowd Dispersion", "Dash causing nearby enemies to become afraid.",
 	sprSkills, 7, 7 * 60)
 		
-	player:setSkill(4, "Execution", "Bash an Ion Axe, dealing a maximum of 1100% damage. Successful executions reduce all cooldowns by one second",
+	player:setSkill(4, "Execution", "Bash an Ion Axe, dealing a maximum of 1100% damage. Successful executions reduce all cooldowns by one second.",
 	sprSkills, 8, 8 * 60)
 end)
 

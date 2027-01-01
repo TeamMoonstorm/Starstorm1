@@ -24,9 +24,9 @@ callback.register("postStep", function()
 				if not data.editedGath2 and gold:get("target") > 0 then
 					data.editedGath2 = true
 					
-					if not runData.nucleusGems or not runData.nucleusGems[gold:get("target")] then
+					--[[if not runData.nucleusGems or not runData.nucleusGems[gold:get("target")] then
 						gold:set("target", -4)
-					end
+					end]]
 				end
 				if gold:getAlarm(1) ~= -1 and (not runData.nucleusGems or not runData.nucleusGems[gold:get("target")]) then
 					gold:setAlarm(1, -1)

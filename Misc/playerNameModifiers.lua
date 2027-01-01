@@ -41,20 +41,27 @@ local specialPlayers = {
 	"blankey",
 	"Winslow",
 	"kofy!",
-	"bungus"
+	"bungus",
+	"Fox",
+	"Uimitorul",
+	"Moffein",
+	"Buns",
+	"Redacted"
 }
 local specialPlayers2 = {
 	"Altzeus",
 	"Artanaris",
 	"Axoloader",
-	"Fox",
 	"hollow",
 	"Kraosdada",
 	"Lyn",
 	"Pollychan",
 	"Neptunia",
 	"Zea",
-	"Zote"
+	"Zote",
+	"kinaclipse",
+	"TRYAGAIN211",
+	"Destroyed Clone"
 }
 callback.register("onPlayerInit", function(player)
 	if net.online then
@@ -81,7 +88,7 @@ callback.register("onPlayerInit", function(player)
 		end
 	end
 end)
-callback.register("preHUDDraw", function()
+callback.register("onHUDDraw", function()
 	if net.online then
 		for _, player in ipairs(misc.players) do
 			if player.visible then
@@ -96,7 +103,7 @@ callback.register("preHUDDraw", function()
 							
 							local midwidth = graphics.textWidth(str, 1) / 2
 							
-							graphics.printColor(rainbowStr(str, 255), math.round(player.x - midwidth - camx + 1), math.round(player.y - camy + 9))
+							graphics.printColor(rainbowStr(str, 255), math.ceil(player.x - midwidth - camx + 1), math.round(player.y - camy + 9))
 						end
 					end
 				elseif player:getData().goldName then
@@ -110,7 +117,7 @@ callback.register("preHUDDraw", function()
 							
 							local midwidth = graphics.textWidth(str, 1) / 2
 							
-							graphics.printColor(fadingStr(str, 36, 0.5), math.round(player.x - midwidth - camx + 1), math.round(player.y - camy + 9))
+							graphics.printColor(fadingStr(str, 36, 0.5), math.ceil(player.x - midwidth - camx + 1), math.round(player.y - camy + 9))
 						end
 					end
 				end
@@ -147,7 +154,7 @@ callback.register("onPlayerDraw", function(player)
 			handler:getData().player = player
 			player.visible = false
 		elseif pName:find("gay") then
-			graphics.printColor(rainbowStr("GAY", 100), math.ceil(player.x - 8), player.y - 20)
+			graphics.printColor(rainbowStr("GAY", 100), math.round(player.x - 8), math.round(player.y) - 20)
 		end
 	end
 end)

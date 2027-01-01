@@ -2389,6 +2389,7 @@ local STAGE_OBJECTS = {
 
 local STAGE_BACKGROUNDS = {
     [9800] = {"nStars", "Starstorm", 1, 1, 1, 1, 0, 0, 0, 0.8 },
+	[9750] = {"nBlock", "Starstorm", 1, 0, 0.98, 0.95, 0, 0, 0, 0.7 },
 	[9700] = {"nFar", "Starstorm", 1, 0, 0.98, 0.95, 0, 0, 0, 0.15 },
 	[9600] = {"nSky2", "Starstorm", 1, 0, 0.9, 0.8, 0, 0, 0.5, 0.1 },
     [9500] = {"nMid", "Starstorm", 1, 0, 0.8, 0.6, 0, 350, 0, 0.6 },

@@ -23,7 +23,7 @@ obj.DarkCrystal:addCallback("create", function(self)
 	self:set("yy", 0)
 	self:set("active", 0)
 	
-	local dif = misc.director:get("enemy_buff")
+	--local dif = misc.director:get("enemy_buff")
 	
 	self:set("cost", 0)
 	
@@ -74,7 +74,6 @@ obj.DarkCrystal:addCallback("step", function(self)
 						end
 						
 						misc.setGold(misc.getGold() - selfAc.cost)
-						
 						_newInteractables[obj.DarkCrystal].activation(self, player)
 					else
 						sfx.Error:play()
@@ -108,7 +107,7 @@ obj.DarkCrystal:addCallback("draw", function(self)
 	local selfData = self:getData()
 	
 	if selfAc.active == 0 then
-		if selfData.uses > 0 then
+		--if selfData.uses > 0 then
 			graphics.color(Color.WHITE)
 			local image = selfData.item.sprite
 			local yy = self:get("yy")
@@ -119,7 +118,7 @@ obj.DarkCrystal:addCallback("draw", function(self)
 				alpha = 0.7,
 				subimage = 2
 			}
-		end
+		--end
 	
 		if obj.P:findRectangle(self.x - 14, self.y - 42, self.x + 14, self.y + 2) and selfAc.myplayer ~= -4 then
 			local player = Object.findInstance(selfAc.myplayer)

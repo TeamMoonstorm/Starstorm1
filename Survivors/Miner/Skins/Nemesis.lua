@@ -54,7 +54,7 @@ callback.register("onSkinInit", function(player, skin)
 		sprSkills, 1, 20)
 		player:setSkill(3,
 		"Hyper-Drill",
-		"Transform into a full sized drill dealing 40%x18 damage around you.",
+		"Transform into a full sized drill dealing 18x40% damage around you.",
 		sprSkills, 2, 6 * 60)
 		player:setSkill(4,
 		"To The Core",
@@ -132,8 +132,10 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 				playerData.drillEff = true
 			end
 			if relevantFrame > 1 then
-				local damager = player:fireExplosion(player.x, player.y, 11 / 19, 11 / 4, 0.4, nil, nil)
-				damager:set("knockback", 3)
+				for i = 0, playerAc.sp do
+					local damager = player:fireExplosion(player.x, player.y, 11 / 19, 11 / 4, 0.4, nil, nil)
+					damager:set("knockback", 3)
+				end
 			end
 			
 			if playerAc.moveRight == 1 then
@@ -214,25 +216,29 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 					end
 				end
 				
-				local shockwave = objNemMinerShockwave:create(player.x, player.y - 5)
-				shockwave:getData().parent = player
-				shockwave:getData().dir = 1
-				shockwave:getData().damage = playerAc.damage * 2.5
-				local shockwave = objNemMinerShockwave:create(player.x, player.y - 5)
-				shockwave:getData().parent = player
-				shockwave:getData().dir = -1
-				shockwave:getData().damage = playerAc.damage * 2.5
+				for i = 0, playerAc.sp do
+					local shockwave = objNemMinerShockwave:create(player.x + i * 3 , player.y - 5)
+					shockwave:getData().parent = player
+					shockwave:getData().dir = 1
+					shockwave:getData().damage = playerAc.damage * 2.5
+					local shockwave = objNemMinerShockwave:create(player.x - i * 3, player.y - 5)
+					shockwave:getData().parent = player
+					shockwave:getData().dir = -1
+					shockwave:getData().damage = playerAc.damage * 2.5
+				end
 				
 			elseif relevantFrame == 7 and playerAc.scepter > 0 then
 				local scepter = playerAc.scepter
-				local shockwave = objNemMinerShockwave:create(player.x, player.y - 5)
-				shockwave:getData().parent = player
-				shockwave:getData().dir = 1
-				shockwave:getData().damage = playerAc.damage * 2.5 * scepter
-				local shockwave = objNemMinerShockwave:create(player.x, player.y - 5)
-				shockwave:getData().parent = player
-				shockwave:getData().dir = -1
-				shockwave:getData().damage = playerAc.damage * 2.5 * scepter
+				for i = 0, playerAc.sp do
+					local shockwave = objNemMinerShockwave:create(player.x + i * 3, player.y - 5)
+					shockwave:getData().parent = player
+					shockwave:getData().dir = 1
+					shockwave:getData().damage = playerAc.damage * 2.5 * scepter
+					local shockwave = objNemMinerShockwave:create(player.x - i * 3, player.y - 5)
+					shockwave:getData().parent = player
+					shockwave:getData().dir = -1
+					shockwave:getData().damage = playerAc.damage * 2.5 * scepter
+				end
 			end
 		end
 	end

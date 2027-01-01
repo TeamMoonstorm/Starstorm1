@@ -3,7 +3,7 @@ local path = "Survivors/HAN-D/Skins/Nemesis/"
 local sprIdle = Sprite.load("NemJanitorIdleA", path.."Idle_1", 1, 11, 19)
 local sprJump = Sprite.load("NemJanitorJumpA", path.."Jump_1", 1, 8, 19)
 local sprWalk = Sprite.load("NemJanitorWalkA", path.."Walk_1", 8, 25, 16)
-local sprClimb = Sprite.load("NemJanitorClimbA", path.."Climb_1", 2, 9, 16)
+local sprClimb = Sprite.load("NemJanitorClimbA", path.."Climb_1", 2, 8, 6)
 local sprShoot1 = Sprite.load("NemJanitorShoot1A", path.."Shoot1_1", 8, 14, 16)
 local sprShoot4 = Sprite.load("NemJanitorShoot4A", path.."Shoot4_1", 20, 50, 29)
 local sprDeath = Sprite.load("NemJanitorDeathB", path.."Death_2", 7, 10, 34)
@@ -229,10 +229,10 @@ obj.NemesisJanitor:addCallback("step", function(self)
 		end
 	end
 	
-	if misc.director:get("time_start") % 5 == 0 then
+	if global.timer % 300 == 0 then
 		local target = nearestMatchingOp(self, pobj.actors, "team", "~=", self:get("team"))
 		if target then target = target.id end
-		selfAc.target = target or -4
+		selfAc.target = target or -5
 	end
 	
 	if selfAc.target then

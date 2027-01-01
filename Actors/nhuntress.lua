@@ -302,7 +302,7 @@ obj.NemesisHuntress:addCallback("create", function(self)
 	selfAc.maxhp = 1000 * getVestigeScaling("hp")
 	selfAc.armor = 0
 	selfAc.hp = selfAc.maxhp
-	selfAc.pHmax = 1.4
+	selfAc.pHmax = 1.25
 	selfAc.attack_speed = 0.6
 	selfAc.knockback_cap = selfAc.maxhp
 	selfAc.exp_worth = 52 * Difficulty.getScaling()
@@ -387,10 +387,10 @@ obj.NemesisHuntress:addCallback("step", function(self)
 		end
 	end
 	
-	if misc.director:get("time_start") % 5 == 0 then
+	if global.timer % 300 == 0 then
 		local target = nearestMatchingOp(self, pobj.actors, "team", "~=", self:get("team"))
 		if target then target = target.id end
-		selfAc.target = target or -4
+		selfAc.target = target or -5
 	end
 	
 	if selfAc.target then
@@ -620,6 +620,25 @@ obj.NemesisHuntress:addCallback("step", function(self)
 			local s = obj.EfSparks:create(self.x, self.y)
 			s.sprite = spr.EfRecallFail
 			s.yscale = 1
+		end
+	end
+	
+	if selfAc.activity > 0 and selfAc.activity < 5 then
+		local direction = 0
+		
+		if selfAc.moveRight == 1 then
+			direction = 1
+		elseif selfAc.moveLeft == 1 then
+			direction = -1
+		end
+		
+		for i = 1, selfAc.pHmax * 10 do
+			if not self:collidesMap(self.x + 0.1 * direction, self.y) and misc.getTimeStop() == 0 then
+				self.x = self.x + 0.1 * direction
+				selfAc.ghost_x = self.x
+			else
+				break
+			end
 		end
 	end
 end)

@@ -61,8 +61,10 @@ local onPlayerDrawCall = function(player)
 	
 	local metronomeWatch = playerAc.metronomeWatch
 	if metronomeWatch and metronomeWatch > 0 and playerData._chroCharge then
+		local roundedx = math.round(player.x)
+		local roundedy = math.round(player.y)
 		graphics.alpha((playerData._chroCharge / 2.4) * 0.65)
-		customBar(player.x - 6, player.y + 11, player.x + 4, player.y + 12, playerData._chroCharge, 2.4, true, Color.LIGHT_BLUE, Color.AQUA)
+		customBar(roundedx - 6, roundedy + 11, roundedx + 4, roundedy + 12, playerData._chroCharge, 2.4, true, Color.LIGHT_BLUE, Color.AQUA)
 	end
 end
 

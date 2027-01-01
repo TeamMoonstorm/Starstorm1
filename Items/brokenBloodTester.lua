@@ -60,8 +60,10 @@ local onPlayerDrawCall = function(player)
 	
 	local brokenBT = player:countItem(it.BrokenBloodTester)
 	if brokenBT > 0 then
+		local roundedx = math.round(player.x)
+		local roundedy = math.round(player.y)
 		graphics.alpha(0.6)
-		customBar(player.x - 13, player.y - 19, player.x - 11, player.y - 1, playerAc.hpDifSum, 16 - brokenBT)
+		customBar(roundedx - 13, roundedy - 19, roundedx - 11, roundedy - 1, playerAc.hpDifSum, 16 - brokenBT)
 		--graphics.drawImage{image = brokenBTDis, x = player.x - 11, y = player.y - 21, alpha = 0.6}
 	end
 end

@@ -148,7 +148,7 @@ mule:setLoadoutInfo(
 BUILT WITH HIGH QUALITY MATERIALS FOR MAXIMUM WORK PERFORMANCE.
 THIS MODEL INCLUDES THE &y&FORAGER SET OF TOOLS&!&, PERFECT FOR &r&HUNTING&!&, &b&EXPLORATION&!&
 AND OTHER DANGEROUS TASKS FOR THE COMMON USER.
-IN ORDER TO INITIALIZE PLEASE STATE A DIRECTIVE ON SYSTEM BOOT.]], sprSkills)
+IN ORDER TO INITIALIZE, PLEASE STATE A DIRECTIVE ON SYSTEM BOOT.]], sprSkills)
 
 -- Skill descriptions
 mule:setLoadoutSkill(1, "INTERFERENCE REMOVAL",
@@ -215,19 +215,19 @@ mule:addCallback("init", function(player)
 	)
 	player:setSkill(2,
 		"IMMOBILIZE",
-		"FIRE A TRAP AT A GROUP OF ENEMIES, SNARING THEM.",
+		"FIRE A TRAP AT A GROUP OF ENEMIES, SNARING THEM FOR 125% DAMAGE.",
 		sprSkills, 2,
 		4 * 60
 	)
 	player:setSkill(3,
 		"TORQUE CALIBRATION",
-		"SPIN FORWARD FOR 100%X4 DAMAGE. THE LAST HIT STUNS.",
+		"SPIN FORWARD FOR 4x100% DAMAGE. THE LAST HIT STUNS.",
 		sprSkills, 3,
 		4 * 60
 	)
 	player:setSkill(4,
 		"FAIL-SAFE ASSISTANCE",
-		"LAUNCH A HEALING DRONE LASTING 8 SECONDS, HEALING YOU 5X7% OF YOUR TOTAL HEALTH. AT FULL HEALTH, GRANTS SHIELD INSTEAD.",
+		"LAUNCH A HEALING DRONE LASTING 8 SECONDS, HEALING YOU 5x7% OF YOUR TOTAL HEALTH. AT FULL HEALTH, GRANTS SHIELD INSTEAD.",
 		sprSkills, 4,
 		20 * 60
 	)
@@ -328,7 +328,7 @@ end)
 mule:addCallback("scepter", function(player)
 	player:setSkill(4,
 		"FAIL-SAFE ASSISTANCE 2.0",
-		"LAUNCH A HEALING DRONE LASTING 8 SECONDS, HEALING YOU 5X10% OF YOUR TOTAL HEALTH. AT FULL HEALTH, GRANTS SHIELD INSTEAD.",
+		"LAUNCH A HEALING DRONE LASTING 8 SECONDS, HEALING YOU 5x10% OF YOUR TOTAL HEALTH. AT FULL HEALTH, GRANTS SHIELD INSTEAD.",
 		sprSkills, 5,
 		14 * 60
 	)
@@ -491,8 +491,13 @@ mule:addCallback("onSkill", function(player, skill, relevantFrame)
 			if relevantFrame == 3 then
 				sMuleSkill2a:play(0.9 + math.random() * 0.2, 1)
 			elseif relevantFrame == 4 then
-				local bullet = player:fireBullet(player.x, player.y-2, player:getFacingDirection(), 650, 1.25, sprMuSparks3)
-				bullet:getData().immobilize = true
+				for i = 0, playerAc.sp do
+					local bullet = player:fireBullet(player.x, player.y-2, player:getFacingDirection(), 650, 1.25, sprMuSparks3)
+					bullet:getData().immobilize = true
+					if i ~= 0 then
+						bullet:set("climb", i * 8)
+					end
+				end
 			end
 		end
 		
@@ -554,11 +559,16 @@ mule:addCallback("onSkill", function(player, skill, relevantFrame)
 	elseif skill == 3 and not player:getData().skin_skill3Override then
         -- TORQUE CALIBRATION
 		if relevantFrame == 2 or relevantFrame == 4 or relevantFrame == 6 or relevantFrame == 8 then
-			local bullet = player:fireExplosion(player.x, player.y, 1.7, 1.1, 1, nil, sprMuSparks2)
-			bullet:set("knockback", 5)
-			bullet:set("knockback_direction", player.xscale)
-			if relevantFrame == 8 then
-				bullet:set("stun", 1)
+			for i = 0, playerAc.sp do
+				local bullet = player:fireExplosion(player.x, player.y, 1.7, 1.1, 1, nil, sprMuSparks2)
+				bullet:set("knockback", 5)
+				bullet:set("knockback_direction", player.xscale)
+				if relevantFrame == 8 then
+					bullet:set("stun", 1)
+				end
+				if i ~= 0 then
+					bullet:set("climb", i * 8)
+				end
 			end
 		end
 		if relevantFrame == 3 then

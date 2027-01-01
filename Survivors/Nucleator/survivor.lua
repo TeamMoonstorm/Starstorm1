@@ -66,15 +66,15 @@ however, be careful as &r&overcharging&!& them may lead to &r&self-harm!]], sprS
 
 -- Skill descriptions
 nucleator:setLoadoutSkill(1, "Irradiate",
-[[Fire a nuclear charge for up to &y&400% damage&!&, &r&1000% on overcharge.&!&]])
+[[Fire a nuclear charge for up to &y&300% damage&!&, &r&900% on overcharge.&!&]])
 
 nucleator:setLoadoutSkill(2, "Quarantine",
-[[Push enemies in front of you for &y&300% piercing damage.
-Overcharge creates a &y&pushing wall&!& that lasts up to 4 seconds]])
+[[Push enemies in front of you for &y&300% piercing damage. &r&Overcharge&!& creates a 
+&y&pushing wall&!& that repeatedly deals &r&40% damage&!& and &b&lasts up to 4 seconds]])
 
 nucleator:setLoadoutSkill(3, "Fission Impulse",
 [[&b&Hold to launch yourself into any direction&!& dealing &y&550% damage.
-&b&Control the direction&!& using the movement keys.]])
+&b&Control the direction&!& using the movement keys. &r&Overcharge increases distance.]])
 
 nucleator:setLoadoutSkill(4, "Radionuclide Surge",
 [[Enter a &y&Nuclear&!& state for 6 seconds.
@@ -110,7 +110,7 @@ nucleator:addCallback("init", function(player)
 	player:setSkill(1, "Irradiate", "Fire a nuclear charge for up to 400% damage, 1000% on overcharge.",
 	sprSkills, 1, 25)
 		
-	player:setSkill(2, "Quarantine", "Push enemies in front of you for 300% piercing damage. Overcharge creates a pushing wall that lasts up to 4 seconds",
+	player:setSkill(2, "Quarantine", "Push enemies in front of you for 300% piercing damage. Overcharge creates a pushing wall that deals 400% damage on contact and lasts up to 4 seconds",
 	sprSkills, 2, 4 * 60)
 		
 	player:setSkill(3, "Fission Impulse", "Hold to launch yourself into any direction for 550% damage. Control the direction with the movement controls.",
@@ -353,7 +353,7 @@ objPush:addCallback("step", function(self)
 			else
 				for _, actor in ipairs(pobj.actors:findAll()) do
 					if actor:get("team") ~= selfData.team and actor:collidesWith(self, actor.x, actor.y) then
-						misc.fireBullet(self.x, actor.y, selfAc.direction, 30, selfData.damage, selfData.team, nil, proc):set("knockback", 6.4):set("knockup", 2):set("specific_target", actor.id):set("knockback_direction", self.xscale)
+						misc.fireBullet(self.x, actor.y, selfAc.direction, 30, 0.4, selfData.team, nil, proc):set("knockback", 6.4):set("knockup", 2):set("specific_target", actor.id):set("knockback_direction", self.xscale)
 					end
 				end
 			end
@@ -663,7 +663,7 @@ nucleator:addCallback("onSkill", function(player, skill, relevantFrame)
 		end
 		
 	elseif skill == 3 and not playerData.skin_skill3Override then
-        -- Fission Impulse
+		-- Fission Impulse
 		if relevantFrame == 2 then
 		local bar = obj.CustomBar:create(player.x, player.y)
 			bar.sprite = sprBar
@@ -713,7 +713,7 @@ nucleator:addCallback("onSkill", function(player, skill, relevantFrame)
 			end
 		end
 		
-        if relevantFrame == 1 then
+	if relevantFrame == 1 then
 			playerData.chargingC = true
 			playerAc.invincible = playerAc.invincible + 2
 			local arrow = objArrow:create(player.x, player.y)

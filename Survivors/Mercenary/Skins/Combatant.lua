@@ -37,9 +37,9 @@ local sShoot2Return = Sound.load("CombatantShoot2Return", path.."Shoot2Return")
 local sShoot4 = Sound.load("CombatantShoot4", path.."Shoot4")
 
  
-SurvivorVariant.setLoadoutSkill(Combatant, "PDW", "Fire a high firerate weapon for 25% damage.", sprSkills)
-SurvivorVariant.setLoadoutSkill(Combatant, "Unsheathe", "Ready up your sword, changing your primary skill for 5 seconds.", sprSkills, 2)
-SurvivorVariant.setLoadoutSkill(Combatant, "Marking Blades", "Materialize 3 marking blades. Enemies hit by the blades get guaranteed critical hits for 4 seconds.", sprSkills, 4)
+SurvivorVariant.setLoadoutSkill(Combatant, "PDW", "Fire a high firerate weapon for &y&25% damage.", sprSkills)
+SurvivorVariant.setLoadoutSkill(Combatant, "Unsheathe", "Ready up your sword, &b&changing your primary skill &!&for &!&5 seconds.", sprSkills, 2)
+SurvivorVariant.setLoadoutSkill(Combatant, "Marking Blades", "Materialize 3 marking blades. Enemies hit by the blades will recieve &y&guaranteed critical strikes&!& for 4 seconds.", sprSkills, 4)
 
 Combatant.endingQuote = "..and so she left, sheating her weapon for the last time."
 
@@ -177,7 +177,7 @@ callback.register("onSkinInit", function(player, skin)
 		end
 		player:setSkill(1,
 		"PDW",
-		"Fire a high firerate weapon for 30% damage.",
+		"Fire a high firerate weapon for 25% damage.",
 		sprSkills, 1, 2)
 		player:setSkill(2,
 		"Unsheathe",
@@ -185,7 +185,7 @@ callback.register("onSkinInit", function(player, skin)
 		sprSkills, 2, 10 * 60)
 		player:setSkill(4,
 		"Marking Blades",
-		"Materialize 3 marking blades. Enemies hit by the blades get guaranteed critical hits for 4 seconds.",
+		"Materialize 3 marking blades. Enemies hit by the blades will recieve critical strikes for 4 seconds.",
 		sprSkills, 4, 10 * 60)
 		
 		player:setAnimation("idle_1", player:getAnimation("idle"))
@@ -254,7 +254,7 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 				player:setAnimation("jump", player:getAnimation("jump_2"))
 				player:setSkill(1,
 				"Saturnian Katana",
-				"Slash a katana for 250% lightning damage. Stuns enemies.",
+				"Slash a katana for 150% impact + 100% lightning damage. Stuns enemies.",
 				sprSkills, 3, 10)
 				--local outline = obj.EfOutline:create(0, 0)
 				--outline:set("parent", player.id)
@@ -264,36 +264,42 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 			end
 		elseif skill == 4 then
 			if relevantFrame == 2 then
-				local b = objCombatantSword:create(player.x, player.y)
-				b:getData().parent = player
-				b:getData().team = playerAc.team
-				b:set("direction", player:getFacingDirection() + 20 * (player.xscale))
-				sShoot1_2:play(1.1 + math.random() * 0.2)
-				if playerAc.scepter > 0 then
-					b:getData().particle = par.FireIce
+				for i = 0, playerAc.sp do
+					local b = objCombatantSword:create(player.x, player.y)
+					b:getData().parent = player
+					b:getData().team = playerAc.team
+					b:set("direction", player:getFacingDirection() + (20 + 5 * i) * (player.xscale))
+					sShoot1_2:play(1.1 + math.random() * 0.2)
+					if playerAc.scepter > 0 then
+						b:getData().particle = par.FireIce
+					end
 				end
 			elseif relevantFrame == 6 then
-				local b = objCombatantSword:create(player.x, player.y)
-				b:getData().parent = player
-				b:getData().team = playerAc.team
-				b:set("direction", player:getFacingDirection() + 45 * (player.xscale))
-				sShoot1_2:play(1.1 + math.random() * 0.2)
-				if playerAc.scepter > 0 then
-					b:getData().particle = par.FireIce
+				for i = 0, playerAc.sp do
+					local b = objCombatantSword:create(player.x, player.y)
+					b:getData().parent = player
+					b:getData().team = playerAc.team
+					b:set("direction", player:getFacingDirection() + (45 + 5 * i) * (player.xscale))
+					sShoot1_2:play(1.1 + math.random() * 0.2)
+					if playerAc.scepter > 0 then
+						b:getData().particle = par.FireIce
+					end
 				end
 			elseif relevantFrame == 9 then
-				local b = objCombatantSword:create(player.x, player.y)
-				b:getData().parent = player
-				b:getData().team = playerAc.team
-				b:set("direction", player:getFacingDirection() + 10 * (player.xscale))
-				sShoot1_2:play(1.1 + math.random() * 0.2)
-				if playerAc.scepter > 0 then
-					b:getData().particle = par.FireIce
+				for i = 0, playerAc.sp do
+					local b = objCombatantSword:create(player.x, player.y)
+					b:getData().parent = player
+					b:getData().team = playerAc.team
+					b:set("direction", player:getFacingDirection() + (10 + 5 * i) * (player.xscale))
+					sShoot1_2:play(1.1 + math.random() * 0.2)
+					if playerAc.scepter > 0 then
+						b:getData().particle = par.FireIce
+					end
 				end
 			end
 			if playerAc.scepter > 0 then
 				if relevantFrame == 4 or relevantFrame == 7 or relevantFrame == 10 then
-					for i = 0, playerAc.scepter do
+					for i = 1, playerAc.scepter * (playerAc.sp + 1) do
 						local b = objCombatantSword:create(player.x, player.y)
 						b:getData().parent = player
 						b:getData().team = playerAc.team

@@ -41,7 +41,7 @@ buff.galvanic:addCallback("start", function(actor)
 		actorAc.maxhp_base = actorAc.maxhp_base - actorData._galvanicDamageChange[2]
 		actorAc.maxhp = actorAc.maxhp - actorData._galvanicDamageChange[2]
 		actorAc.hp = actorAc.maxhp * preHpMult 
-	else
+	elseif actorAc.invincible == 0  then
 		actorData._galvanicDamageChange = {actorAc.damage * 0.3, actorAc.maxhp * 0.2}
 		actorAc.damage = actorAc.damage - actorData._galvanicDamageChange[1]
 		local preHpMult =  actorAc.hp / actorAc.maxhp

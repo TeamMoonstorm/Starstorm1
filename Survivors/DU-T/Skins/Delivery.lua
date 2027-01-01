@@ -39,7 +39,7 @@ end)
 
 survivor:addCallback("scepter", function(player)
 	if SurvivorVariant.getActive(player) == Delivery and player:getData().mode == 2 then
-		player:setSkill(4, "ENERGY FUSILLADE", "CREATE A FUSILLADE THAT SUPPLIES SPEED FOR ENERGY. ENERGY GOES BACK TO YOU AS CHARGE.", sprSkills, 5, 12 * 60)
+		player:setSkill(4, "ENERGY FUSILLADE", "CREATE A FUSILLADE THAT SUPPLIES 2*67% SPEED FOR ENERGY. ENERGY GOES BACK TO YOU AS CHARGE AND CAN EXCEEED STANDARD CAPACITY.", sprSkills, 5, 12 * 60)
 	end
 end)
 
@@ -134,7 +134,7 @@ callback.register("onSkinInit", function(player, skin)
 		else
 			player:survivorSetInitialStats(108, 12, 0.026)
 		end
-		player:setSkill(2, "TOGGLE MODE", "SWITCH BETWEEN SELF AND ENEMY HARVEST MODE.",
+		player:setSkill(2, "TOGGLE MODE", "SWITCH BETWEEN SPEED AND ENEMY HARVEST MODE.",
 		sprSkills, 2, 45)
 		player:setSkill(3,
 		"RELEASE EMISSIONS",
@@ -268,11 +268,11 @@ SurvivorVariant.setSkill(Delivery, 2, function(player)
 	local playerData = player:getData()
 	local playerAc = player:getAccessor()
 	if playerData.mode == 2 then
-		player:setSkill(1, "HARVEST (SPEED)", "ABSORB HEALTH FROM YOURSELF AND NEARBY ENEMIES TO CHARGE. RELEASE TO DISCHARGE IN A SPEED BURST", sprSkills, 1, 2)
+		player:setSkill(1, "HARVEST (SPEED)", "ABSORB 133% SPEED FROM YOURSELF AND NEARBY ENEMIES TO CHARGE. RELEASE TO DISCHARGE IN A SPEED BURST OF UP TO 5 SECONDS AT STANDARD CAPACITY", sprSkills, 1, 2)
 		if playerAc.scepter > 0 then
-			player:setSkill(4, "ENERGY FUSILLADE", "CREATE A FUSILLADE THAT SUPPLIES SPEED FOR ENERGY. ENERGY GOES BACK TO YOU AS CHARGE.", sprSkills, 5, 12 * 60)
+			player:setSkill(4, "ENERGY FUSILLADE", "CREATE A FUSILLADE THAT SUPPLIES 67% SPEED FOR ENERGY. ENERGY GOES BACK TO YOU AS CHARGE AND CAN EXCEED STANDARD CAPACITY.", sprSkills, 5, 12 * 60)
 		else
-			player:setSkill(4, "ENERGY FLARE", "CREATE A FLARE THAT SUPPLIES SPEED FOR ENERGY. ENERGY GOES BACK TO YOU AS CHARGE.", sprSkills, 4, 12 * 60)
+			player:setSkill(4, "ENERGY FLARE", "CREATE A FLARE THAT SUPPLIES 2x67% SPEED FOR ENERGY. ENERGY GOES BACK TO YOU AS CHARGE AND CAN EXCEED STANDARD CAPACITY.", sprSkills, 4, 12 * 60)
 		end
 	end
 end)

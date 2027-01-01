@@ -2,7 +2,7 @@ local path = "Items/Resources/"
 
 it.Wyvernling = Item.new("Wyvernling")
 it.Wyvernling.pickupText = "Gain brief aid in battle." 
-it.Wyvernling.sprite = Sprite.load("Wyvernling", path.."Wyvernling.png", 2, 17, 17)
+it.Wyvernling.sprite = Sprite.load("Wyvernling", path.."Wyvernling.png", 2, 17, 16)
 it.Wyvernling.isUseItem = true
 it.Wyvernling.useCooldown = 40
 itp.legendary:add(it.Wyvernling)
@@ -46,9 +46,9 @@ objWyvernling:addCallback("step", function(self)
 					addBulletTrailParticle(peeBlast, par.WyvernSpit, nil, 18, false)
 					sfx.FeralShoot2:play(3.4 + math.random() * 0.7, 0.3)
 				end
-			else
-				local r = 1000
-				selfData.target = obj.ArtifactButton:findRectangle(selfData.parent.x - r, selfData.parent.y - r, selfData.parent.x + r, selfData.parent.y + r) or obj.BlockDestroy:findRectangle(selfData.parent.x - r, selfData.parent.y - r, selfData.parent.x + r, selfData.parent.y + r) or nearestMatchingOp(selfData.parent, pobj.actors, "team", "~=", selfData.parent:get("team"))
+			--else
+			--	local r = 1000
+			--	selfData.target = obj.ArtifactButton:findRectangle(selfData.parent.x - r, selfData.parent.y - r, selfData.parent.x + r, selfData.parent.y + r) or obj.BlockDestroy:findRectangle(selfData.parent.x - r, selfData.parent.y - r, selfData.parent.x + r, selfData.parent.y + r) or nearestMatchingOp(selfData.parent, pobj.actors, "team", "~=", selfData.parent:get("team"))
 			end
 			selfData.attack = selfData.attack - 1
 		else

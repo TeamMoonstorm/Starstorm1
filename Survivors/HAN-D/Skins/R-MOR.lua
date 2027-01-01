@@ -75,7 +75,7 @@ objBullet:addCallback("step", function(self)
 	local parent = self:getData().parent
 	
 	if enemy and parent then
-		if self:getData().parent and self:collidesWith(enemy, self.x, self.y) and enemy:get("team") ~= parent:get("team") then
+		if selfData.parent and self:collidesWith(enemy, self.x, self.y) and enemy:get("team") ~= parent:get("team") then
 			if global.quality > 1 then
 				par.Spark:burst("middle", self.x, self.y, 2)
 			end
@@ -92,15 +92,13 @@ objBullet:addCallback("step", function(self)
 			misc.shakeScreen(2)
 		end
 		if parent then
-			for i = 0, parent:get("sp") do
-				explosion = parent:fireExplosion(self.x, self.y, 25 / 19, 25 / 4, selfData.damage, sprBulletExplosion, sprSparks)
-				explosion:set("direction", parent:getFacingDirection())
-				explosion:set("knockback", 5)
-				selfData.life = 0
-				if i ~= 0 then
-					explosion:set("climb", i * 8)
-				end
+			explosion = parent:fireExplosion(self.x, self.y, 25 / 19, 25 / 4, selfData.damage, sprBulletExplosion, sprSparks)
+			explosion:set("direction", parent:getFacingDirection())
+			explosion:set("knockback", 5)
+			if selfData.sp ~= 0 then
+				explosion:set("climb", selfData.sp * 8)
 			end
+			selfData.life = 0
 		end
 			
 		if global.quality > 1 then
@@ -147,8 +145,9 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 				sShoot:play()
 				if not player:survivorFireHeavenCracker(2.2) then
 					for i = 0, playerAc.sp do
-						local bullet = objBullet:create(player.x + (5 * player.xscale), player.y - 9 + (i * 8))
+						local bullet = objBullet:create(player.x + (5 * player.xscale), player.y - 9 + ((i % 2) * 8))
 						bullet:getData().parent = player
+						bullet:getData().sp = i
 						bullet:getData().direction = player:getFacingDirection()
 						if i ~= 0 then
 							bullet:set("climb", i * 8)

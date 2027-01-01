@@ -63,32 +63,32 @@ local quotes = {
 	phase2 = {"MY FORM......... LOST.....", "NOT...... BACK TO THIS.........", "IM BEING.... WRONGED......."},
 	phase3 = {"I..........can...............save.........you", "like..........i...........saved...........them"},
 	phase4 = {".............................!#$%%&&", ":) :) :) :)", "---------stay................", ".....   .....  .......  .....", "...................", "!#$&&&&&&&....."},
-	playerReference = {
-		Commando = {"PATHETHIC FISH..........", "YOUR GUNS ARE NOTHING.........."},
-		Enforcer = {"FATUOUS POLICEMAN......", "YOUR SHIELD IS POINTLESS........."},
-		Bandit = {"IRKSOME PLUNDERER.......", "A CLOAK WON'T SAVE YOU........."},
-		Huntress = {"IRRITATING ARROWS.......", "A WEAK MATCH.........."},
-		["HAN-D"] = {"FUTILE CONSTRUCT........", "NO SOUL IN YOU.........."},
-		Engineer = {"STUBBORN INSECT.......", "YOUR MACHINES ARE WEAK......."},
-		Miner = {"INSULTING GATHERER.......", "YOUR TOOLS ARE DUST......."},
-		Sniper = {"RIDICULOUS STICK......", "YOU CALL THAT A WEAPON???....."},
-		Acrid = {"SICKENING CAT........", "YOUR PAIN FEEDS ME........."},
-		Mercenary = {"LAUGHABLE......", "SWORDS CAN'T CUT ME......."},
-		Loader = {"BIG ARMS.......", "FOR A WEAKLING LIKE YOU.........."},
-		CHEF = {"MECHANICAL JOKE......", "YOU'RE NO MORE THAN A SLAVE......"},
-		Executioner = {"TAKER OF LIVES......", "YOUR OWN IS NOW PAST......"},
-		MULE = {"WASTE OF MASS......", "YOUR COGS SQUEAL AND SHIVER........"},
-		Cyborg = {"HORRID CONSTRUCT.....", "YOUR ATTEMPTS ARE PATHETHIC........"},
-		Technician = {"YOUR CONSTRUCTS.....", "YOU'RE NOTHING WITHOUT THEM........"},
-		Nucleator = {"DISSOLVE, INSECT........", "NO ONE WILL COME FOR YOU........."},
-		Baroness = {"YOUR SPEED.....", "IT MEANS NOTHING HERE........."},
-		Chirr = {"YOU ARE A MOCKERY.......", "OF A GOD'S CREATION........"},
-		Pyro = {"FIRE......", "ABSURD, PRIMITIVE, WEAK......"},
-		["DU-T"] = {"THAT FERVOUR......", "WON'T SAVE A FEEBLE MACHINE........"},
-		Knight = {"INSECT.......", "YOU CANNOT DEFLECT YOUR END........"},
-		Seraph = {"I GAVE YOU SOUL......", "I CAN TAKE IT BACK......."}
-	},
 	timeStop = {"Time....... MEANINGLESS.....", "Your joke.... OF NO USE WITH ME......", "Another.... FRUITLESS ATTEMPT.....", "Your trinkets..... CAN'T STOP ME....."}
+}
+ss.whitelist.bossQuotes = {
+	Commando = {"PATHETHIC FISH..........", "YOUR GUNS ARE NOTHING.........."},
+	Enforcer = {"FATUOUS POLICEMAN......", "YOUR SHIELD IS POINTLESS........."},
+	Bandit = {"IRKSOME PLUNDERER.......", "A CLOAK WON'T SAVE YOU........."},
+	Huntress = {"IRRITATING ARROWS.......", "A WEAK MATCH.........."},
+	["HAN-D"] = {"FUTILE CONSTRUCT........", "NO SOUL IN YOU.........."},
+	Engineer = {"STUBBORN INSECT.......", "YOUR MACHINES ARE WEAK......."},
+	Miner = {"INSULTING GATHERER.......", "YOUR TOOLS ARE DUST......."},
+	Sniper = {"RIDICULOUS STICK......", "YOU CALL THAT A WEAPON???....."},
+	Acrid = {"SICKENING CAT........", "YOUR PAIN FEEDS ME........."},
+	Mercenary = {"LAUGHABLE......", "SWORDS CAN'T CUT ME......."},
+	Loader = {"BIG ARMS.......", "FOR A WEAKLING LIKE YOU.........."},
+	CHEF = {"MECHANICAL JOKE......", "YOU'RE NO MORE THAN A SLAVE......"},
+	Executioner = {"TAKER OF LIVES......", "YOUR OWN IS NOW PAST......"},
+	MULE = {"WASTE OF MASS......", "YOUR COGS SQUEAL AND SHIVER........"},
+	Cyborg = {"HORRID CONSTRUCT.....", "YOUR ATTEMPTS ARE PATHETHIC........"},
+	Technician = {"YOUR CONSTRUCTS.....", "YOU'RE NOTHING WITHOUT THEM........"},
+	Nucleator = {"DISSOLVE, INSECT........", "NO ONE WILL COME FOR YOU........."},
+	Baroness = {"YOUR SPEED.....", "IT MEANS NOTHING HERE........."},
+	Chirr = {"YOU ARE A MOCKERY.......", "OF A GOD'S CREATION........"},
+	Pyro = {"FIRE......", "ABSURD, PRIMITIVE, WEAK......"},
+	["DU-T"] = {"THAT FERVOUR......", "WON'T SAVE A FEEBLE MACHINE........"},
+	Knight = {"INSECT.......", "YOU CANNOT DEFLECT YOUR END........"},
+	Seraph = {"I GAVE YOU SOUL......", "I CAN TAKE IT BACK......."}
 }
 
 local getScalingFactor = function()
@@ -534,18 +534,18 @@ obj.VBoss1:addCallback("step", function(self)
 		else
 			selfData.donePersonalQuote = selfData.donePersonalQuote + 1
 			if selfData.personalSel then 
-				selfData.quote = quotes.playerReference[selfData.personalSel][2]
+				selfData.quote = ss.whitelist.bossQuotes[selfData.personalSel][2]
 			else
 				local foundPlayer = false
 				for _, player in ipairs(misc.players) do
-					if quotes.playerReference[player:getSurvivor():getName()] then
+					if ss.whitelist.bossQuotes[player:getSurvivor():getName()] then
 						foundPlayer = player:getSurvivor():getName()
 						break
 					end
 				end
 				if foundPlayer then
 					selfData.personalSel = foundPlayer
-					selfData.quote = quotes.playerReference[selfData.personalSel][1]
+					selfData.quote = ss.whitelist.bossQuotes[selfData.personalSel][1]
 					selfData.quoteCooldown = 15
 				else
 					selfData.quote = ""
@@ -1686,21 +1686,13 @@ obj.VBoss3:addCallback("step", function(self)
 			else
 				selfData.createdNems = true
 				if net.host then
-					local nemeses = {
-						obj.NemesisCommando,
-						obj.NemesisEnforcer,
-						obj.NemesisBandit,
-						obj.NemesisHuntress,
-						obj.NemesisJanitor,
-						obj.NemesisMiner,
-						obj.NemesisSniper,
-						obj.NemesisMercenary,
-						obj.NemesisLoader,
-						obj.NemesisExecutioner
-					}
-					
+					local edictNemeses = {}
+					for o, d in pairs(ss.whitelist.nemesisData) do
+						table.insert(edictNemeses, o)
+					end
+		
 					local validNemeses = {}
-					for i, object in ipairs(nemeses) do
+					for i, object in ipairs(edictNemeses) do
 						if not runData["killed"..object:getName()] then
 							table.insert(validNemeses, object)
 						end

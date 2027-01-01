@@ -69,7 +69,12 @@ survivor:addCallback("step", function(player)
 		if playerAc.free == 0 and (player:getData()._lastpVspeed or 0) > 5 then
 			sfx.ExplosiveShot:play()
 			misc.shakeScreen(5)
-			player:fireExplosion(player.x, player.y, 30 / 19, 30 / 4, player:getData()._lastpVspeed - 2, spr.EfMissileExplosion)
+			for i = 0, playerAc.sp do
+				local explosion = player:fireExplosion(player.x, player.y, 30 / 19, 30 / 4, player:getData()._lastpVspeed - 2, spr.EfMissileExplosion)
+				if i ~= 0 then
+					explosion:set("climb", i * 8)
+				end
+			end
 		end
 		player:getData()._lastpVspeed = player:get("pVspeed")
 	end

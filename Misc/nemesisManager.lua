@@ -1,21 +1,26 @@
-local nemesisData = {}
 local nemesisList = {}
+ss.whitelist.nemesisData = {}
 if obj.NemesisCommando then
-nemesisData = {
-	[obj.NemesisCommando] = {aura = 1, dialogue = {txt = {"*Radio chatter*", "...", "*Unintelligible*"}, portrait = {spr.NemesisCommandoPortrait}}},
-	[obj.NemesisEnforcer] = {aura = 2},
-	[obj.NemesisBandit] = {aura = 3},
-	[obj.NemesisHuntress] = {aura = 4},
-	[obj.NemesisJanitor] = {aura = 5},
-	[obj.NemesisMiner] = {aura = 7},
-	[obj.NemesisSniper] = {aura = 8},
-	[obj.NemesisAcrid] = {aura = 9},
-	[obj.NemesisMercenary] = {aura = 10},
-	[obj.NemesisLoader] = {aura = 11},
-	[obj.NemesisChef] = {aura = 12},
-	[obj.NemesisExecutioner] = {aura = 13}
+ss.whitelist.nemesisData = {
+	[obj.NemesisCommando]	= {vestigeOf = "Commando", aura = 1, dialogue = {txt = {"*Radio chatter*", "...", "*Unintelligible*"}, portrait = {spr.NemesisCommandoPortrait}}},
+	[obj.NemesisEnforcer]	= {vestigeOf = "Enforcer", aura = 2},
+	[obj.NemesisBandit]		= {vestigeOf = "Bandit", aura = 3},
+	[obj.NemesisHuntress]	= {vestigeOf = "Huntress", aura = 4},
+	[obj.NemesisJanitor]	= {vestigeOf = "Han-D", aura = 5},
+	[obj.NemesisMiner]		= {vestigeOf = "Miner", aura = 7},
+	[obj.NemesisSniper]		= {vestigeOf = "Sniper", aura = 8},
+	[obj.NemesisAcrid]		= {vestigeOf = "Acrid", aura = 9},
+	[obj.NemesisMercenary]	= {vestigeOf = "Mercenary", aura = 10},
+	[obj.NemesisLoader]		= {vestigeOf = "Loader", aura = 11},
+	[obj.NemesisChef]		= {vestigeOf = "CHEF", aura = 12},
+	[obj.NemesisExecutioner]	= {vestigeOf = "Executioner", aura = 13}
 }
 end
+local survivorToNemesis = {}
+for o, d in pairs(ss.whitelist.nemesisData) do
+	survivorToNemesis[d["vestigeOf"]] = o
+end
+
 local nemAura = Sprite.load("NemesisAura", "Gameplay/nemesisAura.png", 13, 25, 25)
 spr.VoidPortrait = Sprite.load("VoidPortrait", "Actors/Boss/Portrait.png", 2, 0, 0)
 
@@ -34,16 +39,10 @@ local voidDialog = {
 	[28] = {"..."}
 }
 
-NemesisBoss = {}
-NemesisBoss.add = function(obj)
-	nemesisData[obj] = {}
-end
-export("NemesisBoss")
-
 local voidSteps = 2
 
 callback.register("onDraw", function()
-	for o, d in pairs(nemesisData) do
+	for o, d in pairs(ss.whitelist.nemesisData) do
 		if d.aura then
 			local i = o:find(1)
 			if i and i:isValid() and i.visible and i.alpha > 0 then
@@ -73,29 +72,12 @@ callback.register("onPlayerDeath", function(player)
 	end
 end)
 
-local survivorToNemesis = {}
-if obj.NemesisCommando then
-survivorToNemesis = {
-	["Commando"] = obj.NemesisCommando,
-	["Enforcer"] = obj.NemesisEnforcer,
-	["Bandit"] = obj.NemesisBandit,
-	["Huntress"] = obj.NemesisHuntress,
-	["Han-D"] = obj.NemesisJanitor,
-	["Miner"] = obj.NemesisMiner,
-	["Sniper"] = obj.NemesisSniper,
-	["Acrid"] = obj.NemesisAcrid,
-	["Mercenary"] = obj.NemesisMercenary,
-	["Loader"] = obj.NemesisLoader,
-	["CHEF"] = obj.NemesisChef,
-	["Executioner"] = obj.NemesisExecutioner
-}
-end
 
 callback.register("onGameStart", function()
 	nemesisList = {}
 	if net.host then
 		local rollableNemeses = {}
-		for o, _ in pairs(nemesisData) do
+		for o, _ in pairs(ss.whitelist.nemesisData) do
 			table.insert(rollableNemeses, o)
 		end	
 		
@@ -131,7 +113,7 @@ callback.register("postSelection", function()
 		end
 	end
 end)
-for o, _ in pairs(nemesisData) do
+for o, _ in pairs(ss.whitelist.nemesisData) do
 	o:addCallback("destroy", function()
 		runData["killed"..o:getName()] = true
 	end)
@@ -196,7 +178,7 @@ callback.register("onStep", function()
 						local availableNemesis = nemesisList[(runData.teleCount / 3) + (2 / 3)]
 						if availableNemesis then
 							local object = availableNemesis
-							local data = nemesisData[availableNemesis]
+							local data = ss.whitelist.nemesisData[availableNemesis]
 							
 							if not runData["killed"..object:getName()] and Stage.getCurrentStage() ~= stg.RedPlane then
 								local grounds = {}
@@ -308,7 +290,7 @@ callback.register("onLoad", function()
 	mlog.Vestige.statSpeed = 1.3
 	mlog.Vestige.sprite = obj.VoidPortal.sprite
 	mlog.Vestige.portrait = sprPortrait
-	for o, _ in pairs(nemesisData) do
+	for o, _ in pairs(ss.whitelist.nemesisData) do
 		MonsterLog.map[o] = mlog.Vestige
 	end
 end)

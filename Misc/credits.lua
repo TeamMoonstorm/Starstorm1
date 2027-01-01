@@ -1,4 +1,9 @@
 -- Credits
+local boaroness = "Boaroness'"
+if global.rormlflag.ss_nomad then
+	boaroness = "Nomad's"
+end
+
 
 local blackAlpha = 0
 local yoff = 0
@@ -70,15 +75,15 @@ end
 local function drawCredits()
 	local w, h = graphics.getGameResolution()
 	local xx = w * 0.94
-	local yy = (yoff)
+	local yy = math.floor(yoff) log("yy "..yoff)
 	
 	graphics.alpha(1 - blackAlpha)
 	graphics.color(Color.fromHex(0xEFD27B))
-	graphics.print("Starstorm", xx, yy + 0.5, 2, 2)
+	graphics.print("Starstorm", xx - 1, yy, 2, 2)
 	graphics.color(Color.WHITE)
-	graphics.print("by Nk", xx, yy + 21.5, 1, 2)
+	graphics.print("by Nk", xx, yy + 21, 1, 2)
 	
-	local yyy = 52 - 14
+	local yyy = 38
 	
 	local xoff = 150
 	if w < 700 then
@@ -86,8 +91,8 @@ local function drawCredits()
 	end	
 	
 	for i, monster in ipairs(creditCreatureSprites) do
-		local yyyy = yy + yyy + i * (32 + 16)
-		graphics.print(monster.name, xx, yyyy, 1, 2)
+		local yyyy = yy + yyy + i * (32 + 16) - 1
+		graphics.print(monster.name, xx + 16 - xoff, yyyy, 1)
 		graphics.drawImage{
 			image = monster.sprite,
 			x = xx - xoff - 8,
@@ -96,12 +101,26 @@ local function drawCredits()
 		}
 	end
 	
-	yyy = 1500.5
+	yyy = 1500
 	if w < 800 then
-		yyy = 2200.5
+		yyy = 2200
 	end
 	
-	graphics.print("---Mod Credits----", xx, yy + yyy, 1, 2)
+	--thanks mover
+	graphics.alpha(1)
+	graphics.colour(Colour.BLACK)
+	graphics.rectangle(w * 0.5 + 29, yy + yyy + 630, w * 0.5 + 485, yy + yyy + 700)
+	graphics.alpha(1 - blackAlpha)
+	graphics.color(Color.WHITE)
+	graphics.print(
+[[.. and you, for playing our game. I still can't believe where we are
+
+Thank you.]], w * 0.5 + 28, yy + yyy + 1062)
+	graphics.colour(Colour.fromHex(0x1c1724))
+	graphics.rectangle(w * 0.5 + 29, yy + yyy + 630, w * 0.5 + 485, yy + yyy + 700)
+		
+	graphics.color(Color.WHITE)
+	graphics.print("---Mod Credits----", xx + 6, yy + yyy - 20, 1, 2)
 	graphics.print(
 [[Modloader by Saturnyoshi
 
@@ -120,7 +139,7 @@ Torrid Outlands' art - Wooph
 Overseer, Squall Elver, Sand
 Crab King log art - Subwit
 Follower log art - retroPacifist
-Boaroness' select animation
+]]..boaroness..[[ select animation
 - jesuspxp
 Cyclone Icon - Jingo
 Commission variants - Fate
@@ -128,6 +147,7 @@ Whistling Basin Music -  Altzeus
 G-Hook & Gem-Breacher logs
 - QandQuestion
 Copy editing - Polly Edaline
+Maintainence - Fox
 
 = Testing =
 
@@ -150,6 +170,8 @@ Little Wasp, fancyhat,
 Gurkil, Kevin, Griz,
 Arlwiss, Fyrebw, Digette,
 blake, blankey, kofy!,
+Uimitorul, Fox, Buns,
+Moffein, Redacted
 
 = Wiki Contributors =
 
@@ -161,6 +183,10 @@ Jingo
 Neptunia
 ZeaTheMays
 Polly Edaline
+Fox
+kinaclipse
+TRYAGAIN211
+Destroyed Clone
 
 = Special Thanks =
 
@@ -178,11 +204,12 @@ KKHTA
 Zarah
 Ruxbieno
 ]]
-	, xx, yy + yyy + 21, 1, 2)
+	, xx + 6, yy + yyy - 4, 1, 2)
+	
 end
 callback.register("globalRoomStart", function(room)
 	if room == rm.Credits then
-		creditScroll = 0
+		--creditScroll = 0
 		graphics.bindDepth(-9999999, drawCredits) -- e
 	end
 end)

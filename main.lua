@@ -14,9 +14,9 @@ require("Gameplay.elites")
 -- Items!
 require("Misc.itemRemoval")
 
-if not global.rormlflag.ss_disable_items then -- this flag probably shouldn't be used, might break some stuff, better to just use the item blacklist.
+--if not global.rormlflag.ss_disable_items then -- this flag probably shouldn't be used, might break some stuff, better to just use the item blacklist. --this does indeed break stuff
 	require("Items.items")
-end
+--end
 if not global.rormlflag.ss_disable_relics then -- ditto
 	require("Items.relic_items")
 end

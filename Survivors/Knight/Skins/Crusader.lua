@@ -63,7 +63,7 @@ callback.register("onSkinInit", function(player, skin)
 		else
 			player:survivorSetInitialStats(103, 13, 0.005)
 		end
-		player:setSkill(1, "Impale", "Perform a stab for 170% damage.",
+		player:setSkill(1, "Impale", "Perform a stab for 150% damage.",
 		sprSkills, 1, 50)
 		
 		player:setSkill(2, "Contend", "Hold to reduce incoming damage by 50%. Parry any incoming attacks for a short window of time, deflecting them back for 800% damage. Can interrupt other skills.",

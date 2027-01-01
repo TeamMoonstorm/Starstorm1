@@ -26,7 +26,7 @@ SurvivorVariant.setDescription(Pirate, "The &y&Pirate&!& is an interplanetary ra
 local sprSkills = Sprite.load("PirateSkills", path.."Skills", 6, 0, 0)
 SurvivorVariant.setLoadoutSkill(Pirate, "Sabotage", "Attack for &y&130% damage&!&. Tap once for a kick, twice for a light shot and thrice for a heavy shot dealing &y&190% damage.", sprSkills, 1)
 SurvivorVariant.setLoadoutSkill(Pirate, "No Mercy", "For 3 seconds, &y&all Sabotage attacks are heavy cannon shots. Allows primary to be held.", sprSkills, 2)
-SurvivorVariant.setLoadoutSkill(Pirate, "Feed the Shaarv", "Summon a Shaarv, attacking an enemy and &y&dealing up to 120%x3 damage.", sprSkills, 3)
+SurvivorVariant.setLoadoutSkill(Pirate, "Feed the Shaarv", "Summon a Shaarv, attacking an enemy and &y&dealing up to 3x120% damage.", sprSkills, 4)
 
 
 Pirate.endingQuote = "..and so he left, accumulating ages worth of treasure."
@@ -41,7 +41,7 @@ callback.register("onSkinInit", function(player, skin)
 		end
 		player:setSkill(1,
 		"Sabotage",
-		"Tap once for a kick dealing 100% damage, twice for a light shot dealing 100% damage and thrice for a heavy shot dealing 160% damage to all hit enemies.",
+		"Tap once for a kick dealing 100% damage, twice for a light shot dealing 100% damage and thrice for a heavy shot dealing 190% damage to all hit enemies.",
 		sprSkills, 1, 10)
 		player:setSkill(2,
 		"No Mercy",
@@ -49,7 +49,7 @@ callback.register("onSkinInit", function(player, skin)
 		sprSkills, 2, 5 * 60)
 		player:setSkill(4,
 		"Feed the Shaarv",
-		"Summon a Shaarv, attacking an enemy and dealing up to 120%x3 damage.",
+		"Summon a Shaarv, attacking an enemy and dealing up to 3x120% damage.",
 		sprSkills, 4, 5 * 60)
 		player:getData().combo = 0
 		player:getData().comboTimer = 0
@@ -181,11 +181,16 @@ objCannonBall:addCallback("step", function(self)
 				if onScreen(self) then
 					misc.shakeScreen(1)
 				end
-				local bullet = selfData.parent:fireBullet(actor.x, actor.y, angle, 2, 1.9, spr.EfMissileExplosion)
-				bullet:set("knockback", 4)
-				bullet:set("knockback_direction", self.xscale)
-				bullet:set("specific_target", actor.id)
-				selfData.hits[actor] = true
+				for i = 0, selfData.parent:get("sp") do
+					local bullet = selfData.parent:fireBullet(actor.x, actor.y, angle, 2, 1.9, spr.EfMissileExplosion)
+					bullet:set("knockback", 4)
+					bullet:set("knockback_direction", self.xscale)
+					bullet:set("specific_target", actor.id)
+					selfData.hits[actor] = true
+					if i ~= 0 then
+						bullet:set("climb", i * 8)
+					end
+				end
 			end
 			break
 		end
@@ -336,19 +341,29 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 		local playerData = player:getData()
 		if skill == 1 then
 			if playerData.combo == 1 and relevantFrame == 3 then
-				local bullet = player:fireExplosion(player.x + 10 * player.xscale, player.y, 20 / 19, 14 / 4, 1.3)
-				bullet:set("knockback", 10)
-				bullet:set("knockback_direction", player.xscale)
-				if onScreen(player) then
-					misc.shakeScreen(1)
+				for i = 0, playerAc.sp do
+					local bullet = player:fireExplosion(player.x + 10 * player.xscale, player.y, 20 / 19, 14 / 4, 1.3)
+					bullet:set("knockback", 10)
+					bullet:set("knockback_direction", player.xscale)
+					if onScreen(player) then
+						misc.shakeScreen(1)
+					end
+					if i ~= 0 then
+						bullet:set("climb", i * 8)
+					end
 				end
 				sfx.Boss1Shoot2:play(1.8 + math.random() * 0.2)
 			elseif playerData.combo == 2 and relevantFrame == 3 then
-				local bullet = player:fireBullet(player.x, player.y, player:getFacingDirection(), 250, 1.3)
-				bullet:set("knockback", 2)
-				bullet:set("stun", 0.5)
-				if onScreen(player) then
-					misc.shakeScreen(2)
+				for i = 0, playerAc.sp do
+					local bullet = player:fireBullet(player.x, player.y, player:getFacingDirection(), 250, 1.3)
+					bullet:set("knockback", 2)
+					bullet:set("stun", 0.5)
+					if onScreen(player) then
+						misc.shakeScreen(2)
+					end
+					if i ~= 0 then
+						bullet:set("climb", i * 8)
+					end
 				end
 				sfx.Bullet2:play(0.8 + math.random() * 0.2)
 			elseif playerData.combo >= 3 and relevantFrame == 4 then
@@ -405,14 +420,16 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 		elseif skill == 4 then
 			if relevantFrame == 4 then
 				sfx.WispBShoot1:play(0.9 + math.random() * 0.2)
-				local shark = objShark:create(player.x, player.y)
-				shark:getData().parent = player
-				shark:getData().team = playerAc.team
-				shark.xscale = player.xscale
-				player:activateSkillCooldown(4)
-				if playerAc.scepter > 0 then
-					shark.sprite = sprShark2
-					shark:getData().scepter = playerAc.scepter
+				for i = 0, playerAc.sp do
+					local shark = objShark:create(player.x + 8 * i * player.xscale, player.y + 5 * i)
+					shark:getData().parent = player
+					shark:getData().team = playerAc.team
+					shark.xscale = player.xscale
+					player:activateSkillCooldown(4)
+					if playerAc.scepter > 0 then
+						shark.sprite = sprShark2
+						shark:getData().scepter = playerAc.scepter
+					end
 				end
 			end
 		end

@@ -3,7 +3,7 @@ local path = "Items/Resources/"
 it.InnocentsInjury = Item.new("Innocent's Injury")
 --local sInnocentsInjury = Sound.load("InnocentsInjury", path.."InnocentsInjury")
 it.InnocentsInjury.pickupText = "This blood is not mine." 
-it.InnocentsInjury.sprite = Sprite.load("InnocentsInjury", path.."Innocent's Injury.png", 1, 14, 13)
+it.InnocentsInjury.sprite = Sprite.load("InnocentsInjury", path.."Innocent's Injury.png", 1, 14, 14)
 itp.sibylline:add(it.InnocentsInjury)
 it.InnocentsInjury.color = col.itemSibyline
 callback.register("onLogBookSibylline", function()

@@ -8,9 +8,15 @@ it.GildedOrnament.color = "p"
 local onPlayerStepCall = function(player)
 	local count = player:countItem(it.GildedOrnament)
 	if count > 0 then
-		local playerAc = player:getAccessor()
-		playerAc.sp = 1
-		playerAc.sp_dur = 5
+		playerAc = player:getAccessor()
+		playerData = player:getData()
+		if playerAc.sp == 0 then 
+			playerAc.sp = 1
+			playerData.stored_sp = false
+		elseif playerAc.sp_dur ~= 0 and not playerData.stored_sp then
+			playerAc.sp = playerAc.sp + 1
+			playerData.stored_sp = true
+		end
 	end
 end
 

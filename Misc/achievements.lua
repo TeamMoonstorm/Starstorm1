@@ -1540,7 +1540,7 @@ if not global.rormlflag.ss_disable_enemies then
 		end
 	end)
 	
-	if not global.rormlflag.ss_disable_submenu then
+	if not (global.rormlflag.ss_disable_submenu or global.rormlflag.ss_disable_skins) then
 		SurvivorVariant.setRequirement(SurvivorVariant.find(sur.Commando, "Nemesis Commando"), acNemesisCommando)
 		SurvivorVariant.setRequirement(SurvivorVariant.find(sur.Enforcer, "Nemesis Enforcer"), acNemesisEnforcer)
 		SurvivorVariant.setRequirement(SurvivorVariant.find(sur.Bandit, "Nemesis Bandit"), acNemesisBandit)

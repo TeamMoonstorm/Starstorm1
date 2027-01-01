@@ -26,7 +26,7 @@ local sprSkills = Sprite.load("NemesisAcridSkill", path.."Skills", 4, 0, 0)
 local sShoot2 = Sound.find("NemesisAcridShoot2")
 local sShoot4 = Sound.find("NemesisAcridShoot4")
 
-SurvivorVariant.setLoadoutSkill(NemesisAcrid, "Jailbreak", "Become furious, temporarily &r&lowering movement and attack speed by 50%&!& while &y&doubling damage dealt.", sprSkills)
+SurvivorVariant.setLoadoutSkill(NemesisAcrid, "Jailbreak", "Become furious, temporarily &r&reducing movement speed by 40% and attack speed by 50%&!&,  while &y&while increasing damage dealt by 50%.", sprSkills)
 SurvivorVariant.setLoadoutSkill(NemesisAcrid, "Contagion Sludge", "Produce a pool of sludge. All enemies on it share &y&50% damage taken.", sprSkills, 2)
 SurvivorVariant.setLoadoutSkill(NemesisAcrid, "Radioactive Sputum", "Spit radioactive saliva that sticks to an enemy dealing &y&100% damage per second&!& for &y&15 seconds.", sprSkills, 3)
 
@@ -41,7 +41,7 @@ callback.register("onSkinInit", function(player, skin)
 		end
 		player:setSkill(2,
 		"Jailbreak",
-		"Become furious, temporarily halving movement and attack speed while doubling damage.",
+		"Become furious, temporarily reducing movement speed by 40% and attack speed by 50%, while increasing damage dealt by 50%.",
 		sprSkills, 1, 60 * 6)
 		player:setSkill(3,
 		"Contagion Sludge",
@@ -103,7 +103,7 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 				for i = 0, playerAc.sp do
 					local bullet = player:fireBullet(player.x, player.y, player:getFacingDirection(), 340, 1, spr.Sparks3)
 					if playerAc.scepter > 0 then
-						DOT.addToDamager(bullet, DOT_CORROSION, playerAc.damage * 2.8, 9, "nemcrid", true)
+						DOT.addToDamager(bullet, DOT_CORROSION, playerAc.damage * 2.8, 9, "nemcrid"..i, true)
 					else
 						bullet:getData().radiate = 1
 						bullet:getData().radiateTimes = 15

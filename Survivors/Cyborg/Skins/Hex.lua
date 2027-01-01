@@ -172,7 +172,12 @@ objCrystal:addCallback("step", function(self)
 				if selfData.scepter then
 					enemy:applyBuff(buffHex, 60 * 3)
 				end
-				selfData.parent:fireBullet(enemy.x, enemy.y, enemy:getFacingDirection(), 2, selfData.damage * selfData.scale, sprSparks1):set("specific_target", enemy.id)
+				for i = 0, parent:get("sp") do
+					local bullet = selfData.parent:fireBullet(enemy.x, enemy.y, enemy:getFacingDirection(), 2, selfData.damage * selfData.scale, sprSparks1):set("specific_target", enemy.id)
+					if i ~= 0 then
+						bullet:set("climb", i * 8)
+					end
+				end
 			end
 		end
 		self.alpha = selfData.life * 0.1
@@ -254,7 +259,7 @@ callback.register("onSkinInit", function(player, skin)
 			player:survivorSetInitialStats(60, 13, 0.027)
 		end
 		player:setSkill(1, "Unmaker", "Fire a gamma cannon for 185% damage.", skillSprite, 1, 30)
-		player:setSkill(2, "Crystal", "Dash forward, marking enemies in your path. At the end, launch missiles towards the marked enemies.", skillSprite, 2, 5 * 60)
+		player:setSkill(2, "Crystal", "Dash forward, &y&marking enemies in your path. At the end, launch missiles towards the marked enemies which deal 300% damage each", skillSprite, 2, 5 * 60)
 		player:setSkill(3, "Return", "Teleport back to the spot you were in in the previous second.", skillSprite, 3, 6 * 60)
 		player:setSkill(4, "Vortex Shards", "Release a shard that deals 600% damage. Activate again to split it up to 2 times, dealing up to 600% additional damage.", skillSprite, 4, 5 * 60)
 		playerData.prevPositions = {[1] = {player.x, player.y}}
@@ -350,7 +355,7 @@ survivor:addCallback("onSkill", function(player, skill, relevantFrame)
 				Sound.find("GalvanicCore", "Starstorm"):play(0.9 + math.random() * 0.1)
 				for enemy, count in pairs(playerData.markList) do
 					if enemy and enemy:isValid() then
-						for i = 1, count do
+						for i = 1, count * (1 + playerAc.sp) do
 							local m = objMissile:create(player.x, player.y + i * 2)
 							m:getData().team = playerAc.team
 							m:getData().parent = player

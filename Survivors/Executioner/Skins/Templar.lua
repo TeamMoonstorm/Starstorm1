@@ -32,7 +32,7 @@ local sShoot4_2 = Sound.load("TemplarShoot4_2",  path.."shoot4_2")
 
 SurvivorVariant.setLoadoutSkill(Templar, "Custom Tuned Weapon", "Fire a bullet with high firerate dealing &y&50% damage.", sprSkills)
 SurvivorVariant.setLoadoutSkill(Templar, "Consecration", "Consume all charges and become consecrated, healing yourself and dealing &y&Cryo damage.&!& 10 charges also grants an &b&attack and movement speed bonus.", sprSkills, 2)
-SurvivorVariant.setLoadoutSkill(Templar, "Heretic's End", "The Templar uses her ion longsword to sweep in front of her &y&dealing 550x2% damage.&!& Cryo affected kills give the Templar &b&Frost Armor, reducing incoming damage and freezing enemies when hit.", sprSkills, 3)
+SurvivorVariant.setLoadoutSkill(Templar, "Heretic's End", "The Templar uses her ion longsword to sweep in front of her &y&dealing 2x550% damage.&!& Cryo affected kills give the Templar &b&Frost Armor, reducing incoming damage and freezing enemies when hit.", sprSkills, 3)
 
 Templar.endingQuote = "..and so she left, illuminated with newly attained knowledge."
 
@@ -54,7 +54,7 @@ callback.register("onSkinInit", function(player, skin)
 		"Templar becomes Consecrated, healing herself and dealing Cryo damage. Cryo slows enemies down. At maximum charges also grants an attack and movement speed bonus.",
 		sprSkills2, 2, 8 * 60)
 		player:setSkill(4,
-		"Heretic's End", "The Templar uses her ion longsword to sweep in front of her dealing 550x2% damage. Cryo affected kills give the Templar Frost Armor, reducing incoming damage and freezing enemies when hit.",
+		"Heretic's End", "The Templar uses her ion longsword to sweep in front of her dealing 2x550% damage. Cryo affected kills give the Templar Frost Armor, reducing incoming damage and freezing enemies when hit.",
 		sprSkills2, 5, 9 * 60)
 	end
 end)
@@ -67,7 +67,7 @@ end)
 survivor:addCallback("scepter", function(player)
 	if SurvivorVariant.getActive(player) == Templar then
 		player:setSkill(4,
-		"Heretic's Demise", "The Templar uses her ion longsword to sweep in front of her dealing 650x2% damage. Cryo affected kills give the Templar Frost Armor, reducing incoming damage and freezing enemies when hit.",
+		"Heretic's Demise", "The Templar uses her ion longsword to sweep in front of her dealing 2x650% damage. Cryo affected kills give the Templar Frost Armor, reducing incoming damage and freezing enemies when hit.",
 		sprSkills2, 6, 9 * 60)
 	end
 end)

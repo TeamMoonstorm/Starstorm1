@@ -73,7 +73,7 @@ if not global.rormlflag.ss_disable_enemies then
 		if SurvivorVariant.getActive(player) == NemesisMercenary then
 			player:setSkill(4,
 			"Absolute Devitalization",
-			"Target the nearest enemy, attacking them for 1100% damage. You cannot be hit for the duration.",
+			"Target the nearest enemy, attacking them for 1100% damage with heavy knockback. You cannot be hit for the duration.",
 			sprSkills, 6, 6 * 60)
 		end
 	end)

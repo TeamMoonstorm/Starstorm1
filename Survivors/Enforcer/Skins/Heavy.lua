@@ -32,9 +32,9 @@ local sprOriginalSkill = spr.RiotSkills
 local sShoot = sfx.HeavyShoot1
 local sprSparks = Sprite.load("HeavyShootSparks", path.."Sparks", 5, 8, 4)
 
-SurvivorVariant.setLoadoutSkill(Heavy, "Pump Shotgun", "Fire 4 bullets at a medium range for &y&280% total damage.", sprSkill)
+SurvivorVariant.setLoadoutSkill(Heavy, "Pump Shotgun", "Fire 4 shots, dealing &y&280% total damage&!& at a scattered medium range.", sprSkill)
 
-SurvivorVariant.setLoadoutSkill(Heavy, "Shield Slam", "&b&Dash forward a small distance&!& smashing nearby enemies for &y&210% damage, knocking them back.", sprOriginalSkill, 2)
+SurvivorVariant.setLoadoutSkill(Heavy, "Shield Slam", "&b&Dash forward a small distance&!&, smashing nearby enemies for &y&210% damage and knocking them back.", sprOriginalSkill, 2)
 
 SurvivorVariant.setLoadoutSkill(Heavy, "Protect and Serve", "Take a &b&defensive stance, blocking all damage from the front. &y&Increases attack speed, reducing movement minimally.", sprOriginalSkill, 3)
 
@@ -48,7 +48,7 @@ callback.register("onSkinInit", function(player, skin)
 		player:set("pHmax", player:get("pHmax") - 0.2)
 		player:setSkill(1,
 		"Pump Shotgun",
-		"Fire 4 bullets dealing 70% damage at a scattered medium range.",
+		"Fire 4 shots, dealing 240% total damage at a scattered medium range.",
 		sprSkill, 1, 32)
 		player:setSkill(3,
 		"Protect and Serve",
@@ -89,12 +89,13 @@ survivor:addCallback("onSkill", function(player, skill, relevantFrame)
 				player:getData().skin_onActivity = true
 				sShoot:play(1, 0.6)
 				if not player:survivorFireHeavenCracker(2) then
-					for i = 0, playerAc.sp + 3 do
-						local bullet = player:fireBullet(player.x, player.y, player:getFacingDirection() + math.random(-12, 12), 220, 0.7, sprSparks, DAMAGER_BULLET_PIERCE)
+					for i = 0, 3 + playerAc.sp * 4 do
+						local offset = math.random(-12, 12)
+						local bullet = player:fireBullet(player.x, player.y, player:getFacingDirection() + offset, 220, 0.7, sprSparks, DAMAGER_BULLET_PIERCE)
 						bullet:set("damage_degrade", 0.2)
 						bullet:getData().skin_noFakeDamage = true
 						if i ~= 0 then
-							bullet:set("climb", i * 8)
+							bullet:set("climb", offset - 3)
 						end
 					end
 				end

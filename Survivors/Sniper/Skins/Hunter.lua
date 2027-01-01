@@ -382,7 +382,7 @@ callback.register("onSkinInit", function(player, skin)
 		end
 		player:setSkill(1,
 		"Decimate",
-		"Swing an axe dealing damage. Generates Heat.",
+		"Swing an axe dealing 160% damage. Generates Heat.",
 		sprSkills, 1, 55)
 		player:setSkill(2,
 		"Barrage",

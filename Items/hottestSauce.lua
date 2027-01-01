@@ -12,7 +12,7 @@ it.HottestSauce:setLog{
 	destination = "Home 3,\nApla,\nEarth",
 	date = "12/02/2056"
 }
-callback.register("onUseItemUse", function(player, item)
+callback.register("postUseItemUse", function(player, item)
 	if not contains(specialUseItems, item) and item == player.useItem then
 		local sauce = player:countItem(it.HottestSauce)
 		

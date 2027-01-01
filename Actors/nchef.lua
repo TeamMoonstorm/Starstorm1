@@ -129,7 +129,7 @@ obj.NemChefFry:addCallback("step", function(self)
 					damager:set("direction", parent:getFacingDirection())
 					--print(DOT.checkActor(actor, DOT_FIRE))
 					--if not DOT.checkActor(actor, DOT_FIRE) then
-					DOT.addToDamager(damager, DOT_FIRE, parent:get("damage") * 0.2, 5, "nemchef", false)
+					DOT.addToDamager(damager, DOT_FIRE, parent:get("damage") * 0.2, 5, "nemchef"..i, false)
 					--end
 					if i ~= 0 then
 						damager:set("climb", i * 8)
@@ -634,10 +634,10 @@ obj.NemesisChef:addCallback("step", function(self)
 		end
 	end
 	
-	if misc.director:get("time_start") % 5 == 0 then
+	if global.timer % 300 == 0 then
 		local target = nearestMatchingOp(self, pobj.actors, "team", "~=", self:get("team"))
 		if target then target = target.id end
-		selfAc.target = target or -4
+		selfAc.target = target or -5
 	end
 	
 	if selfAc.target then

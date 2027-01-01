@@ -85,7 +85,7 @@ Set up all the gadgets to make the best out of the technician in any situation!]
 
 -- Skill descriptions
 technician:setLoadoutSkill(1, "Troubleshoot",
-[[Throw a wrench which pierces enemies by &y&120% damage&!&.
+[[Throw a wrench which pierces enemies by &y&150% damage&!&.
 Hitting &y&gadgets&!& thrice &lt&upgrades them&!&.]])
 
 technician:setLoadoutSkill(2, "Forced Shutdown",
@@ -141,13 +141,13 @@ technician:addCallback("init", function(player)
 	player:setSkill(1, "Troubleshoot", "Throw a wrench for 150% damage. Can upgrade gadgets.",
 	sprSkills, 1, 45)
 		
-	player:setSkill(2, "Forced Shutdown", "Drop bomb which deals 700% damage on detonation. On upgrade: stuns and pulls nearby enemies.",
+	player:setSkill(2, "Forced Shutdown", "Drop bomb which deals 700% damage on detonation. On upgrade: pulls nearby enemies and stuns on detonation.",
 	sprSkills, 2, 3 * 60)
 		
 	player:setSkill(3, "24/7 Energy", "Deploy a vending machine which grants a temporary speed and attack rate boost. On upgrade: gives additional critical strike chance.",
 	sprSkills, 3, 12 * 60)
 		
-	player:setSkill(4, "Backup Firewall", "Place a helping turret firing forward for 216% DPS. On upgrade: deals 350% DPS.",
+	player:setSkill(4, "Backup Firewall", "Place a helping turret firing forward for 70% damage. On upgrade: deals 80% damage.",
 	sprSkills, 4, 7 * 60)
 end)
 
@@ -159,7 +159,7 @@ end)
 -- Called when the player picks up the Ancient Scepter
 technician:addCallback("scepter", function(player)
 	player:setSkill(4,
-	"Backup Firewall 2.0", "Place an upgraded turret firing rapidly for 350% damage per second. On upgrade: launches missiles.", 
+	"Backup Firewall 2.0", "Place an upgraded turret firing rapidly for 70% damage. On upgrade: launches missiles.", 
 	sprSkills, 5, 5 * 60)
 	if player:getData().activeTurret and player:getData().activeTurret:isValid() then
 		player:getData().activeTurret:getData().scepter = true
@@ -684,7 +684,7 @@ end
 local onStageEntryCall = function()
 	for _, player in ipairs(misc.players) do
 		if player:getSurvivor() == technician then
-			player:setSkill(2, "Forced Shutdown", "Drop bomb which deals 700% damage on detonation. On upgrade: stuns and pulls nearby enemies.",
+			player:setSkill(2, "Forced Shutdown", "Drop bomb which deals 700% damage on detonation. On upgrade: pulls nearby enemies and stuns on detonation.",
 			sprSkills, 2, 3 * 60)
 		end
 	end
@@ -703,7 +703,7 @@ technician:addCallback("useSkill", function(player, skill)
 				-- X skill
 				if player:getData().childMine and player:getData().childMine:isValid() then
 					player:getData().childMine = nil
-					player:setSkill(2, "Forced Shutdown", "Drop bomb which deals 700% damage on detonation. On upgrade: stuns and pulls nearby enemies.",
+					player:setSkill(2, "Forced Shutdown", "Drop bomb which deals 700% damage on detonation. On upgrade: pulls nearby enemies and stuns on detonation.",
 					sprSkills, 2, 3 * 60)
 				else
 					player:survivorActivityState(2, player:getAnimation("shoot2_1"), 0.2, true, true)
@@ -779,8 +779,8 @@ technician:addCallback("onSkill", function(player, skill, relevantFrame)
 			mine.sprite = player:getAnimation("mine1")
 		end
 	elseif skill == 3 and not player:getData().skin_skill3Override then
-        -- 24/7 Energy
-        if relevantFrame == 1 then
+		-- 24/7 Energy
+		if relevantFrame == 1 then
 			local v = objVending:create(player.x, player.y + 5)
 			local vd = v:getData()
 			vd.team = playerAc.team
@@ -788,7 +788,7 @@ technician:addCallback("onSkill", function(player, skill, relevantFrame)
 			vd.parent = player
 			player:getData().currentVending = v
 			--sSkill3:play(0.9 + math.random() * 0.2)
-        elseif relevantFrame == 8 then
+		elseif relevantFrame == 8 then
 			--player:applyBuff(buff.hydrated1, 230)
 		end
 

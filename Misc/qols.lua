@@ -260,7 +260,7 @@ callback.register("onItemPickup", function(item, player)
 	if getRule(5, 9) == true and item:isValid() then
 		if item:getObject() == it.RedWhip:getObject() then
 			if player:getData().whipboosted then
-				player:set("pHmax", player:get("pHmax") - (0.35 * player:getData().whipboosted))
+				player:set("pHmax", player:get("pHmax") - (0.375 * (player:getData().whipboosted - 1)))
 				player:getData().whipboosted = nil
 			end
 		end
@@ -306,9 +306,9 @@ callback.register("onPlayerStep", function(player)
 		end
 		if redWhipEnabled and not player:getData().whipboosted then
 			player:getData().whipboosted = redWhip
-			player:set("pHmax", player:get("pHmax") + (0.35 * redWhip))
+			player:set("pHmax", player:get("pHmax") + (0.375 * (redWhip - 1)))
 		elseif player:getData().whipboosted and not redWhipEnabled then
-			player:set("pHmax", player:get("pHmax") - (0.35 * player:getData().whipboosted))
+			player:set("pHmax", player:get("pHmax") - (0.375 * (player:getData().whipboosted - 1)))
 			player:getData().whipboosted = nil
 		end
 	end
@@ -833,10 +833,21 @@ callback.register("onDraw", function()
 						for i, item in ipairs(t) do
 							if global.itemAchievements[item] and not global.itemAchievements[item]:isComplete() then
 								local ii = (i) % 10
-								if ii > 0 then
+								--if i > 0 then
 									local row = math.floor((i) / 10)
 									local x = xoffset + ii * (boxSize + separation)
 									local y = yoffset + row * (boxSize + separation)
+									if item == it.GemBreacher or item == it.ReflexPlus then
+										log("item:",item)
+										log("row:",row)
+										log("x:",x)
+										log("y:",y)
+									end
+									if ii == 0 then
+										x = x + 400
+										y = y - 40
+										--stuffs
+									end 
 									graphics.drawImage{
 										image = item.sprite,
 										x = math.ceil(x + 15),
@@ -855,7 +866,7 @@ callback.register("onDraw", function()
 									graphics.color(Color.fromHex(0xC74849))
 									graphics.alpha(1 * alphaMult)
 									graphics.rectangle(x, y, x + boxSize - 1, y + boxSize - 1, true)
-								end
+								--end
 							end
 						end
 					end
@@ -1047,6 +1058,15 @@ end)]]
 sur.Loader:setLoadoutSkill(1, "Knuckleboom",
 [[Batter nearby enemies for &y&120%&!&. Every third hit deals
 &y&240 and knocks up enemies.]]) -- nitpicky me
+
+-- Chef oil slow fix
+Buff.find("oil"):addCallback("start", function(actor)
+	actor:set("pHmax", actor:get("pHmax") - 0.9)
+end)
+
+Buff.find("oil"):addCallback("end", function(actor)
+	actor:set("pHmax", actor:get("pHmax") + 0.9)
+end)
 
 -- Cooldown reset on stage entry
 callback.register("onStageEntry", function()

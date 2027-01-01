@@ -67,7 +67,7 @@ objNExeBullet:addCallback("step", function(self)
 		if selfData.parent and selfData.parent:isValid() then
 			local dir = 0
 			if self.xscale < 0 then dir = 180 end
-			for i = 0, selfData.parent:get("sp") do
+			for i = 0, sp do
 				local bullet = selfData.parent:fireBullet(self.x, self.y, dir, 170 * selfData.parent:get("attack_speed"), 1.2, sprBullet_2)
 				addBulletTrailLine(bullet, efColor, 2, 25, false, false)
 				if onScreen(self) then
@@ -172,7 +172,16 @@ end, function(actor, relevantFrame)
 	
 	if relevantFrame == 4 then
 		sSkeleShoot:play(0.9 + math.random() * 0.2, 1)
-		actor:fireExplosion(actor.x + 10 * actor.xscale, actor.y, 20 / 19, 10 / 4, 0.5)
+		local sp = 0
+		if actorData.parent:isValid() then
+			sp = actorData.parent:get("sp")
+		end
+		for i = 0, sp do
+			local explosion = actor:fireExplosion(actor.x + 10 * actor.xscale, actor.y, 20 / 19, 10 / 4, 0.5)
+			if i ~= 0 then
+				explosion:set("climb", i * 8)
+			end
+		end
 	end
 end)
 
@@ -321,6 +330,7 @@ local spawnSkeleFunc = setFunc(function(actor, parent)
 		actorAc.critical_chance = parentAc.critical_chance
 		actorAc.hp_regen = parentAc.hp_regen
 		actorAc.team = parentAc.team
+		actor:getData().parent = parent
 	end
 end)
 
@@ -532,10 +542,10 @@ obj.NemesisExecutioner:addCallback("step", function(self)
 		end
 	end
 	
-	if misc.director:get("time_start") % 5 == 0 then
+	if global.timer % 300 == 0 then
 		local target = nearestMatchingOp(self, pobj.actors, "team", "~=", self:get("team"))
 		if target then target = target.id end
-		selfAc.target = target or -4
+		selfAc.target = target or -5
 	end
 	
 	if selfAc.target then

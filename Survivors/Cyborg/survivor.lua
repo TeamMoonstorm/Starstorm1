@@ -59,7 +59,7 @@ cyborg:setLoadoutSkill(2, "Rising Star",
 [[Quickly fire THREE shots at CONTENDERS in front of you for
 &y&3x240% DAMAGE&!&. Each shot &y&STUNS&!&.]])
 
-cyborg:setLoadoutSkill(3, "Recall",
+cyborg:setLoadoutSkill(3, "Recall Point",
 [[Create a WARP POINT. Once a WARP POINT is set, &b&teleport
 &b&to its LOCATION&!&. Teleporting &b&REDUCES SKILL COOLDOWNS.]])
 

@@ -39,7 +39,7 @@ callback.register("preHit", function(damager, hit)
 				end
 				damagerAc.damage = damagerAc.damage * 1.4
 				if global.showDamage then
-					misc.damage(damagerAc.damage_fake * 0.35, hit.x, hit.y + 10, false, Color.fromHex(0x9E8169))
+					misc.damage(damagerAc.damage_fake * 0.4, hit.x, hit.y + 10, false, Color.fromHex(0x9E8169))
 				end
 			end
 		end	
@@ -53,7 +53,7 @@ local onPlayerDrawCall = function(player)
 		dis = 16 + brassKnuckles * 14
 		graphics.alpha(0.185)
 		graphics.color(Color.BLACK)
-		graphics.circle(player.x, player.y, dis, true)
+		graphics.circle(math.round(player.x), math.round(player.y), dis, true)
 	end
 end
 

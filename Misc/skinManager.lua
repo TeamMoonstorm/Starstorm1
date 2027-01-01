@@ -947,7 +947,7 @@ callback.register("onHUDDraw", function() -- I am an absolute piece of ham for d
 	if selectionMenu.active then
 		
 		local w, h = graphics.getGameResolution()
-		local ww = w / 2
+		local ww = w / 2 + 1
 		local hh = h / 2
 		local www = (w * 0.75)
 		local mx, my = input.getMousePos(true)
@@ -1386,7 +1386,7 @@ callback.register("onHUDDraw", function() -- I am an absolute piece of ham for d
 		if global.activeRuleset then
 			if net.host then
 				if global.activeRuleset == 1 then
-					graphics.print("Classic Ruleset", ww, h - yOffset - 20, 1, 1, 1)
+					graphics.print("Default Ruleset", ww, h - yOffset - 20, 1, 1, 1)
 				else
 					local rulesetName
 					if string.find(global.rulesets[global.activeRuleset].name, "Ruleset ", 1) then
@@ -1449,7 +1449,7 @@ local huntressAnims = {
 	[spr.Huntress1Shoot5] = "shoot5"
 }
 
-callback.register("postStep", function()
+callback.register("onStep", function()
 	if not selectionMenu.active and not firstStep then
 		for p, player in ipairs(misc.players) do
 			--print(player:getData().skins_Selection)
