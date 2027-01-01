@@ -239,7 +239,7 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 				sShoot1_1:play(1 + math.random() * 0.2)
 				if not player:survivorFireHeavenCracker(1.5) then
 					for i = 0, playerAc.sp do
-						local bullet = player:fireBullet(player.x, player.y + 3, player:getFacingDirection(), 500, 1.75, nil) --, DAMAGER_BULLET_PIERCE)
+						local bullet = player:fireBullet(player.x, player.y, player:getFacingDirection(), 500, 1.75, nil) --, DAMAGER_BULLET_PIERCE)
 						addBulletTrailLine(bullet, efColor, 1.5, 30, false, true)
 						
 						if i ~= 0 then
@@ -254,7 +254,7 @@ callback.register("onSkinSkill", function(player, skill, relevantFrame, variant)
 				sShoot2_1:play(0.9 + math.random() * 0.2)
 				local damageMult = playerData.gunheat / 100
 				for i = 0, playerAc.sp do
-					local bullet = player:fireBullet(player.x, player.y + 3, player:getFacingDirection(), 2000, 14 * damageMult, nil, DAMAGER_BULLET_PIERCE)
+					local bullet = player:fireBullet(player.x, player.y, player:getFacingDirection(), 2000, 14 * damageMult, nil, DAMAGER_BULLET_PIERCE)
 					addBulletTrailLine(bullet, efColor2, 2, 50, true, true)
 					if i ~= 0 then
 						bullet:set("climb", i * 8)

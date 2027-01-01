@@ -355,7 +355,7 @@ end)
 NPC.setSkill(obj.NemesisSniper, 1, 400, 35, sprShoot1_1, 0.2, nil, function(actor, relevantFrame)
 	if relevantFrame == 1 then
 		sShoot1_1:play(1 + math.random() * 0.2)
-		local bullet = actor:fireBullet(actor.x, actor.y + 3, actor:getFacingDirection(), 500, 1.75, nil)
+		local bullet = actor:fireBullet(actor.x, actor.y, actor:getFacingDirection(), 500, 1.75, nil)
 		addBulletTrailLine(bullet, efColor, 1.5, 45, false, true)
 		
 		actor:getData().gunheat = math.min(actor:getData().gunheat + 15, 100)
@@ -375,7 +375,7 @@ end, function(actor, relevantFrame)
 		sShoot2_1:play(0.9 + math.random() * 0.2)
 		local damageMult = actor:getData().gunheat / 100
 		
-		local bullet = actor:fireBullet(actor.x, actor.y + 3, actor:getFacingDirection(), 2000, 14 * damageMult, nil, DAMAGER_BULLET_PIERCE)
+		local bullet = actor:fireBullet(actor.x, actor.y, actor:getFacingDirection(), 2000, 14 * damageMult, nil, DAMAGER_BULLET_PIERCE)
 		addBulletTrailLine(bullet, efColor2, 2, 70, true, true)
 		
 		actor:getData().gunrefresh = 50
