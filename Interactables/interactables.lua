@@ -598,16 +598,16 @@ _newInteractables = {
 	},
 	[require("Interactables.voidChestSmall")] = {
 		name = "Small Void Chest",
---[[		activation = function(object, player)				-- the way i converted small void chest into a chest is a bit hacky and these are no longer needed
-			onSSInteractableAction(object, player)
+		activation = function(object, player)				-- the way i converted small void chest into a chest is a bit hacky and these are no longer needed
+--[[			onSSInteractableAction(object, player)
 			procFireworks(object, player)
 			sVoidChestSmall:play(0.9 + math.random() * 0.2)
 			object.subimage = 2
 			object.spriteSpeed = 0.2
 			object:set("activator", player.id)
 			object:set("active", 2)
-			object:getData().timer = 20
-		end,]]
+			object:getData().timer = 20]]
+		end,
 		data = {chance = 60, min = 2, max = 4, mpScale = 0.3, stages = VOID_STAGES}
 	},
 	[require("Interactables.judgement")] = {

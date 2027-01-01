@@ -92,7 +92,7 @@ local onNPCDeathProcCall = function(npc, player)
 		local enemies = pobj.actors:findAllEllipse(npc.x - ellipsX, npc.y + ellipsY, npc.x + ellipsX, npc.y - ellipsY)
 		if npc:getData().activeDebuffs then
 			for _, actor in ipairs(enemies) do
-				if actor:get("team") ~= player:get("team") then
+				if actor:get("team") ~= player:get("team") and actor:get("invincible") == 0 then
 					for buffHeld, timer in pairs(npc:getData().activeDebuffs) do
 						local duration = timer * (1 + tubeCount)
 						if actor:getData().activeDebuffs and actor:getData().activeDebuffs[buffHeld] then
@@ -111,7 +111,7 @@ local onNPCDeathProcCall = function(npc, player)
 		end
 		if npc:getData().dotData then
 			for _, actor in ipairs(enemies) do
-				if actor:get("team") ~= player:get("team") and actor ~= npc then
+				if actor:get("team") ~= player:get("team") and actor ~= npc and actor:get("invincible") == 0 then
 					for _, dot in ipairs(npc:getData().dotData) do
 						if dot.stacks and not DOT.checkActor(actor, dot.dotType) then
 							DOT.applyToActor(actor, dot.dotType, dot.damage, dot.tics * (tubeCount + 1), dot.index, dot.stacks)
@@ -125,7 +125,7 @@ local onNPCDeathProcCall = function(npc, player)
 		end
 		
 		for _, actor in ipairs(enemies) do
-			if actor:get("team") ~= player:get("team") and actor ~= npc then
+			if actor:get("team") ~= player:get("team") and actor ~= npc and actor:get("invincible") == 0 then
 				for _, dot in ipairs(obj.Dot:findMatching("parent", npc.id)) do
 					table.insert(askRun, {makeDOT, {actor.x, actor.y, actor.id, dot:get("damage") * 0.8, dot:get("textColor"), dot:get("team"), dot:get("ticks")}})
 				end

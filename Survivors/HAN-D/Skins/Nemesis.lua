@@ -18,7 +18,7 @@ if not global.rormlflag.ss_disable_enemies then
 		
 		shoot1 = Sprite.find("NemJanitorShoot1A"),
 		shoot4 = Sprite.find("NemJanitorShoot4A"),
-		shoot4Run = Sprite.load("NemJanitorShoot4B", path.."Shoot4_1Run", 20, 50, 29),
+		shoot4Run = Sprite.load("NemJanitorShoot4B", path.."Shoot5_1Run", 20, 50, 29),
 		shoot5 = Sprite.load("NemJanitorShoot5A", path.."Shoot5_1", 20, 50, 29),
 		shoot5Run = Sprite.load("NemJanitorShoot5B", path.."Shoot5_1Run", 20, 50, 29),
 		palette = Sprite.load("NemJanitorPal", path.."Palette", 1, 0, 0)
@@ -139,7 +139,11 @@ if not global.rormlflag.ss_disable_enemies then
 	end)
 	SurvivorVariant.setSkill(NemesisHAND, 4, function(player)
 		if player:get("scepter") > 0 then
-			SurvivorVariant.activityState(player, 4, NemesisHAND.animations.shoot5, 0.2, true, false)
+			if player:get("pHspeed") == 0 then
+				SurvivorVariant.activityState(player, 4, NemesisHAND.animations.shoot5, 0.2, true, false)
+			else
+				SurvivorVariant.activityState(player, 4, NemesisHAND.animations.shoot5Run, 0.2, true, false)
+			end
 		else
 			if player:get("pHspeed") == 0 then
 				SurvivorVariant.activityState(player, 4, NemesisHAND.animations.shoot4, 0.2, true, false)

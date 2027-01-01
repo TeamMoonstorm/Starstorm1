@@ -302,7 +302,7 @@ obj.NemesisHuntress:addCallback("create", function(self)
 	selfAc.maxhp = 1000 * getVestigeScaling("hp")
 	selfAc.armor = 0
 	selfAc.hp = selfAc.maxhp
-	selfAc.pHmax = 1.4
+	selfAc.pHmax = 1.25
 	selfAc.attack_speed = 0.6
 	selfAc.knockback_cap = selfAc.maxhp
 	selfAc.exp_worth = 52 * Difficulty.getScaling()
@@ -626,4 +626,33 @@ end)
 
 obj.NemesisHuntress:addCallback("destroy", function(self)
 	tcallback.unregister("preStep", preStepCall)
+end)
+
+
+obj.NemesisHuntress:addCallback("step", function(self)
+	local activity = self:get("activity")
+	
+	if activity > 0 and activity < 5 then
+		local speed = self:get("pHmax")
+		local direction = 0
+		
+		if self:get("moveRight") == 1 then
+			direction = 1
+		elseif self:get("moveLeft") == 1 then
+			direction = -1
+		end
+		
+		if self:hasBuff(buff.daze) then
+			direction = direction * -1
+		end
+		
+		for i = 1, speed * 10 do
+			if not self:collidesMap(self.x + 0.1 * direction, self.y) and misc.getTimeStop() == 0 then
+				self.x = self.x + 0.1 * direction
+				self:set("ghost_x", self.x)
+			else
+				break
+			end
+		end
+	end
 end)

@@ -44,12 +44,13 @@ local patchNotes = [[PATCH NOTES:
 - Updated credits to include recent supporters and wiki-editors.
 - Added better support for external vestiges and NPC dialogue.
 - Fixed ss_disable_skins causing errors upon launching the game.
-- Added optional heat drain tweak for Pyro - ss_experimental_pyro
+- Added optional heat drain tweak for Pyro - ss_experimental_pyro.
+- Tweaked Huntress's Vestige to be able to attack whilst walking.
 - Removed the broken ss_disable_items flag, use rulebook instead.
 - Fixed some stray pixels on DU-T and Cyborg's select sprites.
 - Added unique sprites for Baroness' Ancient Scepter upgrade.
 - Fixed Arbalist's Cluster Bombs' sprites to show her firing twice.
-- Fixed Nemesis HAN-D's climbing sprites being horizontally offset
+- Fixed some issues with Nemesis HAN-D's climb and Scepter sprites
 - Fixed Heaven Cracker activating every 8 shots on Arbalist.
 - Tweaked Nemesis Executioner's minions to use Shattered Mirror.
 - Fixed Shattered mirror duplicating Specialist's Dirt Bomb twice.
@@ -75,7 +76,7 @@ local patchNotes = [[PATCH NOTES:
 - Fixed Red Whip stacking behaviour and adjusted stacking values.
 - Fixed Coffee Bag giving slightly more speed than intended.
 - Fixed Cloaking Headband breaking Bandit's invisibilty when used.
-- Fixed Galvanic Core dealing damage to invulnerable enemies.
+- Fixed Galvanic Core and Bane Flask damaging invulnerable enemies.
 - Fixed Swift Skateboard not working on Pyro and Beekeeper.
 - Fixed Hottest Sauce's interaction with invalid G-Hook placements.
 - Fixed Low Quality Speakers' visual effect being inverted.

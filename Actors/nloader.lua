@@ -34,11 +34,11 @@ end)
 objNemLoaderRod:addCallback("step", function(self)
 	local data = self:getData()
 	local selfAc = self:getAccessor()
-	local sp = data.parent:get("sp")
 	if data.stuck then
 		selfAc.speed = 0
 		if data.parent and data.parent:isValid() then
 			if data.life % data.rate == 0 then
+				local sp = data.parent:get("sp")
 				if data.hit and data.hit:isValid() then
 					for i = 0, sp do
 						local bullet = data.parent:fireBullet(data.hit.x, data.hit.y, data.hit:getFacingDirection(), 2, 0.5, nil, DAMAGER_NO_PROC):set("specific_target", data.hit.id)
