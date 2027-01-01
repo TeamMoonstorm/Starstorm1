@@ -622,37 +622,27 @@ obj.NemesisHuntress:addCallback("step", function(self)
 			s.yscale = 1
 		end
 	end
-end)
-
-obj.NemesisHuntress:addCallback("destroy", function(self)
-	tcallback.unregister("preStep", preStepCall)
-end)
-
-
-obj.NemesisHuntress:addCallback("step", function(self)
-	local activity = self:get("activity")
 	
-	if activity > 0 and activity < 5 then
-		local speed = self:get("pHmax")
+	if selfAc.activity > 0 and selfAc.activity < 5 then
 		local direction = 0
 		
-		if self:get("moveRight") == 1 then
+		if selfAc.moveRight == 1 then
 			direction = 1
-		elseif self:get("moveLeft") == 1 then
+		elseif selfAc.moveLeft == 1 then
 			direction = -1
 		end
 		
-		if self:hasBuff(buff.daze) then
-			direction = direction * -1
-		end
-		
-		for i = 1, speed * 10 do
+		for i = 1, selfAc.pHmax * 10 do
 			if not self:collidesMap(self.x + 0.1 * direction, self.y) and misc.getTimeStop() == 0 then
 				self.x = self.x + 0.1 * direction
-				self:set("ghost_x", self.x)
+				selfAc.ghost_x = self.x
 			else
 				break
 			end
 		end
 	end
+end)
+
+obj.NemesisHuntress:addCallback("destroy", function(self)
+	tcallback.unregister("preStep", preStepCall)
 end)
