@@ -6,7 +6,7 @@ local path = "Survivors/Huntress/Skins/Nemesis/"
 
 local survivor = sur.Huntress
 local sprSelect = Sprite.load("NemesisHuntresSelect", path.."Select", 18, 2, 0)
-local sprShoot1 = Sprite.load("NemesisHuntressShoot1", path.."Shoot1", 9, 7, 7)
+--local sprShoot1 = Sprite.find("NemesisHuntressShoot1", "Starstorm"),
 local NemesisHuntress = SurvivorVariant.new(survivor, "Nemesis Huntress", sprSelect, {
 	idle = Sprite.find("NemesisHuntressIdle", "Starstorm"),
 	idlehalf = Sprite.find("NemesisHuntressIdleHalf", "Starstorm"),
@@ -18,11 +18,11 @@ local NemesisHuntress = SurvivorVariant.new(survivor, "Nemesis Huntress", sprSel
 	death = Sprite.find("NemesisHuntressDeath", "Starstorm"),
 	decoy = Sprite.load("NemesisHuntressDecoy", path.."Decoy", 1, 9, 18),
 	
-	shoot1 = sprShoot1, -- spr.Nothing,
-	shoot2 = Sprite.load("NemesisHuntressShoot2", path.."Shoot2", 9, 11, 7),
-	shoot4 = Sprite.load("NemesisHuntressShoot4", path.."Shoot4", 10, 15, 12),
+	shoot1 = Sprite.find("NemesisHuntressShoot1", "Starstorm"), -- spr.Nothing,
+	shoot2 = Sprite.find("NemesisHuntressShoot2", "Starstorm"),
+	shoot4 = Sprite.find("NemesisHuntressShoot4", "Starstorm"),
 	shoot5 = Sprite.find("NemesisHuntressShoot5", "Starstorm"),
-	palette = Sprite.load("NemesisHuntressPal", path.."Palette", 1, 0, 0)
+	palette = Sprite.find("NemesisHuntressPal", path.."Palette", 1, 0, 0)
 }, Color.fromHex(0x4DF9DD))
 SurvivorVariant.setInfoStats(NemesisHuntress, {{"Strength", 8}, {"Vitality", 3.5}, {"Toughness", 2}, {"Agility", 7}, {"Difficulty", 5}, {"Style", 7}})
 SurvivorVariant.setDescription(NemesisHuntress, "The &y&Nemesis Huntress&!& engages against enemies slowly but ruthlessly with her deadly longbow and double headed hatchet.")

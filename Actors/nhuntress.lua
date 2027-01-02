@@ -7,9 +7,10 @@ local sprJumpHalf = Sprite.load("NemesisHuntressJumpHalf", path.."JumpHalf", 1, 
 local sprWalk = Sprite.load("NemesisHuntressWalk", path.."Walk", 8, 5, 5)
 local sprWalkHalf = Sprite.load("NemesisHuntressWalkHalf", path.."WalkHalf", 8, 5, 5)
 local sprClimb = Sprite.load("NemesisHuntressClimb", path.."Climb", 2, 3, 6)
-local sprShoot1 = Sprite.load("NemesisHuntressShoot1e", path.."Shoot1e", 9, 7, 7)
-local sprShoot2 = Sprite.load("NemesisHuntressShoot2e", path.."Shoot2e", 9, 11, 7)
-local sprShoot4 = Sprite.load("NemesisHuntressShoot4e", path.."Shoot4e", 10, 15, 12)
+local sprShoot1 = Sprite.load("NemesisHuntressShoot1e", path.."Shoot1", 9, 7, 7)
+local sprShoot2 = Sprite.load("NemesisHuntressShoot2e", path.."Shoot2", 9, 11, 7)
+local sprShoot3 = Sprite.load("NemesisHuntressShoot3e", path.."IdleTopHalf", 1, 3, 7)
+local sprShoot4 = Sprite.load("NemesisHuntressShoot4e", path.."Shoot4", 10, 15, 12)
 local sprShoot5 = Sprite.load("NemesisHuntressShoot5", path.."Shoot5", 10, 15, 12)
 local sprDeath = Sprite.load("NemesisHuntressDeath", path.."Death", 10, 14, 3)
 
@@ -262,7 +263,7 @@ NPC.setSkill(obj.NemesisHuntress, 2, 600, 60 * 5, sprShoot2, 0.25, nil, function
 	end
 end)
 
-NPC.setSkill(obj.NemesisHuntress, 3, 1000, 60 * 5, nil, 0.25, function(actor, relevantFrame)
+NPC.setSkill(obj.NemesisHuntress, 3, 1000, 60 * 5, sprShoot3, 0.25, function(actor, relevantFrame)
 	obj.EfSparks:create(actor.x, actor.y).sprite = spr.Huntress1Shoot3
 	local i = 0
 	while not actor:collidesMap(actor.x + i * actor.xscale, actor.y) and i < 30 do
@@ -290,6 +291,22 @@ local preStepCall = function()
 			self:getData().jump = nil
 		end
 	end
+end
+
+local onDrawCall = function()
+	graphics.bindDepth(-8, function()
+		for _, self in ipairs(obj.NemesisHuntress:findAll()) do
+			if self:getData().drawLegs then
+				graphics.drawImage{
+					image = self:getData().legSprite,
+					x = math.round(self.x),
+    					y = math.round(self.y),
+    					xscale = self:getData().legDirection,
+    					subimage = self:getData().legSubimage
+				}
+			end
+		end
+	end)
 end
 
 obj.NemesisHuntress:addCallback("create", function(self)
@@ -329,6 +346,7 @@ obj.NemesisHuntress:addCallback("create", function(self)
 	self:getData().noFallDeath = true
 	
 	tcallback.register("preStep", preStepCall)
+	tcallback.register("onDraw", onDrawCall)
 end)
 
 obj.NemesisHuntress:addCallback("step", function(self)
@@ -623,26 +641,49 @@ obj.NemesisHuntress:addCallback("step", function(self)
 		end
 	end
 	
+	self:getData().legSpriteSpeed = 0.25 * selfAc.pHmax
+	
 	if selfAc.activity > 0 and selfAc.activity < 5 then
-		local direction = 0
-		
+		self:getData().drawLegs = true
 		if selfAc.moveRight == 1 then
-			direction = 1
+			self:getData().legDirection = 1
+			self:getData().legSprite = sprWalkHalf
+			self:getData().legSubimage = self:getData().legSubimage + self:getData().legSpriteSpeed
 		elseif selfAc.moveLeft == 1 then
-			direction = -1
+			self:getData().legDirection = -1
+			self:getData().legSprite = sprWalkHalf
+			self:getData().legSubimage = self:getData().legSubimage + self:getData().legSpriteSpeed
+		else
+			self:getData().legSprite = sprIdleHalf
+			self:getData().legSubimage = 1
+		end
+		
+		while self:getData().legSubimage > 8 do
+			self:getData().legSubimage = self:getData().legSubimage - 8
 		end
 		
 		for i = 1, selfAc.pHmax * 10 do
-			if not self:collidesMap(self.x + 0.1 * direction, self.y) and misc.getTimeStop() == 0 then
-				self.x = self.x + 0.1 * direction
+			if not self:collidesMap(self.x + 0.1 * self:getData().legDirection, self.y) and misc.getTimeStop() == 0 then
+				self.x = self.x + 0.1 * self:getData().legDirection
 				selfAc.ghost_x = self.x
 			else
+				self:getData().legSprite = sprIdleHalf
+				self:getData().legSubimage = 1
 				break
 			end
 		end
+		
+		if not self:collidesMap(self.x, self.y + 1) then
+			self:getData().legSprite = sprJumpHalf
+			self:getData().legSubimage = 1
+		end
+	else
+		self:getData().drawLegs = false
+		self:getData().legSubimage = self.subimage
 	end
 end)
 
 obj.NemesisHuntress:addCallback("destroy", function(self)
 	tcallback.unregister("preStep", preStepCall)
+	tcallback.unregister("onDraw", onDrawCall)
 end)
